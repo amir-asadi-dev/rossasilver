@@ -644,7 +644,7 @@ class SettingController extends Controller
             foreach ($setting['footerServices'] as $key => $value) {
                 // dd($value->title);
             }
-            dd($setting);
+            // dd($setting);
         return view('home', [
             'setting' => $setting,
             'categories' => $categories,
