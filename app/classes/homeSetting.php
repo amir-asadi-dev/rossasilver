@@ -16,6 +16,44 @@ class homeSetting{
         $heroPrimaryButtonLink = setting::where('meta_key', 'heroPrimaryButtonLink')->first();
         $heroSecondaryButton = setting::where('meta_key', 'heroSecondaryButton')->first();
         $heroSecondaryButtonLink = setting::where('meta_key', 'heroSecondaryButtonLink')->first();
+        $categoryTitle = setting::where('meta_key', 'categoryTitle')->first();
+        
+        $title_product_grid = setting::where('meta_key', 'title_product_grid')->first();
+        $subtitle_product_grid = setting::where('meta_key', 'subtitle_product_grid')->first();
+        $product_grid_title2 = setting::where('meta_key', 'product_grid_title2')->first();
+
+        $product1_img = setting::where('meta_key', 'product1_img')->first();
+        $product1_title = setting::where('meta_key', 'product1_title')->first();
+        $product1_subtitle = setting::where('meta_key', 'product1_subtitle')->first();
+        $product1_button = setting::where('meta_key', 'product1_button')->first();
+        $product1_button_link = setting::where('meta_key', 'product1_button_link')->first();
+
+        $product2_img = setting::where('meta_key', 'product2_img')->first();
+        $product2_title = setting::where('meta_key', 'product2_title')->first();
+        $product2_subtitle = setting::where('meta_key', 'product2_subtitle')->first();
+        $product2_button = setting::where('meta_key', 'product2_button')->first();
+        $product2_button_link = setting::where('meta_key', 'product2_button_link')->first();
+
+        $product3_img = setting::where('meta_key', 'product3_img')->first();
+        $product3_title = setting::where('meta_key', 'product3_title')->first();
+        $product3_subtitle = setting::where('meta_key', 'product3_subtitle')->first();
+        $product3_button = setting::where('meta_key', 'product3_button')->first();
+        $product3_button_link = setting::where('meta_key', 'product3_button_link')->first();
+
+        
+        $product4_img = setting::where('meta_key', 'product4_img')->first();
+        $product4_title = setting::where('meta_key', 'product4_title')->first();
+        $product4_subtitle = setting::where('meta_key', 'product4_subtitle')->first();
+        $product4_button = setting::where('meta_key', 'product4_button')->first();
+        $product4_button_link = setting::where('meta_key', 'product4_button_link')->first();
+        
+        $title_banner = setting::where('meta_key', 'title_banner')->first();
+        $sub_title_banner = setting::where('meta_key', 'sub_title_banner')->first();
+        $button_banner = setting::where('meta_key', 'button_banner')->first();
+        $link_button_banner = setting::where('meta_key', 'link_button_banner')->first();
+        $between_banner = setting::where('meta_key', 'between_banner')->first();
+        
+
         $topBanner = setting::where('meta_key', 'topBanner')->first();
         $topBannerLink = setting::where('meta_key', 'topBannerLink')->first();
         $secondBanner = setting::where('meta_key', 'secondBanner')->first();
@@ -31,6 +69,10 @@ class homeSetting{
         $leftBannerButton = setting::where('meta_key', 'leftBannerButton')->first();
         $leftBannerButtonLink = setting::where('meta_key', 'leftBannerButtonLink')->first();
         
+        $titlenews = setting::where('meta_key', 'titlenews')->first();
+        $newsbutton = setting::where('meta_key', 'newsbutton')->first();
+        $newsbuttonlink = setting::where('meta_key', 'newsbuttonlink')->first();
+
         $twoCardsSectionTitle = setting::where('meta_key', 'twoCardsSectionTitle')->first();
         $twoCardsSectionLinkUrl = setting::where('meta_key', 'twoCardsSectionLinkUrl')->first();
         $twoCardsSectionLinkText = setting::where('meta_key', 'twoCardsSectionLinkText')->first();
@@ -94,6 +136,44 @@ class homeSetting{
         $setting['heroSecondaryButton'] = $heroSecondaryButton ? $heroSecondaryButton->meta_value : null;
         $setting['heroSecondaryButtonLink'] = $heroSecondaryButtonLink ? $heroSecondaryButtonLink->meta_value : null;
 
+
+        $setting['categoryTitle']=$categoryTitle ? $categoryTitle->meta_value : null;
+        $setting['subtitle_product_grid']=$subtitle_product_grid ? $subtitle_product_grid->meta_value : null;
+        $setting['product_grid_title2']=$product_grid_title2 ? $product_grid_title2->meta_value : null;
+        $setting['title_product_grid']=$title_product_grid ? $title_product_grid->meta_value : null;
+
+        $setting['title_banner']=$title_banner ? $title_banner->meta_value : null;
+        $setting['sub_title_banner']=$sub_title_banner ? $sub_title_banner->meta_value : null;
+        $setting['button_banner']=$button_banner ? $button_banner->meta_value : null;
+        $setting['link_button_banner']=$link_button_banner ? $link_button_banner->meta_value : null;
+        $setting['between_banner']=$between_banner ? $between_banner->meta_value : null;
+
+        $setting['product1_img']=$product1_img ? $product1_img->meta_value : null;
+        $setting['product1_title']=$product1_title ? $product1_title->meta_value : null;
+        $setting['product1_subtitle']=$product1_subtitle ? $product1_subtitle->meta_value : null;
+        $setting['product1_button']=$product1_button ? $product1_button->meta_value : null;
+        $setting['product1_button_link']=$product1_button_link ? $product1_button_link->meta_value : null;
+
+        $setting['product2_img']=$product2_img ? $product2_img->meta_value : null;
+        $setting['product2_title']=$product2_title ? $product2_title->meta_value : null;
+        $setting['product2_subtitle']=$product2_subtitle ? $product2_subtitle->meta_value : null;
+        $setting['product2_button']=$product2_button ? $product2_button->meta_value : null;
+        $setting['product2_button_link']=$product2_button_link ? $product2_button_link->meta_value : null;
+
+        $setting['product3_img']=$product3_img ? $product3_img->meta_value : null;
+        $setting['product3_title']=$product3_title ? $product3_title->meta_value : null;
+        $setting['product3_subtitle']=$product3_subtitle ? $product3_subtitle->meta_value : null;
+        $setting['product3_button']=$product3_button ? $product3_button->meta_value : null;
+        $setting['product3_button_link']=$product3_button_link ? $product3_button_link->meta_value : null;
+
+        
+        $setting['product4_img']=$product4_img ? $product4_img->meta_value : null;
+        $setting['product4_title']=$product4_title ? $product4_title->meta_value : null;
+        $setting['product4_subtitle']=$product4_subtitle ? $product4_subtitle->meta_value : null;
+        $setting['product4_button']=$product4_button ? $product4_button->meta_value : null;
+        $setting['product4_button_link']=$product4_button_link ? $product4_button_link->meta_value : null;
+        
+        
         $setting['topBanner']=$topBanner ? $topBanner->meta_value : null;
         $setting['topBannerLink']=$topBannerLink ? $topBannerLink->meta_value : null;
         $setting['secondBanner']=$secondBanner ? $secondBanner->meta_value : null;
@@ -107,7 +187,10 @@ class homeSetting{
         $setting['leftBannerTitle']=$leftBannerTitle ? $leftBannerTitle->meta_value : null;
         $setting['leftBannerSubtitle']=$leftBannerSubtitle ? $leftBannerSubtitle->meta_value : null;
         $setting['leftBannerButton']=$leftBannerButton ? $leftBannerButton->meta_value : null;
-        $setting['leftBannerButtonLink']=$leftBannerButtonLink ? $leftBannerButtonLink->meta_value : null;
+
+        $setting['titlenews']=$titlenews ? $titlenews->meta_value : null;
+        $setting['newsbutton']=$newsbutton ? $newsbutton->meta_value : null;
+        $setting['newsbuttonlink']=$newsbuttonlink ? $newsbuttonlink->meta_value : null;
 
         $setting['twoCardsSectionTitle'] =  $twoCardsSectionTitle ? $twoCardsSectionTitle->meta_value : null;
         $setting['twoCardsSectionLinkUrl'] =  $twoCardsSectionLinkUrl ? $twoCardsSectionLinkUrl->meta_value : null;

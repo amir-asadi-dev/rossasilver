@@ -139,6 +139,7 @@ class SettingController extends Controller
 
     public function headerSettings()
     {
+        // dd();
         $logo = setting::where('meta_key', 'logo')->first();
         $heroBanner = setting::where('meta_key', 'heroBanner')->first();
         $heroTitle = setting::where('meta_key', 'heroTitle')->first();
@@ -163,6 +164,7 @@ class SettingController extends Controller
 
     public function storeHeaderSetting(Request $request)
     {
+        // dd($request->all());
         $settings = $request->setting;
         foreach ($settings as $key => $value) {
             if ($key == 'logo' || $key == 'heroBanner') {
@@ -175,14 +177,43 @@ class SettingController extends Controller
         }
         return redirect()->back();
     }
+    public function categoryTitle(){
+        $setting = homeSetting::all();
+        return view("admin.setting.category" , [
+            'setting' => $setting
+        ]);
+    }
+    public function product_grid(){
+        $setting = homeSetting::all();
+        return view('admin.setting.product_grid' , ['setting' => $setting]);
+    }
+    public function store_product_grid(Request $request){
+        // dd($request->all());
+        $settings = $request->setting;
+        foreach ($settings as $key => $value) {
+            if ($key == 'product1_img' || $key == 'product2_img' || $key == 'product3_img' || $key == 'product4_img') {
+                $name = $value->getClientOriginalName();
+                $fullName = time() . '_' . $name;
+                $path = $value->storeAs('settings', $fullName, 'public');
+                $value = $path;
+            }
+            $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
+        }
+        return redirect()->back();
 
+    }
+    public function store_categoryTitle(Request $request){
+        // dd($request->setting);
+        setting::upsert(['meta_key' => 'categoryTitle', 'meta_value' => $request->setting['categoryTitle']], ['meta_key'], ['meta_value']);
+        return redirect()->back();
+    }
     public function bannerSettings()
     {
-        $topBanner = setting::where('meta_key', 'topBanner')->first();
-        $topBannerLink = setting::where('meta_key', 'topBannerLink')->first();
-        $secondBanner = setting::where('meta_key', 'secondBanner')->first();
-        $secondBannerTitle = setting::where('meta_key', 'secondBannerTitle')->first();
-        $secondBannerSubtitle = setting::where('meta_key', 'secondBannerSubtitle')->first();
+        $title_banner = setting::where('meta_key', 'title_banner')->first();
+        $sub_title_banner = setting::where('meta_key', 'sub_title_banner')->first();
+        $button_banner = setting::where('meta_key', 'button_banner')->first();
+        $link_button_banner = setting::where('meta_key', 'link_button_banner')->first();
+        $between_banner = setting::where('meta_key', 'between_banner')->first();
         $secondBannerButton = setting::where('meta_key', 'secondBannerButton')->first();
         $secondBannerButtonLink = setting::where('meta_key', 'secondBannerButtonLink')->first();
         $rightBanner = setting::where('meta_key', 'rightBanner')->first();
@@ -192,15 +223,14 @@ class SettingController extends Controller
         $leftBannerSubtitle = setting::where('meta_key', 'leftBannerSubtitle')->first();
         $leftBannerButton = setting::where('meta_key', 'leftBannerButton')->first();
         $leftBannerButtonLink = setting::where('meta_key', 'leftBannerButtonLink')->first();
-
         $setting = homeSetting::document();
         return view('admin.setting.banner', [
             'setting' => $setting,
-            'topBanner' => $topBanner,
-            'topBannerLink' => $topBannerLink,
-            'secondBanner' => $secondBanner,
-            'secondBannerTitle' => $secondBannerTitle,
-            'secondBannerSubtitle' => $secondBannerSubtitle,
+            'title_banner' => $title_banner,
+            'button_banner' => $button_banner,
+            'sub_title_banner' => $sub_title_banner,
+            'link_button_banner' => $link_button_banner,
+            'between_banner' => $between_banner,
             'secondBannerButton' => $secondBannerButton,
             'secondBannerButtonLink' => $secondBannerButtonLink,
             'rightBanner' => $rightBanner,
@@ -215,9 +245,10 @@ class SettingController extends Controller
 
     public function storeBanners(Request $request)
     {
+        // dd($request->all());
         $settings = $request->setting;
         foreach ($settings as $key => $value) {
-            if ($key == 'topBanner' || $key == 'secondBanner' || $key == 'rightBanner' || $key == 'leftBanner') {
+            if ($key == 'between_banner') {
                 $name = $value->getClientOriginalName();
                 $fullName = time() . '_' . $name;
                 $path = $value->storeAs('settings', $fullName, 'public');
@@ -318,6 +349,7 @@ class SettingController extends Controller
 
     public function serviceStore(Request $request)
     {
+        // dd($request->all());
         $settings = $request->all();
         foreach ($settings as $key => $value) {
             if ($key == 'serviceImage1' || $key == 'serviceImage2' || $key == 'serviceImage3' || $key == 'serviceImage4' || $key == 'serviceImage5') {
@@ -353,8 +385,8 @@ class SettingController extends Controller
         $footerServices = setting::where('meta_key', 'footerServices')->first();
         $footerCategories = setting::where('meta_key', 'footerCategories')->first();
         $categories = category::all();
-
-        $setting = homeSetting::document();
+        $setting = homeSetting::all();
+        // dd($categories);
         return view('admin.setting.footer', [
             'setting' => $setting,
             'footerBrandName' => $footerBrandName,
@@ -394,7 +426,6 @@ class SettingController extends Controller
 
     public function footerStore(Request $request)
     {
-        // dd($request->all());
         $settings = $request->except('_token', '_method');
 
         // پیشوند شبکه‌های اجتماعی
@@ -424,16 +455,33 @@ class SettingController extends Controller
                     $value = $socialPrefixes[$key] . $username;
                 }
             }
-
-            setting::updateOrCreate(
-                ['meta_key' => $key],
-                ['meta_value' => $value]
-            );
+            // dd($value);
+            if ($value != null) {
+                # code...
+                setting::updateOrCreate(
+                    ['meta_key' => $key],
+                    ['meta_value' => $value]
+                );
+            }
         }
 
         return redirect()->back();
     }
 
+    public function news(){
+        $setting = homeSetting::all();
+        // dd($setting);
+        // dd($setting['titlenews']);
+        return view("admin.setting.news" , ['setting' => $setting]);
+    }
+
+    public function news_store(Request $request){
+        $setting = $request->setting;
+        foreach ($setting as $key => $value) {
+            setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
+        }
+        return redirect()->back();
+    }
 
     public function home()
     {
@@ -575,7 +623,7 @@ class SettingController extends Controller
                         ];
                     }
                 }
-
+            
                 $product->setAttribute('attributes', $attributes);
                 $product->setAttribute('variants', $variants);
                 // $product->setAttribute('product_features', $productFeatures);
@@ -592,6 +640,11 @@ class SettingController extends Controller
                     ->toArray();
             }
         $packs = pack::all();
+            // dd($setting['footerServices']);
+            foreach ($setting['footerServices'] as $key => $value) {
+                // dd($value->title);
+            }
+            dd($setting);
         return view('home', [
             'setting' => $setting,
             'categories' => $categories,

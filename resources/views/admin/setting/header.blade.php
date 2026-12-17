@@ -101,22 +101,22 @@
                 </div>
 
                 <!-- متن دکمه -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                     <label for="heroPrimaryButton" class="text-sm font-medium text-gray-700">متن دکمه اصلی</label>
                     <div class="md:col-span-2">
                         <input type="text" id="heroPrimaryButton" value="{{ $heroPrimaryButton ? $heroPrimaryButton->meta_value : '' }}" name="setting[heroPrimaryButton]" placeholder="شروع کنید"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
-                </div>
+                </div> -->
 
                 <!-- لینک دکمه -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                     <label for="heroPrimaryButtonLink" class="text-sm font-medium text-gray-700">لینک دکمه اصلی</label>
                     <div class="md:col-span-2">
                         <input type="text" id="heroPrimaryButtonLink" value="{{ $heroPrimaryButtonLink ? $heroPrimaryButtonLink->meta_value : '' }}" name="setting[heroPrimaryButtonLink]" placeholder="https://example.com"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
-                </div>
+                </div> -->
                 <!-- متن دکمه -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                     <label for="heroSecondaryButton" class="text-sm font-medium text-gray-700">متن دکمه فرعی</label>
