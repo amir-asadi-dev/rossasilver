@@ -25,10 +25,8 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ShippingRatesController;
-use Illuminate\Support\Facades\Auth;
 use App\Models\permision;
 use App\Models\role;
-use App\Models\User;
 use App\Models\role_permision;
 Route::get('/permisions',function(){
     $permisions=permision::all();
@@ -36,10 +34,6 @@ Route::get('/permisions',function(){
     foreach ($permisions as $permision) {
         role_permision::updateOrCreate(['role_id' => $role->id,'permision_id' => $permision->id,],[]);
     }
-});
-Route::get('/loginMe', function(){
-    $me = User::first();
-    Auth::login($me);
 });
 Route::get('/', [SettingController::class, 'home'])->name('home');
 
@@ -154,10 +148,6 @@ Route::group([
 
 ], function(){
     Route::get('/headerSettings', 'headerSettings')->name('headerSettings');
-    Route::get('/categoryTitle', 'categoryTitle')->name('categoryTitle');
-    Route::post('/store/categoryTitle', 'store_categoryTitle')->name('store_categoryTitle');
-    Route::get('/product_grid', 'product_grid')->name('product_grid');
-    Route::post('/store_product_grid', 'store_product_grid')->name('store_product_grid');
     Route::post('/storeHeaderSetting', 'storeHeaderSetting')->name('storeHeaderSetting');
     Route::get('/bannerSettings', 'bannerSettings')->name('bannerSettings');
     Route::post('/storeBanners', 'storeBanners')->name('storeBanners');
@@ -165,8 +155,6 @@ Route::group([
     Route::post('/cardStore', 'cardStore')->name('cardStore');
     Route::get('/serviceSettings', 'serviceSettings')->name('serviceSettings');
     Route::post('/serviceStore', 'serviceStore')->name('serviceStore');
-    Route::get('/news', 'news')->name('news');
-    Route::post('/news_store', 'news_store')->name('news_store');
     Route::get('/footerSettings', 'footerSettings')->name('footerSettings');
     Route::post('/footerStore', 'footerStore')->name('footerStore');
     Route::get('/packSetting', 'packSetting')->name('packSetting');
@@ -182,6 +170,7 @@ Route::group([
 ], function(){
     // Route::post('/', 'search')->name('search');
     Route::get('/', 'page')->name('page');
+    Route::post('/getPaginatedFilters', 'getPaginatedFilters')->name('paginatedFilters');
 });
 
 Route::group([

@@ -2,13 +2,13 @@
 @section('title', 'جست و جو')
 @section('content')
     <script src="{{ asset('js/filters.js') }}"></script>
-    <main class="max-w-[1280px] mx-auto  md:my-6 px-3 md:px-5">
+    <main class="max-w-[1280px] mx-auto md:my-6 px-3 md:px-5" id="searchPage" data-pagination-url="{{ route('search.paginatedFilters') }}" data-csrf-token="{{ csrf_token() }}">
         <div class="text-[#71717a] text-xs mb-[18px]">خانه / <b class="text-[#333]">جستجو</b></div>
 
         <div class="flex items-end justify-between gap-2.5 mb-[10px]">
             <div>
-                <h1 id="title" class="m-0 text-[18px] md:text-[22px]">نتایج جستجو برای "{{ $title }}"</h1>
-                <div id="resultCount" class="text-[#71717a] text-[13px]"></div>
+                <h1 id="title" class="hidden m-0 text-[18px] md:text-[22px]">نتایج جستجو برای "{{ $title }}"</h1>
+                <div id="resultCount" class="text-[#71717a] text-[13px]">{{ number_format($products->total()) }} محصول پیدا شد</div>
             </div>
         </div>
 
@@ -86,6 +86,24 @@
                     </div>
                 </section>
 
+                @if(isset($brands) && $brands->isNotEmpty())
+                    <section class="p-[18px] border-b border-[#e4e4e7]">
+                        <div class="font-bold text-sm mb-[15px]">برند</div>
+                        <div id="brandList" class="w-full max-h-[220px] overflow-y-auto">
+                            @foreach ($brands as $brand)
+                                <label class="flex items-center gap-2 my-2 text-[12px] text-[#71717a] cursor-pointer">
+                                    <input
+                                        class="accent-[#ef394e] w-[15px] h-[15px] brands"
+                                        type="checkbox"
+                                        data-filter="{{ $brand->id }}"
+                                        aria-label="فیلتر بر اساس برند {{ $brand->title }}">
+                                    {{ $brand->title }}
+                                </label>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+
                 <section class="p-[18px] border-b border-[#e4e4e7]">
                     <div class="font-bold text-sm mb-[15px]">محدوده قیمت</div>
                     <div class="grid grid-cols-2 gap-2">
@@ -110,7 +128,7 @@
             </aside>
 
             <section class="min-w-0">
-                <div class="w-full flex items-center gap-3 border-1 border-gray-200 rounded-xl mb-3">
+                <div class="w-full hidden items-center gap-3 border-1 border-gray-200 rounded-xl mb-3">
                     <input type="text" class="w-full px-3.5 py-3 outline-none" id="searchInp">
                     <svg class="w-6 h-6 text-(--purple-btn) ml-2.5 cursor-pointer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
@@ -142,50 +160,82 @@
                         <span class="text-sm text-gray-800">فیلتر </span>
                     </button>
                 </div>
-
                 <div id="products"
-                     class="grid grid-cols-2 min-[431px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 bg-white border border-[#e4e4e7] rounded-xl overflow-hidden">
-                    @foreach ($products as $product)
-                        <a href="{{ route('product.show', [$product->id]) }}"
-                           class="group relative min-w-0 bg-white p-[17px] border-l border-b border-[#e4e4e7] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(0,0,0,.08)]">
-                            @if ($product->percent)
-                                <span
-                                        class="absolute top-[25px] right-[25px] z-10 bg-[#ef394e] text-white rounded-[5px] text-[10px] px-[7px] py-1 in-fa">{{ $product->percent }} %</span>
-                            @endif
-                            {{-- <button
-                                class="absolute top-[22px] left-5 z-10 border-0 bg-white text-xl text-[#aaa]">♡</button> --}}
-                            <img src="{{ asset('storage/'.($product->image ?? 'default.png')) }}"
-                                 alt="{{ $product->title }}" loading="lazy"
-                                 class="w-full aspect-square object-contain rounded-lg bg-[#f8f8f8] block mb-3.5">
-                            <h3 class="m-0 mb-2.5 text-[13px] leading-[1.9] h-[50px] overflow-hidden">{{ $product->title }}</h3>
+                        class="grid grid-cols-2 min-[431px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 bg-white border border-[#e4e4e7] rounded-xl overflow-hidden">
+                        
+                        @foreach ($products as $product)
+                            <a href="{{ route('product.show', [$product->id]) }}"
+                            class="group relative min-w-0 bg-white p-[17px] border-l border-b border-[#e4e4e7] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(0,0,0,.08)]">
+                                @if ($product->percent)
+                                    <span
+                                            class="absolute top-[25px] right-[25px] z-10 bg-[#ef394e] text-white rounded-[5px] text-[10px] px-[7px] py-1 in-fa">{{ $product->percent }} %</span>
+                                @endif
+                                {{-- <button
+                                    class="absolute top-[22px] left-5 z-10 border-0 bg-white text-xl text-[#aaa]">♡</button> --}}
+                                <img src="{{ asset('storage/'.($product->image ?? 'default.png')) }}"
+                                    alt="{{ $product->title }}" loading="lazy"
+                                    class="w-full aspect-square object-contain rounded-lg bg-[#f8f8f8] block mb-3.5">
+                                <h3 class="m-0 mb-2.5 text-[13px] leading-[1.9] h-[50px] overflow-hidden">{{ $product->title }}</h3>
 
-                            @if ($product->secondary_price)
-                                <div class="flex items-center justify-between gap-2">
-                                    <strong class="text-[15px] in-fa">{{ number_format($product->secondary_price) }}</strong>
-                                    <span
-                                            class="text-[10px] text-[#71717a]">تومان
-                                    </span>
-                                </div>
-                                <div class="line-through text-[#a1a1aa] text-[10px] in-fa">{{ number_format($product->primary_price) }} تومان</div>
-                            @else
-                                <div class="flex items-center justify-between gap-2">
-                                    <strong class="text-[15px] in-fa">{{ number_format($product->primary_price) }}</strong>
-                                    <span
-                                            class="text-[10px] text-[#71717a]">تومان
-                                    </span>
-                                </div>
-                            @endif
-                            @if ($product->count > 0)
-                                <div class="mt-2.5 text-[10px] text-[#16a34a]">● موجود در انبار</div>
-                            @else
-                                <div class="mt-2.5 text-[10px] text-[#a31616]">● ناموجود</div>
-                            @endif
-                        </a>
-                    @endforeach
+                                @if ($product->secondary_price)
+                                    <div class="flex items-center justify-between gap-2">
+                                        <strong class="text-[15px] in-fa">{{ number_format($product->secondary_price) }}</strong>
+                                        <span
+                                                class="text-[10px] text-[#71717a]">تومان
+                                        </span>
+                                    </div>
+                                    <div class="line-through text-[#a1a1aa] text-[10px] in-fa">{{ number_format($product->primary_price) }} تومان</div>
+                                @else
+                                    <div class="flex items-center justify-between gap-2">
+                                        <strong class="text-[15px] in-fa">{{ number_format($product->primary_price) }}</strong>
+                                        <span
+                                                class="text-[10px] text-[#71717a]">تومان
+                                        </span>
+                                    </div>
+                                @endif
+                                @if ($product->count > 0)
+                                    <div class="mt-2.5 text-[10px] text-[#16a34a]">● موجود در انبار</div>
+                                @else
+                                    <div class="mt-2.5 text-[10px] text-[#a31616]">● ناموجود</div>
+                                @endif
+                            </a>
+                        @endforeach
                 </div>
 
+                <nav
+                    id="pagination"
+                    aria-label="صفحه‌بندی محصولات"
+                    class="mt-7 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#f0dfe2] bg-gradient-to-l from-white via-[#fffafa] to-[#fff1f3] px-3 py-4 shadow-[0_8px_28px_rgba(190,24,56,.07)] {{ $products->hasPages() ? '' : 'hidden' }}"
+                    data-current-page="{{ $products->currentPage() }}"
+                    data-last-page="{{ $products->lastPage() }}"
+                    data-per-page="{{ $products->perPage() }}"
+                    data-total="{{ $products->total() }}">
+                    @if ($products->hasPages())
+                        @if ($products->onFirstPage())
+                            <span class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-xl border border-[#f1d5da] bg-white text-[#a1a1aa] opacity-50 cursor-not-allowed">قبلی</span>
+                        @else
+                            <a href="{{ $products->previousPageUrl() }}" data-page="{{ $products->currentPage() - 1 }}" class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-xl border border-[#f1d5da] bg-white text-[#52525b] hover:bg-[#fff0f2]">قبلی</a>
+                        @endif
+
+                        @for ($page = 1; $page <= $products->lastPage(); $page++)
+                            @if ($page == $products->currentPage())
+                                <span aria-current="page" class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-xl bg-[#ef394e] text-white font-bold shadow-md">{{ number_format($page, 0, '.', ',') }}</span>
+                            @else
+                                <a href="{{ $products->url($page) }}" data-page="{{ $page }}" class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-xl border border-[#f1d5da] bg-white text-[#52525b] hover:bg-[#fff0f2]">{{ number_format($page, 0, '.', ',') }}</a>
+                            @endif
+                        @endfor
+
+                        @if ($products->hasMorePages())
+                            <a href="{{ $products->nextPageUrl() }}" data-page="{{ $products->currentPage() + 1 }}" class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-xl border border-[#f1d5da] bg-white text-[#52525b] hover:bg-[#fff0f2]">بعدی</a>
+                        @else
+                            <span class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-xl border border-[#f1d5da] bg-white text-[#a1a1aa] opacity-50 cursor-not-allowed">بعدی</span>
+                        @endif
+                    @endif
+                    <span class="w-full pt-1 text-center text-[11px] text-[#888]">نمایش {{ number_format($products->firstItem() ?? 0, 0, '.', ',') }} تا {{ number_format($products->lastItem() ?? 0, 0, '.', ',') }} از {{ number_format($products->total(), 0, '.', ',') }} محصول</span>
+                </nav>
+
                 <div id="empty"
-                     class="hidden bg-white border border-[#e4e4e7] rounded-xl text-center p-[70px_20px]">
+                     class="hidden bg-white border border-[#e4e4e7] rounded-xl text-center p-[70px_20px] col-span-2 min-[431px]:col-span-2 md:col-span-3 lg:col-span-4">
                     <div class="text-[45px]">🔎</div>
                     <h2 class="text-lg">محصولی پیدا نشد</h2>
                     <p class="text-[13px] text-[#777]">عبارت جستجو یا فیلترها را تغییر دهید و دوباره امتحان کنید.</p>

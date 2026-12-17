@@ -1,535 +1,1304 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="{{asset('/js/tailwind.js')}}" ></script>
-    <title>Document</title>
-    <link rel="stylesheet" href="{{asset('/css/style.css')}}">
-    <style>
-        html{
-            scroll-behavior: smooth;
-        }
-        .lable:hover .lable_1{
-            visibility: visible;
-        }
-        .hero{height:650px;background-image:url("{{asset('/storage/' . $setting['heroBanner'])}}");background-position:center;background-size:cover}
-        .collection-card{height:500px;position:relative;overflow:hidden;background:#222}
-        .collection-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
-        .collection-card:hover img{transform:scale(1.06)}
-        .collection-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 75%)}
-        .collection-overlay a{font-size:11px;letter-spacing:2px;border-bottom:1px solid white;padding-bottom:8px}
-        .technology{height:550px;background-image:url("{{asset('/storage/' . $setting['between_banner'])}}");background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
-        .product img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s ease}
-        .product:hover img{transform:scale(1.06)}
-        @media(max-width:768px){.hero{height:500px}.collection-card{height:380px}.technology{height:420px}}
-    </style>
-</head>
-<body class="font-['DoranFaNum']">
-    <div class="fixed right-0 top-56 z-10 flex flex-col items-start gap-0.5 hidden">
-        <div class="bg-[#242424] flex justify-between items-center flex group overflow-hidden">
-            <a href="" class="py-4.5 px-4.5  ">
-                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
-                </svg>
-            </a>
-            <a class="w-0 h-full font-['IRANSansXFaNum'] group text-white transition-all duration-800 group-hover:w-20 group-hover:bg-[#242424] invisible group-hover:visible cursor-pointer">خرید</a>
+@extends('app.document')
+
+@section('title', 'فروشگاه شهرپشم')
+
+@section('content')
+    <link rel="stylesheet" href="{{ asset('css/storyStyles.css') }}">
+
+    @session('clearStorage')
+        <script>
+            localStorage.clear();
+        </script>
+    @endsession
+
+    <div id="messageBox"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           invisible opacity-0 -translate-y-4">
+        {{-- <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div> --}}
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800 text-center" id="messageTitle"></p>
         </div>
-        <div class="bg-[#242424] flex justify-between items-center flex group overflow-hidden">
-            <a href="" class="py-4.5 px-4.5  ">
-                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
-                </svg>
-            </a>
-            <a class="w-0 h-full font-['IRANSansXFaNum'] group text-white transition-all duration-800 group-hover:w-20 group-hover:bg-[#242424] invisible group-hover:visible cursor-pointer">خرید</a>
+
+        <button type="button"
+            onclick="this.closest('#messageBox').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+    <div id="contactMessage"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           @if (!session('contactMessage')) invisible opacity-0 -translate-y-4 @endif">
+
+        <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
         </div>
-        <div class="bg-[#242424] flex justify-between items-center flex group overflow-hidden">
-            <a href="" class="py-4.5 px-4.5  ">
-                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
-                </svg>
-            </a>
-            <a class="w-0 h-full font-['IRANSansXFaNum'] group text-white transition-all duration-800 group-hover:w-20 group-hover:bg-[#242424] invisible group-hover:visible cursor-pointer">خرید</a>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800">
+                {{ session('contactMessage') }}
+            </p>
+           
+        </div>
+
+        <button type="button"
+            onclick="this.closest('#contactMessage').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+    <div id="setOrderMessage"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           @if (!session('clearStorage')) invisible opacity-0 -translate-y-4 @endif">
+
+        <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800">
+                سفارش با موفقیت ثبت شد
+            </p>
+            <p class="text-xs text-gray-500 mt-1">
+                سفارش شما با موفقیت در سیستم ثبت گردید.
+            </p>
+        </div>
+
+        <button type="button"
+            onclick="this.closest('#setOrderMessage').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <div id="passwordUpdate"
+        class="fixed z-[9999] top-6 left-1/2 -translate-x-1/2
+           w-[calc(100%-2rem)] sm:w-auto sm:min-w-[320px]
+           flex items-center gap-3 px-4 py-3
+           rounded-2xl bg-white border border-emerald-100
+           shadow-[0_10px_40px_rgba(0,0,0,0.10)]
+           transition-all duration-500
+           @if (!session('success')) invisible opacity-0 -translate-y-4 @endif">
+
+        <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50
+                flex items-center justify-center text-emerald-600">
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-gray-800">
+                عملیات موفقیت‌آمیز بود
+            </p>
+
+            <p class="text-xs text-gray-500 mt-1">
+                {{ session('success') }}
+            </p>
+        </div>
+
+        <button type="button"
+            onclick="this.closest('#passwordUpdate').classList.add('invisible','opacity-0','-translate-y-4')"
+            class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center
+               text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+
+    <main class="w-full overflow-x-clip text-[#263C32]">
+
+        <section class="relative isolate h-[calc(100svh-80px)] min-h-[550px] lg:min-h-0  bg-[#eae2d5]">
+
+            <!-- Background Image -->
+            <div class="absolute inset-0 -z-20">
+                <img src="{{ asset('storage/' . ($setting['heroBanner'] ?? 'default.png')) }}" alt="محصولات پشمی شهر پشم"
+                    class="h-full w-full bg-contain bg-no-repeat bg-bottom ">
+            </div>
+            {{-- <div class="absolute inset-0 -z-20">
+                <img src="{{ asset('img/hero_mobile.png') }}" alt="محصولات پشمی شهر پشم"
+                    class="h-full w-full bg-contain bg-no-repeat bg-bottom flex md:hidden">
+            </div> --}}
+
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 -z-10 bg-gradient-to-l from-[#f8f1e7] via-[#f8f1e7]/50 via-5% to-transparent">
+            </div>
+
+            <!-- Decorative Elements -->
+            <!-- <div class="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#d7b993]/20 blur-3xl"></div> -->
+            <!-- <div class="absolute -bottom-32 left-1/3 -z-10 h-80 w-80 rounded-full bg-[#d8c5a9]/30 blur-3xl"></div> -->
+
+            <!-- Content -->
+            <div class="grid min-h-[650px] max-w-[1600px] grid-cols-1 justify-items-center lg:justify-items-start items-center px-6 py-20 lg:min-h-[730px] lg:grid-cols-2 lg:px-16">
+
+
+                <!-- Text Content -->
+                <div class="relative z-10 max-w-[620px] text-center col-span-1 lg:text-right">
+
+                    <div
+                        class="mb-7 inline-flex items-center gap-2 rounded-full border border-[#1b4035]/15 bg-white/60 px-5 py-2 text-xs font-bold text-[#1b4035] backdrop-blur-md">
+                        <span class="h-2 w-2 animate-pulse rounded-full bg-[#b98a5b]"></span>
+                        تجربه‌ای متفاوت از لطافت و آرامش
+                    </div>
+                    @php
+                        $titleParts = explode('|', $setting['heroTitle']);
+                        $subTitleParts = explode('|', $setting['heroSubtitle']);
+                    @endphp
+                    <h1
+                        class="text-5xl font-black leading-[1.5] tracking-tight text-[#1b4035] sm:text-6xl lg:text-[76px] lg:leading-[1.45]">
+                        @foreach ($titleParts as $part)
+                            <span>{{ trim($part) }}</span>
+                        @endforeach
+                    </h1>
+
+                    <div class="mx-auto my-2 h-1 w-28 rounded-full bg-[#c99d72] lg:mx-0"></div>
+
+                    <p
+                        class="bg-[#b8cdbb]/30 rounded-md p-1 mx-auto max-w-lg text-base leading-9 text-[#343632] sm:text-lg lg:mx-0">
+                        @foreach ($subTitleParts as $part)
+                            <span>{{ trim($part) }}</span>
+                        @endforeach
+                    </p>
+
+
+
+                    <!-- Features -->
+                    <!-- <div class="mt-14 flex flex-wrap items-center justify-center gap-7 border-t border-[#1b4035]/10 pt-7 lg:justify-start lg:gap-8">
+
+                                    <div class="flex items-center gap-3">
+                                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/70">
+                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-5.1A11.5 11.5 0 0112 2.5a11.5 11.5 0 01-8.6 2.4c-.5 2.5-.8 5.3-.3 7.9.8 4.4 4 7.5 8.9 9.2 4.9-1.7 8.1-4.8 8.9-9.2.5-2.6.2-5.4-.3-7.9z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold">ضمانت کیفیت</p>
+                                            <p class="mt-1 text-xs text-gray-500">تضمین اصالت کالا</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/70">
+                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h13v11H3zM16 11h3l3 4v3h-6z"/>
+                                                <circle cx="7.5" cy="19" r="2"/>
+                                                <circle cx="18.5" cy="19" r="2"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold">ارسال سریع</p>
+                                            <p class="mt-1 text-xs text-gray-500">ارسال به سراسر کشور</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white/70">
+                                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0116 0v4a2 2 0 01-2 2h-2v-6h4M4 12v6h4v-6H4z"/>
+                                                <path stroke-linecap="round" d="M12 22h2"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold">پشتیبانی حرفه‌ای</p>
+                                            <p class="mt-1 text-xs text-gray-500">همراه شما در خرید</p>
+                                        </div>
+                                    </div>
+
+                                </div> -->
+
+
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="absolute bottom-8 left-8 hidden items-center gap-3 lg:flex">
+                <!-- Buttons -->
+                <div class="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                    <a href="{{ $setting['heroPrimaryButtonLink'] }}"
+                        class="group flex items-center gap-4 rounded-xl bg-[#1b4035] px-8 py-4 text-sm font-bold text-white shadow-xl shadow-[#1b4035]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#285747] hover:shadow-2xl">
+                        {{ $setting['heroPrimaryButton'] }}
+
+                        <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-2" fill="none"
+                            stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7 7-7-7 7-7" />
+                        </svg>
+                    </a>
+                    {{-- <a href="{{ $setting['heroSecondaryButtonLink'] }}"
+                           class="rounded-xl border border-[#1b4035]/25 bg-white/50 px-7 py-4 text-sm font-semibold text-[#1b4035] backdrop-blur-md transition-all duration-300 hover:bg-white">
+                            {{ $setting['heroSecondaryButton'] }}
+                        </a> --}}
+                </div>
+            </div>
+
+        </section>
+
+
+
+
+        <!-- story start section -->
+{{--
+        @if(count($main_stories)>0)
+            <div class="relative w-full bg-[#031522] md:pt-0 pt-5">
+
+                <div class="w-11/12  mx-auto flex gap-5 pt-10 max-lg:pt-5 max-lg:gap-3 items-center max-lg:justify-start rounded-[10px] overflow-x-auto [&::-webkit-scrollbar]:w-[2px] [&::-webkit-scrollbar-thumb]:bg-[#0E2E48] [&::-webkit-scrollbar-thumb]:rounded-full">
+
+                @foreach($main_stories as $main_story)
+                @if(count($main_story->story) >= 1)
+                    <section class="project-stories">
+                        <div class="main_story-card" onclick="openStory({{$main_story->id}})">
+                            <div class="main_story-ring">
+                                <img src="{{ asset('/storage/main_story/' . $main_story->img) }}" alt=" ">
+                            </div>
+                            <span>{{$main_story->title}}</span>
+                        </div>
+                    </section>
+                    
+                    <!-- Story Viewer -->
+                    <div class="main_story-modal" id="storyModal">
+                        
+                        <div class="main_story-container">
+
+                            <div class="main_story-progress" id="storyProgress"></div>
+
+                        <div class="main_story-header">
+                            <div class="main_story-user">
+                                <img src="{{ asset('/storage/main_story/' . $main_story->img) }}" alt="لوگو">
+                                <div>
+                                    <strong id="storyTitle"> هنوان سایت </strong>
+                                    <small id="storyTime">{{$main_story->summry}}</small>
+                                </div>
+                            </div>
+
+                            <button class="main_story-close" onclick="closeStory()">×</button>
+                        </div>
+
+                        <div class="main_story-content">
+                            <div class="main_story-background" id="storyBackground"></div>
+
+                            <img id="storyImage" src="" alt=" ">
+                                <video
+                                    id="storyVideo"
+                                    playsinline
+                                    preload="auto"
+                                    style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+                                </video>
+                            <div class="main_story-caption">
+                                <h3 id="storyCaption"></h3>
+                                <p id="storyDescription"></p>
+                            </div>
+                            
+                            <button class="main_story-prev" onclick="prevStory({{$main_story->id}})"></button>
+                            <button class="main_story-next" onclick="nextStory({{$main_story->id}})"></button>
+                        </div>
+                        
+                    </div>
+                </div>
+                    @endif
+                @endforeach
+
+                
+                </div>
+        @endif
+--}}
+
+        <!-- story end section -->
+
+
+
+        {{-- ABOUT / WHY SHAHRPASHM --}}
+        <section id="about" class="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20">
+
+            {{-- Background --}}
+            <div class="absolute inset-0 -z-20 bg-[#FBF8F1]">
+                <img src="{{ asset('img/why-background.png') }}" alt=""
+                    class="w-full h-full object-cover object-center">
+            </div>
+
+            {{-- Soft Overlay --}}
+            <div class="absolute inset-0 -z-10 bg-[#FBF5EA]/20"></div>
+
+            <div class="w-[92%] max-w-[1440px] mx-auto">
+
+                {{-- Title --}}
+                <div class="text-center mb-8 sm:mb-12">
+
+                    <div class="flex items-center justify-center gap-4 sm:gap-6">
+
+                        <span class="w-12 sm:w-28 h-px bg-[#B5A58C]"></span>
+
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#174B35]">
+                            چرا شهرپشم؟
+                        </h2>
+
+                        <span class="w-12 sm:w-28 h-px bg-[#B5A58C]"></span>
+
+                    </div>
+
+                    <p class="text-xs sm:text-sm lg:text-base text-[#554C3E] mt-3">
+                        انتخابی مطمئن برای زندگی سالم‌تر و آرام‌تر
+                    </p>
+
+                </div>
+
+                {{-- Content --}}
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-12 items-center">
+
+
+                    {{-- Video --}}
+                    <div class="relative rounded-[28px] overflow-hidden shadow-xl">
+
+                        <video controls poster="{{ asset('img/about-video.jpg') }}"
+                            class="w-full aspect-[16/10] object-cover">
+                            {{-- <source src="{{ asset('videos/about.mp4') }}" type="video/mp4"> --}}
+                            <source src="#" type="video/mp4">
+                        </video>
+
+                        <!-- Play Button -->
+                        <button type="button" aria-label="پخش ویدئوی معرفی شهرپشم"
+                            class="group absolute left-1/2 top-1/2
+                        -translate-x-1/2 -translate-y-1/2
+                        flex items-center justify-center
+                        w-28 h-28 rounded-full
+                        bg-white/30 backdrop-blur-md
+                        border border-white/70
+                        shadow-xl
+                        transition-all duration-300
+                        hover:scale-110 hover:bg-white/40">
+                            <span
+                                class="flex items-center justify-center
+                            w-20 h-20 rounded-full
+                            bg-[#174F3B]
+                            border border-white/50
+                            shadow-lg
+                            transition-all duration-300
+                            group-hover:bg-[#20694E]">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"
+                                    class="w-9 h-9 ml-1">
+                                    <path
+                                        d="M7 4.5a1 1 0 0 1 1.5-.86l12 7.5a1 1 0 0 1 0 1.72l-12 7.5A1 1 0 0 1 7 19.5v-15z" />
+                                </svg>
+                            </span>
+                        </button>
+
+                        <span
+                            class="absolute top-5 right-5 bg-white/90 text-[#174F35] text-xs px-4 py-2 rounded-full pointer-events-none">
+                            داستان ما
+                        </span>
+
+                    </div>
+
+                    {{-- Description --}}
+                    <div class="text-center lg:text-right py-4 sm:py-8">
+
+                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#15523A] mb-4">
+                            داستان شهرپشم
+                        </h3>
+
+                        <h4 class="text-lg sm:text-xl lg:text-2xl font-bold text-[#174B35] mb-5">
+                            {{ $setting['secondBannerTitle'] }}
+                        </h4>
+
+                        <p
+                            class="text-sm sm:text-base leading-8 sm:leading-9 text-[#51483E] max-w-xl mx-auto lg:mx-0 mb-7">
+                            {{ $setting['secondBannerSubtitle'] }}
+                        </p>
+
+                        <div class="flex justify-center lg:justify-end mt-7">
+
+                            <a href="{{ route('aboutUs.clientList') }}"
+                                class="inline-flex items-center gap-3 bg-[#07563D] hover:bg-[#0B3F2F] text-white px-7 py-3 rounded-full text-sm font-bold transition shadow-md">
+
+                                بیشتر بدانید
+                                <span>←</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        {{-- CATEGORIES --}}
+        <section id="category" class="py-7 w-full sm:py-9 lg:py-10">
+            <div class="w-11/12 mx-auto">
+
+                <div class="flex items-center gap-3 mb-5 sm:mb-6">
+                    <span class="w-8 sm:w-11 h-1 rounded-full bg-[#C6A77D]"></span>
+                    <h2 class="sm:text-xl lg:text-2xl font-black text-[#1E3F34]">
+                        دسته‌بندی محصولات
+                    </h2>
+                </div>
+
+                {{-- Categories --}}
+                <div
+                    class="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory
+                    sm:gap-4
+                    lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0
+                    overflow-y-auto
+              [&::-webkit-scrollbar]:h-1.5
+              [&::-webkit-scrollbar-thumb]:bg-[#07563D]
+              [&::-webkit-scrollbar-thumb]:rounded-full">
+
+                    @foreach ($categories as $cat)
+                        @if ($cat->title != 'بدون دسته بندی')
+                            <a href="{{ route('category.relatedProducts', $cat->id) }}"
+                                class="group flex w-[65%] shrink-0 snap-start h-[155px]
+                               flex-col overflow-hidden rounded-2xl border border-[#E8E4DA]
+                               bg-white transition duration-300 hover:-translate-y-1
+                               hover:shadow-lg hover:shadow-[#1E3F34]/10
+                               sm:w-[45%] sm:h-[175px]
+                               lg:w-auto lg:shrink">
+
+                                <div class="relative min-h-0 flex-1 overflow-hidden bg-[#F5F0E6]">
+                                    <img src="{{ asset('storage/' . ($cat->image ?? 'default.png')) }}" alt="{{ $cat->title }}"
+                                        loading="lazy"
+                                        class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                                </div>
+
+                                <div
+                                    class="flex h-11 shrink-0 items-center justify-between gap-2 bg-[#F8F6F0] px-3 sm:px-4">
+                                    <h3 class="truncate text-xs sm:text-sm font-bold text-[#1E3F34]">
+                                        {{ $cat->title }}
+                                    </h3>
+
+                                    <span
+                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1E3F34] text-white transition group-hover:-translate-x-1">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2">
+                                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                                        </svg>
+                                    </span>
+                                </div>
+
+                            </a>
+                        @endif
+                    @endforeach
+
+                </div>
+            </div>
+        </section>
+
+        {{-- SERVICES --}}
+        {{-- <section id="خدمات" class="py-2 sm:py-4">
+
+    <div class="w-[92%] max-w-[1440px] mx-auto overflow-hidden rounded-2xl border border-[#E7E2D8] bg-[#F8F6F0] px-3 py-5 sm:px-6 sm:py-6">
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+
+            @for ($i = 1; $i <= 4; $i++)
+
+                <div class="flex items-center justify-center gap-3 sm:gap-4 min-w-0 p-2 sm:p-3">
+
+                    <div class="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-white p-2.5 shadow-sm">
+                        <img
+                            src="{{ asset('storage/'.$setting['serviceImage'.$i]) }}"
+                            alt=""
+                            loading="lazy"
+                            class="w-full h-full object-contain"
+                        >
+                    </div>
+
+                    <div class="min-w-0">
+                        <h3 class="text-xs sm:text-sm font-bold text-[#1E3F34] leading-6">
+                            {{ $setting['serviceTitle'.$i] }}
+                        </h3>
+
+                        <p class="mt-1 text-[10px] sm:text-xs leading-6 text-[#7C887F]">
+                            {{ $setting['serviceSubTitle'.$i] }}
+                        </p>
+                    </div>
+
+                </div>
+
+            @endfor
+
         </div>
     </div>
-    <header class="relative z-20">
-        <nav class="flex w-full justify-between px-4 gap-10 max-xl:gap-5 py-3 items-center text-[#767676] font-['IRANSansXFaNum'] fixed top-0 right-0 z-20 bg-white ">
-            <button class="hidden max-sm:block" onclick="hamberger_menu_items('click')">
-                <svg class="size-10 text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
-                </svg>
-            </button>
-            <div class="flex gap-2 cursor-pointer max-xl:hidden">
-                <div>
-                    <a class="text-[14px] text-nowrap">سبد خرید</a>
-                </div>
-                <div>
-                    <svg class="size-5 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="flex items-center gap-15 max-xl:gap-10 max-sm:hidden">
-                <div class="flex items-center gap-10 text-[14px] pr-12 max-xl:pr-0">
-                    <div class="cursor-pointer group relative">
-                        <a href="" class="transition-all duration-400 group-hover:text-[#242424]">خانه</a>
-                        <i class="absolute bg-[#242424] transition-all duration-400 eaes left-0 bottom-0 w-0 h-[1px] delay-50 group-hover:w-full"></i>
-                    </div>
-                    <div class="cursor-pointer relative" onmouseover="mouseover('hover')" onmouseout="mouseout('hover')">
-                        <div class="lable flex items-center gap-1">
-                            <a href="" class="transition-all duration-400">دسته‌بندی</a>
-                            <svg class="size-4 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
-                            </svg>
-                        </div>
-                        <i class="lable_1 w-25 h-30 invisible absolute bg-[#242424] transition-all duration-200 left-0 top-10"></i>
-                        <div class="w-[220px] h-50 bg-[#242424] absolute top-9 right-0 opacity-0 invisible z-10 delay-75" id="nav_category">
-                            <ol class="flex flex-col gap-3 text-md text-gray-200 items-start py-6">
-                                <li><a href="" class="text-gray-300 px-4 py-1">نقره</a></li>
-                                <li><a href="" class="text-gray-300 px-4 py-1">ساعت مچی</a></li>
-                                <li><a href="" class="text-gray-300 px-4 py-1">گردنبند</a></li>
-                                <li><a href="" class="text-gray-300 px-4 py-1">بنگل</a></li>
-                                <li><a href="" class="text-gray-300 px-4 py-1">پک ها</a></li>
-                            </ol>
-                        </div>
-                    </div>
-                    <div class="items-center flex gap-1 items-center cursor-pointer group relative">
-                        <a href="" class="transition-all duration-400 group-hover:text-[#242424]">ویژگی‌ها</a>
-                        <svg class="size-4 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
-                        </svg>
-                        <i class="absolute bg-[#242424] transition-all duration-400 eaes left-0 bottom-0 w-0 h-[1px] delay-50 group-hover:w-full"></i>
-                    </div>
-                </div>
-                <div class="max-w-40 items-center max-xl:hidden">
-                    <img src="{{asset('/storage/' . $setting['logo'])}}" class="object-cover w-full h-full" alt="">
-                </div>
-                <div class="flex items-center gap-10 text-[14px]">
-                    <div class="flex gap-1 items-center cursor-pointer group relative">
-                        <a href="" class="transition-all duration-400 group-hover:text-[#242424]">خرید</a>
-                        <svg class="size-4 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
-                        </svg>
-                        <i class="absolute bg-[#242424] transition-all duration-400 eaes right-0 bottom-0 w-0 h-[1px] delay-50 group-hover:w-full"></i>
-                    </div>
-                    <div class="flex gap-1 items-center cursor-pointer group relative">
-                        <a href="" class="transition-all duration-400 group-hover:text-[#242424]">درباره ما</a>
-                        <svg class="size-4 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
-                        </svg>
-                        <i class="absolute bg-[#242424] transition-all duration-400 eaes right-0 bottom-0 w-0 h-[1px] delay-50 group-hover:w-full"></i>
-                    </div>
-                    <div class="flex gap-1 items-center cursor-pointer group relative max-md:hidden">
-                        <a href="" class="transition-all duration-400 group-hover:text-[#242424]"> وبلاگ</a>
-                        <svg class="size-4 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"  fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
-                        </svg>
-                        <i class="absolute bg-[#242424] transition-all duration-400 eaes right-0 bottom-0 w-0 h-[1px] delay-50 group-hover:w-full"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-2 items-center max-xl:hidden">
-                <div>
-                    <input type="text" name="" id="" placeholder="جستجو کنید" class="text-end max-w-30 text-[14px] outline-none">
-                </div>
-                <div>
-                    <svg class="size-5 text-[#767676]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="max-w-40 min-w-20 items-center xl:hidden max-sm:w-30">
-                <img src="{{asset('')}}" "./img/rosa_logo3.png" class="object-cover w-full" alt="">
-            </div>
-        </nav>
-        <!-- <div class="w-full flex h-[calc(100dvh-92px)] relative mt-23">
-            <div class="w-50/100 bg-[#F8F7F6] h-full">
-                <div class="w-6/12 flex flex-col gap-8 mx-auto py-20">
-                    <div>
-                        <h1 class="text-[35px] font-[500] text-[#212121] max-[1150px]:text-[30px] max-[800px]:text-[25px] flex flex-col">
-                            <span>
-                                زیبایی فقط با
-                            </span>
-                            <span class="text-[60px] max-[1150px]:text-[50px] max-[800px]:text-[40px] font-[800] text-[#E9B676]">‌رُساسیلور</span>
-                        </h1>
-                    </div>
-                    <div>
-                        <p class="text-[#212121] max-[850px]:text-[12px]">ما بهترین و زیباترین اکسسوری ها و زیورآلات رو برای شما فراهم میکنیم</p>
-                    </div>
-                    <div class="text-start">
-                        <a href="" class="py-3 px-6 font-['IRANSansXFaNum'] border border-[#CDCDCC] mt-10 text-[14px] transition-color duration-500 hover:bg-[#242424] hover:text-white">اکنون خرید کنید</a>
-                    </div>
-                </div>
-            </div>
-            <div class="w-50/100">
-                <img src="{{asset('')}}" "./img/set.png" class="object-cover w-full h-full" alt="">
-            </div>
-        </div> -->
-        <!-- <div class="max-w-80 min-w-10 max-lg:w-60 absolute top-7/12 -translate-y-1/2 right-1/2 translate-x-1/2 transition-all ">
-            <img src="{{asset('')}}" "./img/watch1.png" class="object-cover w-full animate-pic drop-shadow-xl drop-shadow-black" alt="">
-        </div> -->
-        <div class="w-full h-dvh fixed bg-black/50 top-0 right-0 invisible opacity-0 transaition-all duration-300 z-100" id="black_background">
-            <div class="w-2/3 h-full bg-[#F8F7F6] p-5 translate-x-full transaition-all duration-300" id="menu_screen">
-                <div class="flex justify-between ">
-                    <div>
-                        <div class="w-25">
-                            <img src="{{asset('')}}" "./img/rosa_logo3.png" alt="" class="w-full">
-                        </div>
-                    </div>
-                    <button class="w-5 h-5" onclick="hamberger_menu_items('close')">
-                        <svg class="size-8 fill-black dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-                        </svg>
-                    </button>
-                </div>
-                <div class="mt-8">
-                    <ul class="flex flex-col gap-8">
-                        <li class="flex items-center gap-2">
-                            <svg class="size-8 fill-black dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                <path fill-rule="evenodd" d="M11.293 3.293a1 1 0 0 1 1.414 0l6 6 2 2a1 1 0 0 1-1.414 1.414L19 12.414V19a2 2 0 0 1-2 2h-3a1 1 0 0 1-1-1v-3h-2v3a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-6.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2 6-6Z" clip-rule="evenodd"/>
-                            </svg>
+</section> --}}
 
-                            <a href="" class="text-[18px]">صفحه اصلی</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <svg class="size-8 fill-black dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                                <path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7 3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1V9a5 5 0 1 1 10 0v7.083A2.919 2.919 0 0 1 14.083 19H14a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1a2 2 0 0 0 1.732-1h.351a4.917 4.917 0 0 0 4.83-4H19a3 3 0 0 0 3-3v-2a3 3 0 0 0-3-3 7 7 0 0 0-7-7Zm1.45 3.275a4 4 0 0 0-4.352.976 1 1 0 0 0 1.452 1.376 2.001 2.001 0 0 1 2.836-.067 1 1 0 1 0 1.386-1.442 4 4 0 0 0-1.321-.843Z" clip-rule="evenodd"/>
-                            </svg>
 
-                            <a href="" class="text-[18px]">خدمات</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <svg class="size-8 text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v4m3-2 .917 11.923A1 1 0 0 1 17.92 21H6.08a1 1 0 0 1-.997-1.077L6 8h12Z"/>
-                            </svg>
+        {{-- PRODUCTS --}}
 
-                            <a href="" class="text-[18px]">فروشگاه</a>
-                        </li>
-                        <li class="flex items-center gap-2" >
-                            <svg class="size-8 fill-black dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
-                            </svg>
+        <section id="products" class="w-full py-12 lg:py-16">
 
-                            <a href="" class="text-[18px]">درباره ما</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <svg class="size-8 fill-black dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M7.978 4a2.553 2.553 0 0 0-1.926.877C4.233 6.7 3.699 8.751 4.153 10.814c.44 1.995 1.778 3.893 3.456 5.572 1.68 1.679 3.577 3.018 5.57 3.459 2.062.456 4.115-.073 5.94-1.885a2.556 2.556 0 0 0 .001-3.861l-1.21-1.21a2.689 2.689 0 0 0-3.802 0l-.617.618a.806.806 0 0 1-1.14 0l-1.854-1.855a.807.807 0 0 1 0-1.14l.618-.62a2.692 2.692 0 0 0 0-3.803l-1.21-1.211A2.555 2.555 0 0 0 7.978 4Z"/>
-                            </svg>
+            <div class="w-11/12 mx-auto">
 
-                            <a href="" class="text-[18px]">تماس با ما</a>
-                        </li>
-                    </ul>
+                {{-- Title --}}
+                <div class="text-center mb-9">
+                    <div class="flex items-center justify-center gap-5">
+                        <span class="w-14 md:w-24 h-px bg-[#B5A58C]"></span>
+
+                        <h2 class="text-2xl md:text-3xl font-black">
+                            محصولات محبوب
+                        </h2>
+
+                        <span class="w-14 md:w-24 h-px bg-[#B5A58C]"></span>
+                    </div>
+
+                    <p class="text-sm mt-3 text-[#625747]">
+                        انتخابی برتر از میان محصولات
+                    </p>
                 </div>
-                <hr class="mt-5 w-8/12 mx-auto">
-                <div class="flex flex-col gap-2">
-                    <div class="flex items-center justify-center gap-4 mt-7 px-4 py-2 bg-[#E9B676] rounded-[20px] text-white">
-                        <div>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="lg:size-5  size-3.5 fill-white">
-                                <path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/>
-                            </svg>
-                        </div>
-                        <div><a href="">ثبت نام </a></div>
-                    </div>
-                    <div class="flex justify-center">
-                        <p class="flex text-center font-medium text-[14px] w-[65%]">با ما،ایده‌های دیجیتال خود را به واقعیت تبدیل کنید.</p>
-                    </div>
-                    <div class="w-full h-10 flex justify-center items-center gap-7">
-                        <div class="w-5 h-5 items-center">
-                            <a href="">
-                                <svg class="size-8 fill-black dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"  fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" d="M21.7 8.037a4.26 4.26 0 0 0-.789-1.964 2.84 2.84 0 0 0-1.984-.839c-2.767-.2-6.926-.2-6.926-.2s-4.157 0-6.928.2a2.836 2.836 0 0 0-1.983.839 4.225 4.225 0 0 0-.79 1.965 30.146 30.146 0 0 0-.2 3.206v1.5a30.12 30.12 0 0 0 .2 3.206c.094.712.364 1.39.784 1.972.604.536 1.38.837 2.187.848 1.583.151 6.731.2 6.731.2s4.161 0 6.928-.2a2.844 2.844 0 0 0 1.985-.84 4.27 4.27 0 0 0 .787-1.965 30.12 30.12 0 0 0 .2-3.206v-1.516a30.672 30.672 0 0 0-.202-3.206Zm-11.692 6.554v-5.62l5.4 2.819-5.4 2.801Z" clip-rule="evenodd"/>
-                                </svg>
 
+                {{-- Products Grid --}}
+                <div
+                    class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory
+                    overflow-y-auto
+                    [&::-webkit-scrollbar]:h-1.5
+                    [&::-webkit-scrollbar-thumb]:bg-[#07563D]
+                    [&::-webkit-scrollbar-thumb]:rounded-full
+                    md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:pb-0
+                    lg:grid-cols-5 lg:gap-5">
+
+                    @foreach ($newProducts as $product)
+                        @php
+                            $defaultValueIds = $product->default_value_ids ?? [];
+
+                            $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : null;
+
+                            // قیمت‌ها و موجودی (برای محصول ساده: خود محصول)
+                            $displayPrimaryPrice = $product->primary_price;
+                            $displaySpecialPrice = $product->secondary_price;
+                            $displayCount = $product->count;
+
+                            // محصول متغیر: قیمت و موجودی از خود ترکیب پیش‌فرض خوانده می‌شود
+                            $featureTree = json_decode(json_encode($product->product_features ?? []), true) ?: [];
+                            $defaultLeaf = null;
+                            $defaultSelectedFeatures = [];
+
+                            // مسیر کامل ویژگی‌های ترکیب پیش‌فرض را دقیقاً با ساختار سینگل می‌سازیم.
+                            // cart.js این آرایه را از data-selected-features می‌خواند.
+                            if (!empty($featureTree) && $defaultFeatureValueId) {
+                                $findLeafWithPath = function ($features, $selectedPath = []) use (&$findLeafWithPath, $defaultFeatureValueId) {
+                                    foreach ($features as $feature) {
+                                        foreach (($feature['values'] ?? []) as $value) {
+                                            $currentPath = $selectedPath;
+                                            $currentPath[] = [
+                                                'feature' => $feature['name'] ?? $feature['title'] ?? '',
+                                                'value' => $value['name'] ?? $value['title'] ?? '',
+                                                'id' => $value['id'] ?? null,
+                                            ];
+
+                                            $children = $value['children'] ?? [];
+
+                                            if (empty($children)) {
+                                                if ((string) ($value['id'] ?? '') === (string) $defaultFeatureValueId) {
+                                                    return [
+                                                        'leaf' => $value,
+                                                        'path' => $currentPath,
+                                                    ];
+                                                }
+                                            } else {
+                                                $found = $findLeafWithPath($children, $currentPath);
+                                                if ($found) return $found;
+                                            }
+                                        }
+                                    }
+
+                                    return null;
+                                };
+
+                                $defaultResult = $findLeafWithPath($featureTree);
+                                if ($defaultResult) {
+                                    $defaultLeaf = $defaultResult['leaf'];
+                                    $defaultSelectedFeatures = $defaultResult['path'];
+                                }
+                            }
+
+                            if ($defaultLeaf) {
+                                $displayPrimaryPrice = $defaultLeaf['original_price'] ?? null;
+                                $displaySpecialPrice = $defaultLeaf['special_price'] ?? null;
+                                $displayCount = $defaultLeaf['count'] ?? 0;
+                            }
+
+                            // محصول متغیر بدون ترکیب پیش‌فرض: قیمتش مشخص نیست و مستقیم قابل خرید نیست
+                            $needsSelection = !empty($featureTree) && !$defaultLeaf;
+
+                            // قیمت نهایی قابل پرداخت
+                            $displayFinalPrice = ((float) $displaySpecialPrice > 0) ? $displaySpecialPrice : $displayPrimaryPrice;
+                        @endphp
+
+                        <div class="products group flex flex-col h-full min-w-0
+                            w-[65%] shrink-0 snap-start
+                            md:w-auto md:shrink
+                            bg-[#FFFCF6] rounded-[22px] border border-[#E9DFCF]
+                            p-3 shadow-sm hover:shadow-xl hover:-translate-y-1
+                            transition duration-300"
+                            data-product-id="{{ $product->id }}">
+
+                            {{-- Product Image + Favorite --}}
+                            <div class="relative">
+                                <a href="{{ route('product.show', $product->id) }}">
+                                    <div class="overflow-hidden rounded-[15px] bg-[#F1EDE5]">
+                                        <img src="{{ asset('storage/' . ($product->image ?? 'default.png')) }}" alt="{{ $product->title }}"
+                                            loading="lazy"
+                                            class="w-full aspect-square object-cover group-hover:scale-105 transition duration-500">
+                                    </div>
+                                </a>
+
+                                    @php
+                                        $isFavorite = in_array(
+                                            (int) $product->id,
+                                            array_map('intval', $favoriteProductIds ?? []),
+                                            true
+                                        );
+                                    @endphp
+
+                                    <button type="button"
+                                        class="favorite-btn absolute top-2 left-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-gray-500 shadow-md transition-all duration-200 hover:scale-110 disabled:cursor-wait disabled:opacity-60"
+                                        data-product-id="{{ $product->id }}"
+                                        data-add-url="{{ route('favoriteProduct.add', $product->id) }}"
+                                        data-remove-url="{{ route('favoriteProduct.remove', $product->id) }}"
+                                        data-favorited="{{ $isFavorite ? '1' : '0' }}"
+                                        aria-label="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}"
+                                        aria-pressed="{{ $isFavorite ? 'true' : 'false' }}">
+
+                                        <svg class="favorite-icon h-5 w-5 transition-colors duration-200 {{ $isFavorite ? 'text-red-500' : 'text-gray-500' }}"
+                                            viewBox="0 0 24 24" fill="{{ $isFavorite ? 'currentColor' : 'none' }}"
+                                            stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                        </svg>
+                                    </button>
+                            </div>
+
+                            {{-- Product Title --}}
+                            <a href="{{ route('product.show', $product->id) }}">
+                                <h3 class="font-bold text-sm mt-4 text-center line-clamp-1 text-[#1E3F34]">
+                                    {{ $product->title }}
+                                </h3>
+                                <h4 class="mt-2 text-center text-xs leading-6 text-[#777267] line-clamp-2 min-h-[48px]">
+                                    {{ $product->summary }}
+                                </h4>
                             </a>
+
+                            {{-- Price --}}
+                            {{-- Price --}}
+                            <div class="flex flex-wrap justify-center items-center gap-2 mt-4 min-h-8">
+
+                                @if ($displaySpecialPrice && $displaySpecialPrice > 0)
+                                    <span class="font-black text-[#14563C] text-sm">
+                                        {{ number_format($displaySpecialPrice) }}
+                                        <span class="text-xs">تومان</span>
+                                    </span>
+
+                                    <del class="text-xs text-gray-400">
+                                        {{ number_format($displayPrimaryPrice) }}
+                                    </del>
+                                @else
+                                    <span class="font-black text-[#14563C] text-sm">
+                                        {{ number_format($displayPrimaryPrice) }}
+                                        <span class="text-xs">تومان</span>
+                                    </span>
+                                @endif
+
+                            </div>
+
+                            {{-- Add To Cart --}}
+                            <div class="addToCartBtns mt-auto h-11 shrink-0" data-product-id="{{ $product->id }}"
+                                data-count="{{ $displayCount }}" data-value-ids='@json($defaultValueIds)'
+                                data-feature-value-id="{{ $defaultFeatureValueId }}"
+                                data-selected-features='@json($defaultSelectedFeatures)'
+                                data-original-price="{{ $displayPrimaryPrice }}"
+                                data-special-price="{{ $displaySpecialPrice }}">
+
+                                @if (!$needsSelection && $displayCount > 0 && (float) $displayFinalPrice > 0)
+                                    <button type="button" onclick="addToCart(this)"
+                                        class="w-full h-full flex items-center justify-center gap-2 bg-[#07563D] hover:bg-[#0B3F2F] text-white text-xs rounded-xl transition cursor-pointer">
+
+                                        <span class="font-bold">افزودن به سبد خرید</span>
+
+                                        {{-- <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7"
+                                            viewBox="0 0 24 24">
+
+                                            <path d="M3 3h2l2.5 12.5a2 2 0 002 1.5h8.8a2 2 0 002-1.6L22 8H6" />
+
+                                        </svg> --}}
+
+                                    </button>
+                                @elseif ($needsSelection && $displayCount > 0)
+                                    {{-- محصول متغیر بدون ترکیب پیش‌فرض: اول باید ویژگی انتخاب شود --}}
+                                    <a href="{{ route('product.show', $product->id) }}"
+                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-600">
+                                        انتخاب ویژگی
+                                    </a>
+                                @elseif ($displayCount > 0)
+                                    {{-- قیمت صفر یا ثبت‌نشده: افزودن به سبد ممنوع --}}
+                                    <button type="button"
+                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-500 cursor-not-allowed"
+                                        disabled>
+
+                                        جهت استعلام قیمت
+
+                                    </button>
+                                @else
+                                    <button type="button"
+                                        class="flex w-full h-full items-center justify-center rounded-full bg-red-50 text-xs font-bold text-red-600 cursor-not-allowed"
+                                        disabled>
+
+                                        عدم موجودی
+
+                                    </button>
+                                @endif
+
+                            </div>
+
                         </div>
-                        <div class="w-5 h-5 items-center">
-                            <a href="">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512 " class="size-7">
-                                    <path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/>
-                                </svg>
-                            </a>
-                        </div>
-                        <div class="w-5 h-5 items-center">
-                            <a href="">
-                                <svg class="size-8 text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
-                                </svg>
-                            </a>
-                            
-                        </div>
-                    </div>
+                    @endforeach
+
                 </div>
+
             </div>
-            <div class="h-dvh fixed bg-black/50 top-0 left-0 w-1/3" onclick="hamberger_menu_items('close')"></div>
-         </div> 
-    </header>
-    <main class="w-full relative z-10 top-15 md:top-30">
-        <section class="hero relative mb-20">
-            <div class="absolute inset-0 bg-black/25"></div>
-            <div class="relative z-10 h-full flex flex-col justify-center items-center text-center text-white px-5">
-                <!-- <p class="tracking-[7px] text-sm mb-6">به همراه ما بدرخشید</p> -->
-                <h1 class="text-4xl md:text-7xl font-bold tracking-wider mb-6 px-2 py-1">{{$setting['heroTitle']}}</h1>
-                <p class="text-sm md:text-lg mb-9 bg-white/20 px-2 py-1">{{$setting['heroSubtitle']}}</p>
-                <a href="{{$setting['heroPrimaryButtonLink']}}" class="border border-white px-10 py-4 text-xs tracking-[3px] hover:bg-white hover:text-black transition">{{$setting['heroSecondaryButton']}}</a>
+
+        </section>
+
+
+
+        {{-- CUSTOMER REVIEWS --}}
+
+        <section id="reviews" dir="rtl"
+            class="relative isolate overflow-hidden
+            w-11/12 mx-auto my-10
+            py-7 sm:py-9
+            rounded-[30px] bg-[#F8F1E4]">
+
+            {{-- Background --}}
+            <div class="absolute inset-0 -z-10 pointer-events-none">
+
+                {{-- Desktop Background --}}
+                <img src="{{ asset('img/reviews-bg.png') }}" alt=""
+                    class="hidden sm:block w-full h-full object-cover object-center">
+
+                {{-- Mobile Background --}}
+                <img src="{{ asset('img/reviews-bg-mobile.png') }}" alt=""
+                    class="block sm:hidden w-full h-full object-cover object-center">
+
+            </div>
+
+            <div class="w-full mx-auto px-5 lg:px-8">
+
+                {{-- Heading --}}
+                <div class="text-center mb-6">
+                    <h2 class="text-xl sm:text-2xl font-black text-[#214633]">
+                        رضایت مشتریان ما
+                    </h2>
+
+                    <p class="mt-1 text-xs sm:text-sm text-[#626B55]">
+                        اعتماد شما، بزرگ‌ترین انگیزه ما برای بهتر شدن است.
+                    </p>
+                </div>
+
+                {{-- Reviews --}}
+                <div class="flex gap-2 overflow-x-auto w-full [&::-webkit-scrollbar]:w-0">
+
+                    @foreach ($staticUsers as $staticUser)
+                        <div class="relative bg-[#FFFCF5]/95 rounded-2xl border border-white/80 px-4 py-2 w-full max-w-[240px] min-w-[240px] md:max-w-[280px] md:min-w-[280px] lg:max-w-[300px] lg:min-w-[300px] h-[260px] md:h-[230px] lg:h-[250px] flex flex-col items-center justify-center shadow-[0_6px_20px_rgba(91,75,48,0.07)] transition-all duration-300">
+                            <img src="{{ asset('img/user.png') }}" alt="{{ $staticUser->name }}" class="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full object-cover border-[3px] border-[#E4E0C5] shrink-0">
+                            <h3 class="mt-2 md:mt-2 lg:mt-3 text-xs md:text-sm font-bold text-[#244632] shrink-0"> {{ $staticUser->name }} </h3>
+                            <p class="mt-2 md:mt-2 lg:mt-3 text-[11px] md:text-xs lg:text-sm text-[#45483C] leading-6 md:leading-6 lg:leading-7 text-center line-clamp-3 overflow-hidden">
+                                {{ $staticUser->message }}
+                            </p>
+                        </div>
+                    @endforeach
+
+                </div>
             </div>
         </section>
-        <div class="">
-            <div class="text-center w-full flex justify-center items-center gap-5">
-                <div class="w-30 border border-sm h-0 border-[#242424] max-sm:w-15"></div>
-                    <h3 class="text-[26px] max-sm:text-[22px] font-bold font-['IRANSansXFaNum']">{{$setting['categoryTitle']}}</h3>
-                <div class="w-30 border border-sm h-0 border-[#242424] max-sm:w-15"></div>
+
+
+        {{-- NEWSLETTER --}}
+        <section class="w-full py-8">
+
+            <div class="w-11/12 mx-auto relative overflow-hidden rounded-[30px] min-h-[190px]">
+
+                {{-- Background Image --}}
+                <div class="absolute inset-0">
+                    <img src="{{ asset('img/newsletter.jpg') }}" alt=""
+                        class="w-full h-full object-cover object-center">
+                </div>
+
+                {{-- Content --}}
+                <div class="relative z-10 grid md:grid-cols-3 items-center gap-5 p-7 md:p-10 md:pr-34 min-h-[190px]">
+
+
+
+                    <div class="text-center md:text-right md:col-span-2">
+
+                        <h3 class="text-xl font-black mb-3 text-[#123F30]">
+                            با ما بمانید
+                        </h3>
+
+                        <p class="text-sm leading-7 text-[#574D3F] mb-5">
+                            برای دریافت جدیدترین محصولات و پیشنهادهای ویژه
+                            در خبرنامه عضو شوید.
+                        </p>
+
+                        <form action="#" method="POST" class="flex flex-col sm:flex-row items-center gap-3">
+
+                            @csrf
+
+                            <input type="text" name="email" placeholder="شماره موبایل یا ایمیل خود را وارد کنید"
+                                class="w-full flex-1 bg-white/90 rounded-full px-5 py-3 text-sm outline-none border border-[#E5D8C5] focus:border-[#14563C]">
+
+                            <button type="submit"
+                                class="w-full sm:w-auto bg-[#07563D] hover:bg-[#0B3F2F] text-white px-7 py-3 rounded-full text-sm transition whitespace-nowrap">
+                                عضویت در خبرنامه
+                            </button>
+
+                        </form>
+                        <div class="hidden md:block"></div>
+
+                    </div>
+
+                </div>
             </div>
-            <div class="flex justify-between mb-10 w-full my-5 mt-15 px-5 max-sm:flex-wrap">
-                <a class="w-[200px] h-[250px] max-sm:w-[150px] max-sm:h-[200px] flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
-                    <div class="w-full bg-[#F8F7F6]">
-                        <img src="{{asset('')}}" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
-                    </div>
-                    <div>
-                        <h3 class="text-[18px] p-5">گردنبند</h3>
-                    </div>
-                </a>
-                <a class="w-[200px] h-[250px] max-sm:w-[150px] max-sm:h-[200px] flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
-                    <div class="w-full bg-[#F8F7F6]">
-                        <img src="{{asset('')}}"  class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
-                    </div>
-                    <div>
-                        <h3 class="text-[18px] p-5">گوشواره</h3>
-                    </div>
-                </a>
-                <a class="w-[200px] h-[250px] max-sm:w-[150px] max-sm:h-[200px] flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
-                    <div class="w-full bg-[#F8F7F6]">
-                        <img src="{{asset('')}}"  class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
-                    </div>
-                    <div>
-                        <h3 class="text-[18px] p-5">انگشتر</h3>
-                    </div>
-                </a>
-                <a class="w-[200px] h-[250px] max-sm:w-[150px] max-sm:h-[200px] flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
-                    <div class="w-full bg-[#F8F7F6]">
-                        <img src="{{asset('')}}"  class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
-                    </div>
-                    <div>
-                        <h3 class="text-[18px] p-5">حلقه ها</h3>
-                    </div>
-                </a>
-                <a class="w-[200px] h-[250px] max-sm:w-[150px] max-sm:h-[200px] flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
-                    <div class="w-full bg-[#F8F7F6]">
-                        <img src="{{asset('')}}" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
-                    </div>
-                    <div>
-                     <h3 class="text-[18px] p-5">دستبند</h3>
-                    </div>
-                </a>
-                <a class="w-[200px] h-[250px] max-sm:w-[150px] max-sm:h-[200px] flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
-                    <div class="w-full bg-[#F8F7F6]">
-                        <img src="{{asset('')}}" "./img/Sterling-Silver-Dangles-Earrings-1-360x360.jpg" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
-                    </div>
-                    <div>
-                        <h3 class="text-[18px] p-5">گوشواره</h3>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <section id="about" class="py-24 px-6 md:px-20 text-center">
-            <p class="text-xs tracking-[5px] text-gray-500 mb-7">فلسفه ما</p>
-            <h2 class="text-3xl md:text-5xl font-semibold text-zinc-700 mb-8">{{$setting['title_product_grid']}}</h2>
-            <p class="max-w-3xl mx-auto text-gray-500 leading-8 text-sm md:text-base">
-             {{$setting['subtitle_product_grid']}}
+        </section>
+
+        {{-- ABOUT BANNER --}}
+        {{-- <section id="about" class="pb-8 sm:pb-10">
+
+    <div class="relative mx-auto min-h-[150px] sm:min-h-[165px] w-[92%] max-w-[1440px] overflow-hidden rounded-2xl bg-[#F3EEE4]">
+
+        <img
+            src="{{ asset('storage/'.$setting['secondBanner']) }}"
+            alt="درباره شهرپشم"
+            loading="lazy"
+            class="absolute inset-0 h-full w-full object-cover object-left"
+        >
+
+        <div class="absolute inset-0 bg-gradient-to-l from-[#F3EEE4] via-[#F3EEE4]/95 to-transparent"></div>
+
+        <div class="absolute right-0 top-0 z-10 flex h-full w-[52%] flex-col items-start justify-center gap-2 px-4 sm:px-8 text-right">
+
+            <span class="text-xs font-bold text-[#8B795D]">
+                درباره شهرپشم
+            </span>
+
+            <h2 class="text-lg sm:text-2xl font-black leading-relaxed text-[#1E3F34]">
+                {{ $setting['secondBannerTitle'] }}
+            </h2>
+
+            <p class="line-clamp-2 text-[10px] sm:text-xs leading-6 text-[#4F6055]">
+                {{ $setting['secondBannerSubtitle'] }}
             </p>
-            <a href="#" class="inline-block mt-9 border-b border-black pb-2 text-xs tracking-widest">ABOUT CITIZEN</a>
-        </section>
 
-        <section id="collections" class="px-5 md:px-16 pb-24">
-            <div class="text-center mb-12">
-                <p class="text-xs tracking-[5px] text-gray-500 mb-4">EXPLORE</p>
-                <h2 class="text-3xl md:text-4xl font-semibold text-zinc-700 ">{{$setting['product_grid_title2']}}</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <article class="collection-card"><img src="{{asset('/storage/' . $setting['product1_img'])}}" alt="Classic wristwatch"><div class="collection-overlay"><p class="text-xs tracking-[4px] mb-4">{{$setting['product1_title']}}</p><h3 class="text-3xl md:text-4xl mb-6">{{$setting['product1_subtitle']}}</h3><a href="{{$setting['product1_button_link']}}">{{$setting['product1_button']}} →</a></div></article>
-                <article class="collection-card"><img src="{{asset('/storage/' . $setting['product2_img'])}}" alt="Eco Drive style watch"><div class="collection-overlay"><p class="text-xs tracking-[4px] mb-4">{{$setting['product2_title']}}</p><h3 class="text-3xl md:text-4xl mb-6">{{$setting['product2_subtitle']}}</h3><a href="{{$setting['product2_button_link']}}">{{$setting['product2_button']}} →</a></div></article>
-                <article class="collection-card"><img src="{{asset('/storage/' . $setting['product3_img'])}}" alt="Sport watch"><div class="collection-overlay"><p class="text-xs tracking-[4px] mb-4">{{$setting['product3_title']}}</p><h3 class="text-3xl md:text-4xl mb-6">{{$setting['product3_subtitle']}}</h3><a href="{{$setting['product3_button_link']}}">{{$setting['product3_button']}} →</a></div></article>
-                <article class="collection-card"><img src="{{asset('/storage/' . $setting['product4_img'])}}" alt="Modern wristwatch"><div class="collection-overlay"><p class="text-xs tracking-[4px] mb-4">{{$setting['product4_title']}}</p><h3 class="text-3xl md:text-4xl mb-6">{{$setting['product4_subtitle']}}</h3><a href="{{$setting['product4_button_link']}}">{{$setting['product4_button']}} →</a></div></article>
-            </div>
-        </section>
+            <a href="{{ route('aboutUs.list') }}"
+            class="mt-1 inline-flex items-center gap-2 rounded-lg bg-[#1E3F34] px-4 py-2 text-[10px] sm:text-xs font-bold text-white transition hover:bg-[#142E26]">
 
-        <section id="technology" class="technology relative">
-            <div class="absolute inset-0 bg-black/40"></div>
-            <div class="relative z-10 text-white text-center px-5">
-                <p class="text-xs tracking-[5px] mb-6">تکنولوژی نوری</p>
-                <h2 class="text-4xl md:text-6xl font-semibold text-zinc-700 mb-7">{{$setting['title_banner']}}</h2>
-                <p class="max-w-xl mx-auto text-sm leading-7 mb-9">{{$setting['sub_title_banner']}}</p>
-                <a href="{{$setting['link_button_banner']}}" class="border border-white px-10 py-4 text-xs tracking-widest hover:bg-white hover:text-black transition">{{$setting['button_banner']}}</a>
-            </div>
-        </section>
+                {{ $setting['secondBannerButton'] }}
 
-        <section class="py-24 px-5 md:px-16">
-            <div class="text-center mb-14"><p class="text-xs tracking-[5px] text-gray-500 mb-4">کلکسیون ما</p><h2 class="text-3xl md:text-4xl font-semibold text-zinc-700">Featured Watches</h2></div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="product"><div class="bg-[#f5f5f5] overflow-hidden"><img src="{{asset('')}}" alt="Classic watch"></div><p class="mt-5 text-xs text-gray-400">MEN'S WATCH</p><h3 class="mt-2 text-sm">Classic Collection</h3></div>
-                <div class="product"><div class="bg-[#f5f5f5] overflow-hidden"><img src="{{asset('')}}" alt="Modern watch"></div><p class="mt-5 text-xs text-gray-400">MEN'S WATCH</p><h3 class="mt-2 text-sm">Modern Collection</h3></div>
-                <div class="product"><div class="bg-[#f5f5f5] overflow-hidden"><img src="{{asset('')}}" alt="Elegant watch"></div><p class="mt-5 text-xs text-gray-400">WOMEN'S WATCH</p><h3 class="mt-2 text-sm">Elegant Collection</h3></div>
-                <div class="product"><div class="bg-[#f5f5f5] overflow-hidden"><img src="{{asset('')}}" alt="Premium watch"></div><p class="mt-5 text-xs text-gray-400">PREMIUM WATCH</p><h3 class="mt-2 text-sm">Premium Collection</h3></div>
-            </div>
-        </section>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
 
-        <section id="news" class="bg-[#f5f5f5] py-24 px-6 text-center">
-            <p class="text-xs tracking-[5px] text-gray-500 mb-5">اخرین اپدیت</p><h2 class="text-4xl font-semibold text-zinc-700 mb-10">{{$setting['titlenews']}}</h2>
-            <a href="{{$setting['newsbuttonlink']}}" class="border-b border-black pb-2 text-xs tracking-widest">{{$setting['newsbutton']}} →</a>
-        </section>
+            </a>
+        </div>
+
+    </div>
+</section> --}}
+
     </main>
-    <footer class="font-['IRANSansXFaNum'] mt-30">
-        <div class="bg-zinc-700 font-['IRANSansXFaNum'] flex gap-6 justify-evenly max-md:flex-col ">
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
-                <div><img src="{{asset('/storage/' . $setting['serviceImage1'])}}"  alt=""></div>
-                <div class="text-white">
-                    <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle1']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle1']}}</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
-                <div><img src="{{asset('/storage/' . $setting['serviceImage2'])}}" alt=""></div>
-                <div class="text-white">
-                    <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle2']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle2']}}</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
-                <div><img src="{{asset('/storage/' . $setting['serviceImage3'])}}"  alt=""></div>
-                <div class="text-white">
-                    <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle3']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle3']}}</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
-                <div><img src="{{asset('/storage/' . $setting['serviceImage4'])}}"  alt=""></div>
-                <div class="text-white">
-                    <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle4']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle4']}}</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
-                <div><img src="{{asset('/storage/' . $setting['serviceImage5'])}}" alt=""></div>
-                <div class="text-white">
-                    <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle5']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle5']}}</span>
-                </div>
-            </div>
-        </div>
-        <div class="flex w-full py-5 gap-3 bg-[#F8F7F6] max-lg:flex-col">
-            <div class="w-[70%] flex flex-col gap-3 px-3 max-lg:w-full">
-                <div>
-                    <h4 class="text-[18px] font-bold">{{$setting['footerBrandName']}}</h4>
-                </div>
-                <div>
-                    <p class="text-[14.5px] text-gray-500">{{$setting['footerBrandDescription']}}</p>
-                </div>
-                <div class="flex items-center justify-center">
-                    <div class="w-26">
-                        <img src="{{asset('')}}" "./img/enamad-logo.webp" alt="">
-                    </div>
-                    <div class="w-26">
-                        <img src="{{asset('')}}" "./img/samandehi-logo.png" alt="">
-                    </div>
-                    <div class="w-26">
-                        <img src="{{asset('')}}" "./img/لوگو-اتحادیه-کشوری-کسب-و-کارهای-مجازی-2048.webp" class="w-full" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="w-[30%] flex justify-between pl-20 max-lg:w-8/12 px-5">
-                @if($setting['footerServicesTitle'])
-
-                <div class="flex flex-col gap-3">
-                    <span class="text-[16px] font-bold items-center">{{$setting['footerServicesTitle']}}</span>
-                    <ul class="flex flex-col gap-3 text-[14px] text-gray-500">
-                        @foreach($setting['footerServices'] as $servies)
-                          <li><a href="{{$servies->url}}">{{$servies->title}}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif
-                @if($setting['footerCategoriesTitle'])
-
-                <div class="flex flex-col gap-3">
-                    <span class="text-[16px] font-bold items-center">{{$setting['footerCategoriesTitle']}}</span>
-                    <ul class="flex flex-col gap-3 text-[14px] text-gray-500">
-                        @foreach($setting['footerCategories'] as $value)
-                          <li><a href="{{$value->url}}">{{$value->title}}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif
-              
-                <div class="flex flex-col gap-5">
-                    <span class="text-[16px] font-bold items-center">{{$setting['footerAboutTitle']}}</span>
-                    <ul class="flex flex-col gap-3 text-[14px] text-gray-500">
-                        <li><a href="">{{$setting['footerPhone']}}</a></li>
-                        <li><a href="">{{$setting['footerEmail']}}</a></li>
-                        <li><a href="">{{$setting['footerAddress']}}</a></li>
-                    </ul>
-                    <div class="flex flex-col gap-2 items-start">
-                        <span class="font-bold">شبکه‌های اجتماعی</span>
-                        <span class="flex gap-3">
-                            <a href = "{{$setting['footerInstagram']}}">
-                                <svg class="size-7 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
-                                </svg>
-                            </a>
-                            <a href = "{{$setting['footerTelegram']}}">
-                                <svg class="size-7 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
-                                </svg>
-                            </a>
-                            <a href = "{{$setting['footerRubika']}}">
-                                <svg class="size-7 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
-                                </svg>
-                            <a href = "{{$setting['footerBale']}}">
-                                <svg class="size-7 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
-                                </svg>
-                            <a href = "{{$setting['footerEitaa']}}">
-                                <svg class="size-7 text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
-                                </svg>
-                            </a>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <hr class="text-gray-300">
-        <div class="flex justify-center items-center py-5 bg-[#F8F7F6] text-gray-500 max-lg:text-[14px]">
-            <span>{{$setting['footerDesignerText']}}{{$setting['footerDesignerPhone']}}</span>
-        </div>
-    </footer>
     <script>
-        let nav_category=document.getElementById("nav_category")
-        function mouseover(god){
-            if(god=="hover"){
-            nav_category.classList.remove("invisible",)
-            nav_category.classList.add("opacity-[100%]","transition-all","duration-500","ease-in-out","translate-y-5")
-        }
-        }
-        function mouseout(god){
-            if(god=="hover"){
-            nav_category.classList.add("invisible")
-            nav_category.classList.remove("opacity-[100%]","transition-all","duration-600","ease-in-out","translate-y-5")
-        }
-        }
-        let black_background= document.getElementById("black_background")
-    let menu_screen=document.getElementById("menu_screen")
+        const contactMessage = document.getElementById('contactMessage')
+        let timeout
 
-    function hamberger_menu_items(tab){
-        if(tab == 'click'){
-            black_background.classList.remove("invisible", 'opacity-0')
-            menu_screen.classList.remove("translate-x-full")
+        if (contactMessage && !contactMessage.classList.contains('invisible')) {
+            setTimeout(() => {
+                contactMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
+            }, 3000)
         }
-        if(tab == 'close'){
-           black_background.classList.add("invisible", 'opacity-0')
-            menu_screen.classList.add("translate-x-full")
+        
+        const setOrderMessage = document.getElementById('setOrderMessage')
+
+        function showMessage(content){
+            document.getElementById('messageBox').classList.remove('invisible', 'opacity-0', '-translate-y-4')
+            document.getElementById('messageTitle').innerText = content
+            clearTimeout(timeout)
+            timeout = setTimeout(()=>{
+                document.getElementById('messageBox').classList.add('invisible', 'opacity-0', '-translate-y-4')
+            }, 3000)
         }
-    }
+
+        if (setOrderMessage && !setOrderMessage.classList.contains('invisible')) {
+            setTimeout(() => {
+                setOrderMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
+            }, 3000)
+        }
+        // Favorite products: add / remove with AJAX
+        document.addEventListener('click', function (event) {
+            const button = event.target.closest('.favorite-btn');
+
+            if (!button || button.disabled) return;
+
+            const isFavorite = button.dataset.favorited === '1';
+            const url = isFavorite ? button.dataset.removeUrl : button.dataset.addUrl;
+            const icon = button.querySelector('.favorite-icon');
+            const previousIcon = icon.innerHTML;
+
+            button.disabled = true;
+
+            // نمایش لودر روی قلب
+            icon.innerHTML = `
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" opacity=".25"></circle>
+                <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            `;
+            icon.classList.add('animate-spin');
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+
+                success: function (response) {
+                    if (response.success) {
+                        const newState = !isFavorite;
+
+                        button.dataset.favorited = newState ? '1' : '0';
+                        button.setAttribute('aria-pressed', newState ? 'true' : 'false');
+                        button.setAttribute(
+                            'aria-label',
+                            newState ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول'
+                        );
+
+                        icon.innerHTML = `
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        `;
+
+                        icon.setAttribute('fill', newState ? 'currentColor' : 'none');
+                        icon.classList.toggle('text-red-500', newState);
+                        icon.classList.toggle('text-gray-500', !newState);
+                    } else {
+                        icon.innerHTML = previousIcon;
+                        // alert(response.message || 'عملیات انجام نشد.');
+                        showMessage(response.message || 'عملیات انجام نشد.');
+                    }
+                },
+
+                error: function (xhr) {
+                    icon.innerHTML = previousIcon;
+                    // alert(xhr.responseJSON?.message || 'خطا در ثبت علاقه‌مندی');
+                    showMessage(xhr.responseJSON?.message || 'خطا در ثبت علاقه‌مندی');
+                },
+
+                complete: function () {
+                    icon.classList.remove('animate-spin');
+                    button.disabled = false;
+                }
+            });
+        });
+
+        const passwordUpdate = document.getElementById('passwordUpdate')
+
+        if (passwordUpdate && !passwordUpdate.classList.contains('invisible')) {
+            setTimeout(() => {
+                passwordUpdate.classList.add(
+                    'invisible',
+                    'opacity-0',
+                    '-translate-y-4'
+                )
+            }, 3000)
+        }
+
+
+
+
+
+
+
+    //////////////////////////////////////////        story section \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+        let datas 
+        let id_main_story
+        let currentStory = 0;
+        let animationFrame;
+        let startTime = 0;
+        let elapsed = 0;
+        let paused = false;
+        const duration = 5000;
+        const modal = document.getElementById("storyModal");
+        const image = document.getElementById("storyImage");
+        const video = document.getElementById("storyVideo");
+        const background = document.getElementById("storyBackground");
+        const progress = document.getElementById("storyProgress");
+
+        function openStory(id) {
+            $.ajax({
+                url: "{{route('main_story.add_store')}}",
+                type: "POST",
+                dataType: "json",
+                data: {'_token' : "{{csrf_token()}}" , 'id' : id},
+                success: function(data){
+                    datas = data
+                    id_main_story = id
+                    currentStory = 0;
+                    modal.classList.add("active");
+                    document.body.style.overflow = "hidden";
+                    console.log(datas)
+                    console.log(id_main_story)
+                    showStory(data);
+                }
+            })
+        }
+        function closeStory() {
+            cancelAnimationFrame(animationFrame);
+
+            video.pause();
+            video.onended = null;
+            video.onloadedmetadata = null;
+
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+        function showStory(data) {
+            cancelAnimationFrame(animationFrame);
+            video.pause();
+            video.onended = null;
+            video.onloadedmetadata = null;
+            paused = false;
+            elapsed = 0;
+            const story = data[currentStory];
+            document.getElementById("storyTitle").textContent = story.title;
+            document.getElementById("storyCaption").textContent = story.title;
+            document.getElementById("storyDescription").textContent = story.summry;
+            background.style.backgroundImage = `bg-[url("asset('storage/story/')")]` + story.path;
+            console.log(background)
+            progress.innerHTML = "";
+            data.forEach((item, index) => {
+                const bar = document.createElement("div");
+                bar.className = "progress-item";
+
+                const fill = document.createElement("div");
+                fill.className = "progress-fill";
+
+                if (index < currentStory) {
+                    fill.style.width = "100%";
+                }
+
+                bar.appendChild(fill);
+                progress.appendChild(bar);
+            });
+            if (story.format === "mp4") {
+                image.style.display = "none";
+                video.style.display = "block";
+                video.controls = false;
+                video.muted = false;
+                video.src = `{{asset('storage/story')}}`+ '/' + story.path;
+                video.load();
+                // console.log(video.src)
+                video.onloadedmetadata = () => {
+                    if (!modal.classList.contains("active")) return;
+
+                    video.play().then(() => {
+                        startProgress(data);
+                    }).catch(() => {
+                        // اگر مرورگر پخش خودکار با صدا را مسدود کرد
+                        video.controls = true;
+                    });
+                };
+
+                video.onended = () => {
+                    nextStory(data);
+                };
+
+            } else {
+                console.log("img")
+                video.style.display = "none";
+                video.removeAttribute("src");
+                video.load();
+
+                image.style.display = "block";
+                image.src = `{{asset('/storage/story')}}`+ '/' + story.path;
+                console.log(image.src)
+                startProgress(data);
+            }
+        }
+        function startProgress(data) {
+            paused = false;
+            startTime = performance.now() - elapsed;
+
+            function update(now) {
+                if (paused || !modal.classList.contains("active")) return;
+
+                let percentage;
+
+                if (data[currentStory].format === "mp4") {
+                    if (!video.duration || !isFinite(video.duration)) {
+                        animationFrame = requestAnimationFrame(update);
+                        return;
+                    }
+
+                    percentage = (video.currentTime / video.duration) * 100;
+
+                } else {
+                    elapsed = now - startTime;
+                    percentage = (elapsed / duration) * 100;
+                }
+
+                const fill = progress.children[currentStory]
+                    .querySelector(".progress-fill");
+
+                fill.style.width = Math.min(percentage, 100) + "%";
+
+                if (
+                    data[currentStory].format !== "mp4" &&
+                    elapsed >= duration
+                ) {
+                    nextStory();
+                    return;
+                }
+
+                animationFrame = requestAnimationFrame(update);
+            }
+
+            animationFrame = requestAnimationFrame(update);
+        }
+        function nextStory() {
+
+            if (currentStory < datas.length - 1) {
+                currentStory++;
+                showStory(datas);
+            } else {
+                closeStory();
+            }
+
+        }
+        function prevStory() {
+
+            if (currentStory > 0) {
+                currentStory--;
+                showStory(datas);
+            }
+
+        }
+        function pauseStory() {
+
+            if (paused) return;
+
+            paused = true;
+            cancelAnimationFrame(animationFrame);
+
+            if (datas[currentStory].format === "mp4") {
+                video.pause();
+            } else {
+                elapsed = performance.now() - startTime;
+            }
+
+        }
+        function resumeStory() {
+
+            if (!paused) return;
+
+            if (datas[currentStory].format === "mp4") {
+
+                video.play().then(() => {
+                    startProgress(datas);
+                }).catch(() => {});
+
+            } else {
+
+                paused = false;
+                startProgress(datas);
+
+            }
+
+        }
+        modal.addEventListener("mouseenter", () => {
+            pauseStory()
+        });
+        modal.addEventListener("mouseleave", () => {
+            resumeStory();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (!modal.classList.contains("active")) return;
+
+            if (e.key === "ArrowRight") prevStory(id_main_story);
+            if (e.key === "ArrowLeft") nextStory(id_main_story);
+            if (e.key === "Escape") closeStory();
+        });
+
+        // اتصال توابع به دکمه‌های HTML
+        window.openStory = openStory;
+        window.closeStory = closeStory;
+        window.nextStory = nextStory;
+        window.prevStory = prevStory;
+
+        let currentSlide = 0;
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        function showSlide(index) {
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+            
+            // تغییر جهت حرکت به راست (مثبت) برای RTL
+            slides.style.transform = `translateX(${currentSlide * 100}%)`;
+        }
+        // معکوس کردن عملکرد دکمه‌ها برای RTL
+        document.querySelector('.next').addEventListener('click', () => showSlide(currentSlide - 1));
+        document.querySelector('.prev').addEventListener('click', () => showSlide(currentSlide + 1));
+        // تغییر جهت حرکت اتوماتیک
+        setInterval(() => showSlide(currentSlide - 1), 5000);
+
+        // مقداردهی اولیه
+        showSlide(0);
+
+        
     </script>
-</body>
-</html>
+@endsection
