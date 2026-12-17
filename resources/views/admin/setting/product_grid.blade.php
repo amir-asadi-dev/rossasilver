@@ -30,7 +30,7 @@
                     <label for="title_product_grid" class="text-sm font-medium text-gray-700">عنوان بخش</label>
                     <div class="md:col-span-2">
                         <input type="text" id="title_product_grid" name="setting[title_product_grid]"
-                            value="{{ $title_product_grid->meta_value ?? '' }}"
+                            value="{{ $setting['title_product_grid'] ?? '' }}"
                             placeholder="شروع‌ بهترین ها، همین حالا"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
@@ -42,7 +42,7 @@
                         همه»</label>
                     <div class="md:col-span-2">
                         <input type="text" id="subtitle_product_grid" name="setting[subtitle_product_grid]"
-                            value="{{ $subtitle_product_grid->meta_value ?? '' }}" placeholder="مثلا: مشاهده همه"
+                            value="{{ $setting['subtitle_product_grid'] ?? '' }}" placeholder="مثلا: مشاهده همه"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -53,7 +53,7 @@
                         </label>
                     <div class="md:col-span-2">
                         <input type="text" id="product_grid_title2" name="setting[product_grid_title2]"
-                            value="{{ $product_grid_title2->meta_value ?? '' }}"
+                            value="{{ $setting['product_grid_title2'] ?? '' }}"
                             placeholder="مثلا ساعت سیتیزن"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition"
                             >
@@ -88,7 +88,7 @@
                     <div class="md:col-span-2">
                         <div
                             class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="productimg" src="{{ $product1_img->meta_value ?? asset('storage/default.png') }}"
+                            <img id="productimg" src="{{ $setting['product1_img'] ?? asset('storage/default.png') }}"
                                 alt=""
                                 class="w-full h-40 object-contain rounded-lg mb-3 {{ isset($product1_img) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -112,7 +112,7 @@
                     <label for="product1_title" class="text-sm font-medium text-gray-700">عنوان</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product1_title" name="setting[product1_title]"
-                            value="{{ $product1_title->meta_value ?? '' }}" placeholder="مثلا: برای خودم"
+                            value="{{ $setting['product1_title'] ?? '' }}" placeholder="مثلا: برای خودم"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -132,8 +132,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                     <label for="product1_button" class="text-sm font-medium text-gray-700">متن دکمه</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="product1_button" name="setting[product1_button]"
-                            value="{{ $product1_button->meta_value ?? '' }}" placeholder="مثلا: شروع خرید"
+                        <input type="text" id="" name="setting[product1_button]"
+                            value="{{ $setting['product1_button'] ?? '' }}" placeholder="مثلا: شروع خرید"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -143,7 +143,7 @@
                     <label for="product1_button_link" class="text-sm font-medium text-gray-700">لینک دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product1_button_link" name="setting[product1_button_link]"
-                            value="{{ $product1_button_link->meta_value ?? '' }}"
+                            value="{{ $setting['product1_button_link'] ?? '' }}"
                             placeholder="https://example.com/shop"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition"
                             dir="ltr">
@@ -178,7 +178,7 @@
                     <div class="md:col-span-2">
                         <div
                             class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="product2_img" src="{{ $product2_img->meta_value ?? asset('storage/default.png') }}"
+                            <img id="product2_img" src="{{ $setting['product2_img'] ?? asset('storage/default.png') }}"
                                 alt=""
                                 class="w-full h-40 object-contain rounded-lg mb-3 {{ isset($product2_img) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -202,7 +202,7 @@
                     <label for="product2_title" class="text-sm font-medium text-gray-700">عنوان</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product2_title" name="setting[product2_title]"
-                            value="{{ $product2_title->meta_value ?? '' }}" placeholder="مثلا: برای هدیه"
+                            value="{{ $setting['product2_title'] ?? '' }}" placeholder="مثلا: برای هدیه"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -223,7 +223,7 @@
                     <label for="product2_button" class="text-sm font-medium text-gray-700">متن دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product2_button" name="setting[product2_button]"
-                            value="{{ $product2_button->meta_value ?? '' }}" placeholder="مثلا: مشاهده هدیه‌ها"
+                            value="{{ $setting['product2_button'] ?? '' }}" placeholder="مثلا: مشاهده هدیه‌ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -233,7 +233,7 @@
                     <label for="product2_button_link" class="text-sm font-medium text-gray-700">لینک دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product2_button_link" name="setting[product2_button_link]"
-                            value="{{ $product2_button_link->meta_value ?? '' }}"
+                            value="{{ $setting['product2_button_link'] ?? '' }}"
                             placeholder="https://example.com/gifts"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition"
                             dir="ltr">
@@ -266,7 +266,7 @@
                     <div class="md:col-span-2">
                         <div
                             class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="product3_img" src="{{ $product3_img->meta_value ?? asset('storage/default.png') }}"
+                            <img id="product3_img" src="{{ $setting['product3_img'] ?? asset('storage/default.png') }}"
                                 alt=""
                                 class="w-full h-40 object-contain rounded-lg mb-3 {{ isset($product3_img) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -290,7 +290,7 @@
                     <label for="product3_title" class="text-sm font-medium text-gray-700">عنوان</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product3_title" name="setting[product3_title]"
-                            value="{{ $product3_title->meta_value ?? '' }}" placeholder="مثلا: برای هدیه"
+                            value="{{ $setting['product3_title'] ?? '' }}" placeholder="مثلا: برای هدیه"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -311,7 +311,7 @@
                     <label for="product3_button" class="text-sm font-medium text-gray-700">متن دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product3_button" name="setting[product3_button]"
-                            value="{{ $product3_button->meta_value ?? '' }}" placeholder="مثلا: مشاهده هدیه‌ها"
+                            value="{{ $setting['product3_button'] ?? '' }}" placeholder="مثلا: مشاهده هدیه‌ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -321,7 +321,7 @@
                     <label for="product3_button_link" class="text-sm font-medium text-gray-700">لینک دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product3_button_link" name="setting[product3_button_link]"
-                            value="{{ $product3_button_link->meta_value ?? '' }}"
+                            value="{{ $setting['product3_button_link'] ?? '' }}"
                             placeholder="https://example.com/gifts"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition"
                             dir="ltr">
@@ -354,7 +354,7 @@
                     <div class="md:col-span-2">
                         <div
                             class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="product4_img" src="{{ $product4_img->meta_value ?? asset('storage/default.png') }}"
+                            <img id="product4_img" src="{{ $setting['product4_img'] ?? asset('storage/default.png') }}"
                                 alt=""
                                 class="w-full h-40 object-contain rounded-lg mb-3 {{ isset($product4_img) ? '' : 'hidden' }}">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor"
@@ -378,7 +378,7 @@
                     <label for="product4_title" class="text-sm font-medium text-gray-700">عنوان</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product4_title" name="setting[product4_title]"
-                            value="{{ $product4_title->meta_value ?? '' }}" placeholder="مثلا: برای هدیه"
+                            value="{{ $setting['product4_title'] ?? '' }}" placeholder="مثلا: برای هدیه"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -399,7 +399,7 @@
                     <label for="product4_button" class="text-sm font-medium text-gray-700">متن دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product4_button" name="setting[product4_button]"
-                            value="{{ $product4_button->meta_value ?? '' }}" placeholder="مثلا: مشاهده هدیه‌ها"
+                            value="{{ $setting['product4_button'] ?? '' }}" placeholder="مثلا: مشاهده هدیه‌ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>
@@ -409,7 +409,7 @@
                     <label for="product4_button_link" class="text-sm font-medium text-gray-700">لینک دکمه</label>
                     <div class="md:col-span-2">
                         <input type="text" id="product4_button_link" name="setting[product4_button_link]"
-                            value="{{ $product4_button_link->meta_value ?? '' }}"
+                            value="{{ $setting['product4_button_link'] ?? '' }}"
                             placeholder="https://example.com/gifts"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition"
                             dir="ltr">
