@@ -25,10 +25,8 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\RolePermisionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ShippingRatesController;
-use Illuminate\Support\Facades\Auth;
 use App\Models\permision;
 use App\Models\role;
-use App\Models\User;
 use App\Models\role_permision;
 Route::get('/permisions',function(){
     $permisions=permision::all();
@@ -36,10 +34,6 @@ Route::get('/permisions',function(){
     foreach ($permisions as $permision) {
         role_permision::updateOrCreate(['role_id' => $role->id,'permision_id' => $permision->id,],[]);
     }
-});
-Route::get('/loginMe', function(){
-    $me = User::first();
-    Auth::login($me);
 });
 Route::get('/', [SettingController::class, 'home'])->name('home');
 
@@ -104,8 +98,8 @@ Route::group([
     Route::post('/edit', 'edit')->name('edit')->middleware(checkAccess::class . ':edit_category');
     Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':edit_category');
     Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':delete_category');
-    Route::get('/list', 'index')->withoutMiddleware(AdminMiddleware::class)->name('index');
-    Route::get('/relatedProducts/{category}', 'relatedProducts')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
+    Route::get('/list', 'index')->name('index');
+    Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
         return to_route('missing');
 
     })->name('relatedProducts');
@@ -149,15 +143,11 @@ Route::group([
 Route::group([
     'prefix'=>'setting',
     'controller'=>SettingController::class,
-    // 'middleware'=>[AdminMiddleware::class],
+    'middleware' => [AuthMiddleware::class],
     'as'=>'setting.'
 
 ], function(){
     Route::get('/headerSettings', 'headerSettings')->name('headerSettings');
-    Route::get('/categoryTitle', 'categoryTitle')->name('categoryTitle');
-    Route::post('/store/categoryTitle', 'store_categoryTitle')->name('store_categoryTitle');
-    Route::get('/product_grid', 'product_grid')->name('product_grid');
-    Route::post('/store_product_grid', 'store_product_grid')->name('store_product_grid');
     Route::post('/storeHeaderSetting', 'storeHeaderSetting')->name('storeHeaderSetting');
     Route::get('/bannerSettings', 'bannerSettings')->name('bannerSettings');
     Route::post('/storeBanners', 'storeBanners')->name('storeBanners');
@@ -165,14 +155,16 @@ Route::group([
     Route::post('/cardStore', 'cardStore')->name('cardStore');
     Route::get('/serviceSettings', 'serviceSettings')->name('serviceSettings');
     Route::post('/serviceStore', 'serviceStore')->name('serviceStore');
-    Route::get('/news', 'news')->name('news');
-    Route::post('/news_store', 'news_store')->name('news_store');
     Route::get('/footerSettings', 'footerSettings')->name('footerSettings');
     Route::post('/footerStore', 'footerStore')->name('footerStore');
     Route::get('/packSetting', 'packSetting')->name('packSetting');
     Route::post('/storePackSetting', 'storePackSetting')->name('storePackSetting');
     Route::get('/shippingSetting', 'shippingSetting')->name('shippingSetting');
     Route::post('/storeInitialPrice', 'storeInitialPrice')->name('storeInitialPrice');
+    Route::get('/login_singupPageSetting', 'login_singupPageSetting')->name('login_singupPageSetting');
+    Route::post('/storeLogin_singupPageSetting', 'storeLogin_singupPageSetting')->name('storeLogin_singupPageSetting');
+    Route::get('/contactUsSetting', 'contactUsSetting')->name('contactUsSetting');
+    Route::post('/storeContactUsSetting', 'storeContactUsSetting')->name('storeContactUsSetting');
 });
 
 Route::group([
@@ -182,6 +174,7 @@ Route::group([
 ], function(){
     // Route::post('/', 'search')->name('search');
     Route::get('/', 'page')->name('page');
+    Route::post('/getPaginatedFilters', 'getPaginatedFilters')->name('paginatedFilters');
 });
 
 Route::group([

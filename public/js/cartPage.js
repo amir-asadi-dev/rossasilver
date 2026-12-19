@@ -14,7 +14,7 @@
         }
     };
 
-    const products = readArray('products');
+    const products = readArray('shahrpashProducts');
     const packs = readArray('packs');
 
     const number = (value) => {
