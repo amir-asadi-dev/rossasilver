@@ -164,17 +164,26 @@ class SettingController extends Controller
 
     public function storeHeaderSetting(Request $request)
     {
-        // dd($request->all());
         $settings = $request->setting;
+        
         foreach ($settings as $key => $value) {
+            // dd($settings);
+            // echo $key;
+            // echo "<br>";
+            // echo "<br>";
+            // echo "<br>";
             if ($key == 'logo' || $key == 'heroBanner') {
                 $name = $value->getClientOriginalName();
                 $fullName = time() . '_' . $name;
+                echo $fullName;
+                echo "<br>";
                 $path = $value->storeAs('settings', $fullName, 'public');
+                // dd($path);
                 $value = $path;
             }
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
+                dd($request->all());
         return redirect()->back();
     }
     public function categoryTitle(){
