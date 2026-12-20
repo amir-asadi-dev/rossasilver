@@ -102,7 +102,7 @@
                             class="flex items-center gap-2.5 w-full py-1
                             @if (Route::is('favoriteProduct.list')) text-[#FF0000] @endif">
                             <svg
-                                class="favorite-icon size-5 "
+                                class="favorite-icon size-5 fill-red-500"
                                 xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -154,6 +154,11 @@ text-[#FF0000]
                             <!--</li>-->
                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                 <span class="size-1 bg-white rounded-sm"></span>
+                                <a href="{{ route('setting.login_singupPageSetting') }}"
+                                    class="py-1 @if (Route::is('setting.login_singupPageSetting')) text-[#FF0000] @endif">تنظیمات صفحه ورود و ثبت نام</a>
+                            </li>
+                            <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                                <span class="size-1 bg-white rounded-sm"></span>
                                 <a href="{{ route('setting.bannerSettings') }}"
                                     class="py-1 @if (Route::is('setting.bannerSettings')) text-[#FF0000] @endif">تنظیمات
                                     بنر ها</a>
@@ -162,7 +167,7 @@ text-[#FF0000]
                                 <span class="size-1 bg-white rounded-sm"></span>
                                 <a href="{{ route('setting.product_grid') }}"
                                     class="py-1 @if (Route::is('setting.product_grid')) text-[#FF0000] @endif">
-                                     محصولات وسط </a>
+                                     محصولات محبوب </a>
                             </li>
                             <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                 <span class="size-1 bg-white rounded-sm"></span>

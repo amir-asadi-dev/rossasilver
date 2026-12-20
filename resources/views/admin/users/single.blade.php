@@ -1,7 +1,7 @@
 
 @extends('admin.app.dashboard')
 
-@section('title', 'شهرپشم | حساب کاربری')
+@section('title', 'رسا سیلور | حساب کاربری')
 
 @section('content')
 <div class="w-full py-4 lg:py-8">

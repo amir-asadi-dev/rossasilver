@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهرپشم | تنظیمات فوتر')
+@section('title', 'رسا سیلور | تنظیمات فوتر')
 @section('content')
 <div class="max-w-6xl mx-auto pb-24">
 

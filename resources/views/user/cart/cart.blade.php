@@ -1,5 +1,5 @@
 @extends('app.document')
-@section('title', 'شهرپشم | سبد خرید')
+@section('title', 'رسا سیلور | سبد خرید')
 @section('content')
         <!-- Header -->
         <header class="bg-white border-b border-gray-100">

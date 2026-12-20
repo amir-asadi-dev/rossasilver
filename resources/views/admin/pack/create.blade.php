@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 @section('title')
-    شهرپشم | ایجاد پک
+    رسا سیلور | ایجاد پک
 @endsection
 @section('content')
     <style>

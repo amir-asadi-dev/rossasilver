@@ -1,5 +1,5 @@
 @extends('admin.app.dashboard')
-@section('title', 'شهر پشم | لیست سفارشات')
+@section('title', 'رسا سیلور  | لیست سفارشات')
 @section('content')
 
     @php
