@@ -617,13 +617,13 @@
                 @foreach($categories as $category)
                 <a href = "#" class="w-full min-w-0 flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
                     <div class="w-full bg-[#F8F7F6]">
-                        <img class = "w-full h-60" src="{{asset('/storage/' . $category->img)}}" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
+                        <img class = "w-full h-60" src="{{asset('/storage/' . $category->image)}}" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
                     </div>
                     <div>
                         <h3 class="text-[18px] p-5">{{$category->title}}</h3>
                     </div>
                 </a>
-                @endforeach
+                @endforeach 
                 <!-- <a class="w-full min-w-0 flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
                     <div class="w-full bg-[#F8F7F6]">
                         <img class = "w-full h-60" src="{{asset('/storage/category/crown.png')}}"  class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
@@ -888,7 +888,7 @@
                             @if (!$needsSelection && $displayCount > 0 && (float) $displayFinalPrice > 0)
 
                                 <button type="button" onclick="addToCart(this)"
-                                    class="w-full h-full flex items-center justify-center bg-[#245B43] hover:bg-[#173D2D] text-white text-[10px] sm:text-xs font-bold rounded-sm transition-all duration-300 cursor-pointer">
+                                    class="w-full h-full flex items-center justify-center bg-white hover:bg-[#173D2D] text-[10px] sm:text-xs font-bold rounded-sm transition-all duration-300 cursor-pointer">
 
                                     افزودن به سبد خرید
 
