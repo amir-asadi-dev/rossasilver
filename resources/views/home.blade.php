@@ -614,15 +614,17 @@
                 <div class="w-30 border border-sm h-0 border-[#242424] max-sm:w-15"></div>
             </div>
             <div class="category-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-8 mb-10 w-full my-5 mt-15 px-5">
-                <a class="w-full min-w-0 flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
+                @foreach($categories as $category)
+                <a href = "#" class="w-full min-w-0 flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
                     <div class="w-full bg-[#F8F7F6]">
-                        <img class = "w-full h-60" src="{{asset('/storage/category/butterfly.png')}}" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
+                        <img class = "w-full h-60" src="{{asset('/storage/' . $category->img)}}" class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
                     </div>
                     <div>
-                        <h3 class="text-[18px] p-5">گردنبند</h3>
+                        <h3 class="text-[18px] p-5">{{$category->title}}</h3>
                     </div>
                 </a>
-                <a class="w-full min-w-0 flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
+                @endforeach
+                <!-- <a class="w-full min-w-0 flex flex-col items-center gap-2 rounded-sm cursor-pointer group">
                     <div class="w-full bg-[#F8F7F6]">
                         <img class = "w-full h-60" src="{{asset('/storage/category/crown.png')}}"  class="object-cover w-full bg-[#F8F7F6] transition-all duration-300 group-hover:scale-110 ease-in-out" alt="">
                     </div>
@@ -661,7 +663,7 @@
                     <div>
                         <h3 class="text-[18px] p-5">گوشواره</h3>
                     </div>
-                </a>
+                </a> -->
             </div>
         </div>
         <section id="about" class="py-24 px-6 md:px-20 text-center">
