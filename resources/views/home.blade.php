@@ -992,7 +992,7 @@
                 </div>
             </div>
             <div class="w-[30%] flex justify-between gap-6 pl-20 max-lg:w-full max-lg:flex-wrap max-lg:pl-5 px-5">
-                    @if($setting['footerServicesTitle'])
+                    @if($setting['footerServices'])
 
                 <div class="flex flex-col gap-3">
                     <span class="text-[16px] font-bold items-center">{{$setting['footerServicesTitle']}}</span>
@@ -1003,10 +1003,10 @@
                     </ul>
                 </div>
                 @endif
-                @if($setting['footerCategoriesTitle'])
+                @if($setting['footerCategories'])
 
                 <div class="flex flex-col gap-3">
-                    <span class="text-[16px] font-bold items-center">{{$setting['footerCategoriesTitle']}}</span>
+                    <span class="text-[16px] font-bold items-center">{{$setting['footerCategories']}}</span>
                     <ul class="flex flex-col gap-3 text-[14px] text-gray-500">
                         @foreach($setting['footerCategories'] as $value)
                           <li><a href="{{$value->url}}">{{$value->title}}</a></li>
