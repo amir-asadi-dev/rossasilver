@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 @section('title')
-    شهرپشم | ویرایش پک {{ $pack->title }}
+    رسا سیلور | ویرایش پک {{ $pack->title }}
 @endsection
 @section('content')
     <style>

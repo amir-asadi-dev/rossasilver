@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 
-@section('title', 'شهر پشم | ایجاد محصول')
+@section('title', 'رسا سیلور  | ایجاد محصول')
 
 @section('content')
     <style>
@@ -1159,7 +1159,7 @@
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div class="pf-field sm:col-span-2">
                                 <label for="title">نام محصول <span class="text-[#D96F7D]">*</span></label>
-                                <input type="text" name="title" id="title" placeholder="مثلاً:لباس پشمی"
+                                <input type="text" name="title" id="title" placeholder="مثلا ساعت"
                                     value="{{ old('title') }}" required>
                                 @error('title')
                                     <span class="pf-error">{{ $message }}</span>

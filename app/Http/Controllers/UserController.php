@@ -26,7 +26,7 @@ class UserController extends Controller
 
     public function create()
     {
-        $setting = homeSetting::document();
+        $setting = homeSetting::all();
         return view('signup',['setting'=>$setting]);
     }
 
@@ -266,7 +266,8 @@ class UserController extends Controller
 
     public function login()
     {
-        $setting = homeSetting::document();
+        $setting = homeSetting::all();
+        // dd($setting['loginTitle']);
         return view('login',['setting'=>$setting]);
     }
 

@@ -153,6 +153,8 @@ Route::group([
     'as'=>'setting.'
 
 ], function(){
+    Route::get('/login_singupPageSetting', 'login_singupPageSetting')->name('login_singupPageSetting');
+    Route::post('/storeLogin_singupPageSetting', 'storeLogin_singupPageSetting')->name('storeLogin_singupPageSetting');
     Route::get('/headerSettings', 'headerSettings')->name('headerSettings');
     Route::get('/categoryTitle', 'categoryTitle')->name('categoryTitle');
     Route::post('/store/categoryTitle', 'store_categoryTitle')->name('store_categoryTitle');

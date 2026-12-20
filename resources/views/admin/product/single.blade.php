@@ -1,7 +1,7 @@
 @extends('app.document')
 
 @section('title')
-    شهرپشم | {{ $product->title }}
+    رسا سیلور | {{ $product->title }}
 @endsection
 
 @section('content')

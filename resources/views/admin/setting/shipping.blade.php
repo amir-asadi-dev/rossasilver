@@ -2,7 +2,7 @@
 @extends('admin.app.dashboard')
 
 @section('title')
-    شهرپشم | تنظیمات هزینه ارسال
+    رسا سیلور | تنظیمات هزینه ارسال
 @endsection
 
 @section('content')

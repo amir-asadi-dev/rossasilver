@@ -18,6 +18,16 @@ class homeSetting{
         $heroSecondaryButtonLink = setting::where('meta_key', 'heroSecondaryButtonLink')->first();
         $categoryTitle = setting::where('meta_key', 'categoryTitle')->first();
         
+        $loginTitle = setting::where('meta_key', 'loginTitle')->first();
+        $loginSubTitle = setting::where('meta_key', 'loginSubTitle')->first();
+        $loginImage = setting::where('meta_key', 'loginImage')->first();
+        $loginPhoneNumber = setting::where('meta_key', 'loginPhoneNumber')->first();
+        
+        $signUpTitle = setting::where('meta_key', 'signUpTitle')->first();
+        $SignUpSubTitle = setting::where('meta_key', 'SignUpSubTitle')->first();
+        $signUpImage = setting::where('meta_key', 'signUpImage')->first();
+        $SignUpPhoneNumber = setting::where('meta_key', 'SignUpPhoneNumber')->first();
+        
         $title_product_grid = setting::where('meta_key', 'title_product_grid')->first();
         $subtitle_product_grid = setting::where('meta_key', 'subtitle_product_grid')->first();
         $product_grid_title2 = setting::where('meta_key', 'product_grid_title2')->first();
@@ -141,6 +151,16 @@ class homeSetting{
         $setting['subtitle_product_grid']=$subtitle_product_grid ? $subtitle_product_grid->meta_value : null;
         $setting['product_grid_title2']=$product_grid_title2 ? $product_grid_title2->meta_value : null;
         $setting['title_product_grid']=$title_product_grid ? $title_product_grid->meta_value : null;
+        
+        $setting['loginTitle']=$loginTitle ? $loginTitle->meta_value : null;
+        $setting['loginSubTitle']=$loginSubTitle ? $loginSubTitle->meta_value : null;
+        $setting['loginImage']=$loginImage ? $loginImage->meta_value : null;
+        $setting['loginPhoneNumber']=$loginPhoneNumber ? $loginPhoneNumber->meta_value : null;
+
+        $setting['signUpTitle']=$signUpTitle ? $signUpTitle->meta_value : null;
+        $setting['SignUpSubTitle']=$SignUpSubTitle ? $SignUpSubTitle->meta_value : null;
+        $setting['signUpImage']=$signUpImage ? $signUpImage->meta_value : null;
+        $setting['SignUpPhoneNumber']=$SignUpPhoneNumber ? $SignUpPhoneNumber->meta_value : null;
 
         $setting['title_banner']=$title_banner ? $title_banner->meta_value : null;
         $setting['sub_title_banner']=$sub_title_banner ? $sub_title_banner->meta_value : null;

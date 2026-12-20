@@ -1,6 +1,6 @@
 @extends('admin.app.dashboard')
 
-@section('title', 'شهرپشم | درباره ما')
+@section('title', 'رسا سیلور | درباره ما')
 
 @section('content')
 
