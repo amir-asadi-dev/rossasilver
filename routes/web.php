@@ -30,6 +30,11 @@ use App\Models\permision;
 use App\Models\role;
 use App\Models\User;
 use App\Models\role_permision;
+
+Route::get("/gold" , function(){
+    return view("gold");
+});
+
 Route::get('/permisions',function(){
     $permisions=permision::all();
     $role=role::where('en_title','owner')->first();

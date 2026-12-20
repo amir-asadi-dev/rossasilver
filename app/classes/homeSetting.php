@@ -3,11 +3,13 @@
 namespace App\classes;
 use App\Models\setting;
 use App\Models\staticUser;
+use App\Models\category;
 use Log;
 
 class homeSetting{
     public static function all(){
         $setting = [];
+        $categorys = category::where('show_in_home' , 1)->get();
         $logo = setting::where('meta_key', 'logo')->first();
         $heroBanner = setting::where('meta_key', 'heroBanner')->first();
         $heroTitle = setting::where('meta_key', 'heroTitle')->first();
@@ -136,6 +138,8 @@ class homeSetting{
         $packSubtitle = setting::where('meta_key', 'packSubtitle')->first();
         $packLinkTitle = setting::where('meta_key', 'packLinkTitle')->first();
         $packLinkUrl = setting::where('meta_key', 'packLinkUrl')->first();
+
+        $setting['categorys'] = $categorys;
 
         $setting['logo'] = $logo ? $logo->meta_value : null;
         $setting['heroBanner'] = $heroBanner ? $heroBanner->meta_value : null;
@@ -297,6 +301,22 @@ class homeSetting{
 
         $initialPrice = setting::where('meta_key', 'initialPrice')->first();
         $pricePerWeight = setting::where('meta_key', 'pricePerWeight')->first();
+        
+        $serviceTitle1 = setting::where('meta_key', 'serviceTitle1')->first();
+        $serviceSubTitle1 = setting::where('meta_key', 'serviceSubTitle1')->first();
+        $serviceImage1 = setting::where('meta_key', 'serviceImage1')->first();
+        $serviceTitle2 = setting::where('meta_key', 'serviceTitle2')->first();
+        $serviceSubTitle2 = setting::where('meta_key', 'serviceSubTitle2')->first();
+        $serviceImage2 = setting::where('meta_key', 'serviceImage2')->first();
+        $serviceTitle3 = setting::where('meta_key', 'serviceTitle3')->first();
+        $serviceSubTitle3 = setting::where('meta_key', 'serviceSubTitle3')->first();
+        $serviceImage3 = setting::where('meta_key', 'serviceImage3')->first();
+        $serviceTitle4 = setting::where('meta_key', 'serviceTitle4')->first();
+        $serviceSubTitle4 = setting::where('meta_key', 'serviceSubTitle4')->first();
+        $serviceImage4 = setting::where('meta_key', 'serviceImage4')->first();
+        $serviceTitle5 = setting::where('meta_key', 'serviceTitle5')->first();
+        $serviceSubTitle5 = setting::where('meta_key', 'serviceSubTitle5')->first();
+        $serviceImage5 = setting::where('meta_key', 'serviceImage5')->first();
 
         $setting['logo'] = $logo ? $logo->meta_value : null;
         $setting['topBanner']=$topBanner ? $topBanner->meta_value : null;
@@ -321,6 +341,22 @@ class homeSetting{
         $setting['footerRubika'] = $footerRubika ? $footerRubika->meta_value : null;
         $setting['footerBale'] = $footerBale ? $footerBale->meta_value : null;
         $setting['footerEitaa'] = $footerEitaa ? $footerEitaa->meta_value : null;
+        
+        $setting['serviceTitle1'] = $serviceTitle1 ? $serviceTitle1->meta_value : null;
+        $setting['serviceSubTitle1'] = $serviceSubTitle1 ? $serviceSubTitle1->meta_value : null;
+        $setting['serviceImage1'] = $serviceImage1 ? $serviceImage1->meta_value : null;
+        $setting['serviceTitle2'] = $serviceTitle2 ? $serviceTitle2->meta_value : null;
+        $setting['serviceSubTitle2'] = $serviceSubTitle2 ? $serviceSubTitle2->meta_value : null;
+        $setting['serviceImage2'] = $serviceImage2 ? $serviceImage2->meta_value : null;
+        $setting['serviceTitle3'] = $serviceTitle3 ? $serviceTitle3->meta_value : null;
+        $setting['serviceSubTitle3'] = $serviceSubTitle3 ? $serviceSubTitle3->meta_value : null;
+        $setting['serviceImage3'] = $serviceImage3 ? $serviceImage3->meta_value : null;
+        $setting['serviceTitle4'] = $serviceTitle4 ? $serviceTitle4->meta_value : null;
+        $setting['serviceSubTitle4'] = $serviceSubTitle4 ? $serviceSubTitle4->meta_value : null;
+        $setting['serviceImage4'] = $serviceImage4 ? $serviceImage4->meta_value : null;
+        $setting['serviceTitle5'] = $serviceTitle5 ? $serviceTitle5->meta_value : null;
+        $setting['serviceSubTitle5'] = $serviceSubTitle5 ? $serviceSubTitle5->meta_value : null;
+        $setting['serviceImage5'] = $serviceImage5 ? $serviceImage5->meta_value : null;
 
 
         $setting['initialPrice'] = $initialPrice ? $initialPrice->meta_value : null;

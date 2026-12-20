@@ -165,7 +165,7 @@ class SettingController extends Controller
     public function storeHeaderSetting(Request $request)
     {
         $settings = $request->setting;
-        
+        // dd($settings);
         foreach ($settings as $key => $value) {
             // dd($settings);
             // echo $key;
@@ -183,7 +183,7 @@ class SettingController extends Controller
             }
             $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-                dd($request->all());
+                // dd($request->all());
         return redirect()->back();
     }
     public function categoryTitle(){
@@ -653,7 +653,8 @@ class SettingController extends Controller
             // foreach ($setting['footerServices'] as $key => $value) {
                 // dd($value->title);
             // }
-            // dd($setting);
+            // dd($setting['heroSecondaryButtonLink']);
+            // dd($categories);
         return view('home', [
             'setting' => $setting,
             'categories' => $categories,

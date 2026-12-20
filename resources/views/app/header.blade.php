@@ -36,193 +36,504 @@
 </head>
 
 <body>
-   <header id="mainHeader"
-    class="sticky top-0 z-[9999] -mb-20 {{ Route::is('home') ? 'bg-transparent' : 'bg-white' }} transition-all duration-300">
-        @if(!empty($setting['topBanner']))
-            <a href="{{ $setting['topBannerLink'] ?? '#' }}" class="hidden w-full items-center justify-center lg:flex" id="topBanner">
-                <img src="{{ asset('storage/' . ( isset($setting['topBanner']) ? $setting['topBanner'] : 'default.png' )) }}" class="w-full max-h-20 object-cover" alt="">
+   
+    <div class="fixed right-0 top-56 z-10 flex flex-col items-start gap-0.5 hidden">
+        <div class="bg-[#242424] flex justify-between items-center flex group overflow-hidden">
+            <a href="" class="py-4.5 px-4.5  ">
+                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+                </svg>
             </a>
-        @endif
+            <a class="w-0 h-full font-['IRANSansXFaNum'] group text-white transition-all duration-800 group-hover:w-20 group-hover:bg-[#242424] invisible group-hover:visible cursor-pointer">خرید</a>
+        </div>
+        <div class="bg-[#242424] flex justify-between items-center flex group overflow-hidden">
+            <a href="" class="py-4.5 px-4.5  ">
+                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+                </svg>
+            </a>
+            <a class="w-0 h-full font-['IRANSansXFaNum'] group text-white transition-all duration-800 group-hover:w-20 group-hover:bg-[#242424] invisible group-hover:visible cursor-pointer">خرید</a>
+        </div>
+        <div class="bg-[#242424] flex justify-between items-center flex group overflow-hidden">
+            <a href="" class="py-4.5 px-4.5  ">
+                <svg class="w-6 h-6 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+                </svg>
+            </a>
+            <a class="w-0 h-full font-['IRANSansXFaNum'] group text-white transition-all duration-800 group-hover:w-20 group-hover:bg-[#242424] invisible group-hover:visible cursor-pointer">خرید</a>
+        </div>
+    </div>
+ 
 
-        <div id="headerMenu" class="w-full bg-transparent transition-all duration-300">
-            <section class="relative mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-3 px-5 lg:px-12">
-                <!-- Mobile menu trigger -->
-                <button type="button" id="openHamburgerMenu" onclick="hamburger_menu('open')" aria-label="باز کردن منو" class="flex h-5 sm:h-7 w-5 sm:w-7 flex-col items-start justify-between lg:hidden">
-                    <span class="h-0.5 w-full rounded-full bg-[#1b4035]"></span>
-                    <span class="h-0.5 w-full rounded-full bg-[#1b4035]"></span>
-                    <span class="h-0.5 w-full rounded-full bg-[#1b4035]"></span>
-                </button>
+<header class="relative z-20">
 
-                <!-- Logo -->
-                <a href="{{ route('home') }}"
-                   class="flex h-18 md:h-22 w-32 md:w-42 shrink-0 items-center justify-center mr-18 lg:mr-0">
-                
-                    <img
-                        src="{{ asset('storage/' . ( isset($setting['logo']) ? $setting['logo'] : 'default.png' )) }}"
-                        alt="شهر پشم"
-                        class="h-full w-full object-contain max-w-20 max-h-auto"
-                    >
-                </a>
-                <!-- Desktop Navigation -->
-                <nav id="desktopMenu" class="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-9">
-                    <a href="{{ route('home') }}"
-                        class="relative text-sm font-bold {{ Route::is('home') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }}">
+    <!-- هدر اصلی -->
+    <nav class="fixed top-0 right-0 z-20 w-full h-16 bg-white shadow-sm px-4 sm:px-6 xl:px-8 flex items-center justify-between gap-3 text-[#767676] font-['IRANSansXFaNum']">
+
+        <!-- دکمه منوی موبایل -->
+        <button
+            class="xl:hidden shrink-0 relative z-10"
+            onclick="hamberger_menu_items('click')"
+            aria-label="باز کردن منو">
+
+            <svg class="size-8 sm:size-9 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+            </svg>
+
+        </button>
+
+
+        <!-- سبد خرید دسکتاپ -->
+        <div class="relative @if(Route::is('checkout')) hidden @endif">
+            <button type="button" class="relative block cursor-pointer" id="orderBasket" aria-label="سبد خرید">
+                <svg class="h-6 w-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+                </svg>
+                <span class="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-rose-400 text-[9px] text-white"></span>
+            </button>
+            <div class="invisible absolute right-0 top-full z-[60] w-80 opacity-0 transition-all duration-300 hover:visible hover:opacity-100">
+                <div class="translate-y-2.5 rounded-xl border border-gray-200 bg-white pb-1.5 pl-0.5 pr-3 pt-3 shadow-lg">
+                    <div class="parentHeaderCarts flex max-h-[300px] w-full flex-col gap-2 overflow-y-auto pl-3" style="scrollbar-width: thin;"></div>
+                    <div class="mt-1.5 hidden w-full text-end" id="cartLink">
+                        <a href="{{ route('cart.list') }}" class="pl-2.5 text-sm font-bold text-blue-500">مشاهده سبد خرید</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- منوهای دسکتاپ -->
+        <div class="hidden xl:flex flex-1 items-center justify-center gap-5 2xl:gap-10 min-w-0">
+
+            <!-- منوهای سمت راست -->
+            <div class="flex items-center gap-4 2xl:gap-8 text-[13px] 2xl:text-[14px] shrink-0">
+
+                <!-- خانه -->
+                <div class="cursor-pointer group relative py-2">
+                    <a href="" class="transition-colors duration-300 group-hover:text-[#242424]">
                         خانه
                     </a>
 
-                    <a href="{{ route('product.index') }}"
-                        class="relative text-sm {{ Route::is('product.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
+                    <i class="absolute bg-[#242424] transition-all duration-300 right-0 bottom-0 w-0 h-[1px] group-hover:w-full"></i>
+                </div>
+
+
+                <!-- دسته بندی -->
+                <div
+                    class="cursor-pointer relative py-2"
+                    onmouseover="mouseover('hover')"
+                    onmouseout="mouseout('hover')">
+
+                    <div class="lable flex items-center gap-1 group">
+
+                        <a href="" class="transition-colors duration-300 group-hover:text-[#242424]">
+                            دسته‌بندی
+                        </a>
+
+                        <svg class="size-4 text-[#767676] transition-transform duration-300 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
+                        </svg>
+
+                    </div>
+
+                    <i class="lable_1 w-25 h-30 invisible absolute bg-[#242424] transition-all duration-200 left-0 top-10"></i>
+
+
+                    <!-- زیرمنوی دسته بندی -->
+                    <div
+                        class="w-[220px] bg-[#242424] absolute top-10 right-0 opacity-0 invisible z-10 delay-75 shadow-xl rounded-b-md overflow-hidden"
+                        id="nav_category">
+
+                        <ol class="flex flex-col gap-1 text-[14px] text-gray-200 items-start py-5">
+                            @foreach($setting['categorys'] as $cat)
+                            <li class="w-full">
+                                <a href="{{url('https://rosasilverbnb.ir/' . $cat->title)}}" class="block text-gray-300 px-5 py-2 hover:text-white hover:bg-white/10 transition-all">
+                                    {{$cat->title}}
+                                </a>
+                            </li>
+                            @endforeach
+                        </ol>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ویژگی ها -->
+                <div class="items-center flex gap-1 cursor-pointer group relative py-2">
+
+                    <a href="{{url('https://rosasilverbnb.ir/admin/list')}}" class="transition-colors duration-300 group-hover:text-[#242424]">
                         محصولات
                     </a>
 
-                    <a href="{{ route('category.index') }}"
-                        class="relative text-sm {{ Route::is('category.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
-                        دسته‌بندی‌ها
+                   
+                    <i class="absolute bg-[#242424] transition-all duration-300 right-0 bottom-0 w-0 h-[1px] group-hover:w-full"></i>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- لوگوی دسکتاپ -->
+            <div class="w-24 2xl:w-32 shrink-0 flex items-center justify-center">
+
+                <img
+                    src="{{asset('/storage/' . $setting['logo'])}}"
+                    class="object-contain w-full max-h-12"
+                    alt="لوگوی فروشگاه">
+
+            </div>
+
+
+
+            <!-- منوهای سمت چپ -->
+            <div class="flex items-center gap-3 2xl:gap-6 text-[13px] 2xl:text-[14px] shrink-0">
+
+                <!-- خرید -->
+                <div class="flex gap-1 items-center cursor-pointer group relative py-2">
+
+                    <a href="" class="transition-colors duration-300 group-hover:text-[#242424]">
+                        خرید
                     </a>
 
-                    <a href="{{ route('contactUs.create') }}"
-                        class="relative text-sm {{ Route::is('contactUs.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
-                        تماس با ما
-                    </a>
+                    <svg class="size-4 text-[#767676]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
+                    </svg>
 
-                    <a href="{{ route('aboutUs.clientList') }}"
-                        class="relative text-sm {{ Route::is('aboutUs.*') ? 'text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]' : 'text-black' }} transition-colors">
+                    <i class="absolute bg-[#242424] transition-all duration-300 right-0 bottom-0 w-0 h-[1px] group-hover:w-full"></i>
+
+                </div>
+
+
+                <!-- درباره ما -->
+                <div class="flex gap-1 items-center cursor-pointer group relative py-2">
+
+                    <a href="{{url('https://rosasilverbnb.ir//aboutUs/clientList')}}" class="transition-colors duration-300 group-hover:text-[#242424]">
                         درباره ما
                     </a>
-                    {{-- <a href="{{ route('home') }}" class="relative text-sm font-semibold text-[#1b4035] after:absolute after:-bottom-3 after:right-0 after:h-0.5 after:w-full after:bg-[#d8a77b]">خانه</a>
-                    <a href="{{ route('product.index') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">محصولات</a>
-                    <a href="{{ route('category.index') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">دسته‌بندی‌ها</a>
-                    <a href="{{ route('contactUs.create') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">تماس با ما</a>
-                    <a href="{{ route('aboutUs.clientList') }}" class="text-sm text-white transition-colors hover:text-[#1b4035]">درباره ما</a> --}}
-                </nav>
 
-                <!-- Header actions: existing search, account and cart functionality retained -->
-                <div id="herobutton" class="flex shrink-0 items-center gap-3 md:gap-5 {{ Route::is('home') ? 'text-gray-600 md:text-white' : 'text-black' }}">
-                    <form action="{{ route('search.page') }}" method="GET" class="hidden h-10 w-40 items-center cursor-pointer rounded-full border border-[#E6E7DF] bg-white/70 px-3 transition-all duration-300 focus-within:border-[#1E3F34] focus-within:bg-white focus-within:shadow-sm xl:w-56 md:flex">
-                       
-                        <input type="text" name="title" class="w-full min-w-0 bg-transparent text-xs text-[#263C32] outline-none placeholder:text-[#92988F]" placeholder="دنبال چی می‌گردی؟">
-                        <button type="submit" class="flex size-7 shrink-0 items-center justify-center rounded-full text-[#1E3F34] transition hover:bg-[#E9EEE9]" aria-label="جستجو">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-4 fill-current"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 0 0 0 288z"/></svg>
-                        </button>
-                    </form>
-                    <button type="button" class="flex size-9 items-center justify-center rounded-full transition hover:bg-white/50 md:hidden" onclick="search_pupup('open')" aria-label="جستجو">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-4 fill-black"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 0 0 0 288z"/></svg>
-                    </button>
-
-                    <div class="group relative block cursor-pointer" onclick="account_pupup('open')">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="md:size-6 size-4 fill-current"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 0 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 0 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z"/></svg>
-                        <div id="account_pupup_item" class="invisible absolute left-0 top-8 z-[60] w-52 rounded-xl bg-white p-3 opacity-0 shadow-lg transition-all duration-300 group-hover:visible group-hover:opacity-100">
-                            <a @if (!Auth::check()) href="{{ route('login') }}" @else href="{{ route('user.profile') }}" @endif class="flex w-full items-center gap-4 rounded-lg px-4 py-2 text-sm text-[#5b5c75] hover:bg-[#F9FAFC]">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-5 fill-current"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 0 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z"/></svg>
-                                @if (!Auth::check()) ورود به حساب @else حساب کاربری @endif
-                            </a>
-                            @if (Auth::check())
-                                <a href="{{ route('logout') }}" class="flex w-full items-center gap-4 rounded-lg px-4 py-2 text-sm text-red-500 hover:bg-[#F9FAFC]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="w-4 fill-current"><path d="M19 10l-6-5v3H6v4h7v3l6-5zM3 3h8V1H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H3V3z"/></svg>
-                                    خروج
-                                </a>
-                            @endif
-                        </div>
-                    </div>
                     
-                        <div class="relative @if(Route::is('checkout')) hidden @endif">
-                            <button type="button" class="relative block cursor-pointer" id="orderBasket" aria-label="سبد خرید">
-                                <svg class="h-6 w-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
-                                </svg>
-                                <span class="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-rose-400 text-[9px] text-white"></span>
-                            </button>
-                            <div class="invisible absolute left-0 top-full z-[60] w-80 opacity-0 transition-all duration-300 hover:visible hover:opacity-100">
-                                <div class="translate-y-2.5 rounded-xl border border-gray-200 bg-white pb-1.5 pl-0.5 pr-3 pt-3 shadow-lg">
-                                    <div class="parentHeaderCarts flex max-h-[300px] w-full flex-col gap-2 overflow-y-auto pl-3" style="scrollbar-width: thin;"></div>
-                                    <div class="mt-1.5 hidden w-full text-end" id="cartLink">
-                                        <a href="{{ route('cart.list') }}" class="pl-2.5 text-sm font-bold text-blue-500">مشاهده سبد خرید</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                 
-                </div>
-            </section>
-        </div>
 
-        <!-- Existing mobile navigation structure and routes -->
-        <div id="hamburgerMenu" class="invisible fixed right-0 top-0 z-[70] h-dvh w-full bg-black/50 opacity-0 transition-all duration-300 lg:hidden" onclick="hamburger_menu('close')">
-            <div class="relative flex h-dvh w-2/3 translate-x-full flex-col items-center bg-white transition-all duration-300 ease-in-out" onclick="event.stopPropagation()">
-                <div class="flex h-20 w-11/12 items-center justify-center">
-                    <a href="{{ route('home') }}" class="flex h-full w-2/3 items-center justify-center">
-                        <img src="{{ asset('storage/' . ( isset($setting['logo']) ? $setting['logo'] : 'default.png' )) }}" alt="شهر پشم" class="h-full w-full object-contain">
+                    <i class="absolute bg-[#242424] transition-all duration-300 right-0 bottom-0 w-0 h-[1px] group-hover:w-full"></i>
+
+                </div>
+
+
+                <!-- وبلاگ -->
+                <div class="flex gap-1 items-center cursor-pointer group relative py-2 max-md:hidden">
+
+                    <a href="{{url('https://rosasilverbnb.ir//contactUs/create')}}" class="transition-colors duration-300 group-hover:text-[#242424]">
+                        تماس باما
                     </a>
-                    <button type="button" onclick="hamburger_menu('close')" class="absolute left-4 top-6 text-2xl" aria-label="بستن منو">×</button>
+
+    
+
+                    <i class="absolute bg-[#242424] transition-all duration-300 right-0 bottom-0 w-0 h-[1px] group-hover:w-full"></i>
+
                 </div>
-                <nav class="flex w-11/12 flex-col gap-3">
-                    <a href="{{ route('home') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">صفحه اصلی</a>
-                    <a href="{{ route('product.index') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">محصولات</a>
-                    <a href="{{ route('category.index') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">دسته‌بندی‌ها</a>
-                    <a href="{{ route('contactUs.create') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">تماس با ما</a>
-                    <a href="{{ route('aboutUs.clientList') }}" class="w-full rounded-xl bg-[#1b4035] px-4 py-3 font-bold text-white">درباره ما</a>
-                </nav>
+
             </div>
+
         </div>
 
-        <!-- Existing mobile search popup -->
-        <div id="search_pupup_item_close" class="invisible fixed right-0 top-0 z-[80] h-dvh w-full bg-black/50 opacity-0 transition-all duration-300" onclick="search_pupup('close')"></div>
-        <div id="search_pupup_item" class="fixed right-0 top-0 z-[90] flex h-0 w-full items-start justify-center overflow-y-hidden bg-white transition-all duration-300">
-            <div class="flex w-11/12 items-center justify-between pt-6 max-sm:flex-col max-sm:items-start max-sm:gap-4">
-                <button type="button" onclick="search_pupup('close')" class="cursor-pointer text-2xl text-gray-700" aria-label="بستن جستجو">×</button>
-                <form action="{{ route('search.page') }}" method="GET" class="flex w-10/12 items-center justify-center max-sm:w-full">
-                    @csrf
-                    <div class="flex w-full items-center justify-between rounded-lg bg-white px-4 py-2 shadow-md">
-                        <input type="text" name="title" class="h-full w-full text-sm outline-none" placeholder="جستجو">
-                        <button type="submit" class="flex size-10 cursor-pointer items-center justify-center" aria-label="جستجو">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-4 fill-[#929391]"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 0 0 0 288z"/></svg>
-                        </button>
+
+
+        <!-- جستجو و حساب کاربری دسکتاپ -->
+        <div class="hidden xl:flex items-center gap-4 shrink-0">
+
+            
+            
+            <!-- جستجو -->
+            <div class="flex gap-2 items-center border-b border-gray-200 pb-2">
+
+                <input
+                    type="text"
+                    name=""
+                    id=""
+                    placeholder="جستجو کنید"
+                    class="text-end w-20 2xl:w-32 text-[13px] outline-none bg-transparent focus:w-36 transition-all duration-300">
+
+                <button aria-label="جستجو">
+                    <svg class="size-5 text-[#767676] hover:text-black transition-colors" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                    </svg>
+                </button>
+
+            </div>
+            <!-- حساب کاربری -->
+            @if(Auth::check())
+            <a href="{{route('user.profile')}}" aria-label="حساب کاربری" class="hover:text-black transition-colors">
+
+                <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0m8-10a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/>
+                </svg>
+            @else
+                <a href = "{{route('login')}}" class = "text-gray-600">ورود/ثبت نام</a>
+            </a>
+            @endif
+
+        </div>
+
+
+
+        <!-- لوگوی موبایل -->
+        <div class="xl:hidden absolute left-1/2 -translate-x-1/2 w-24 sm:w-32 flex items-center justify-center top-1/2 -translate-y-1/2">
+
+            <img
+                src="{{asset('/storage/' . $setting['logo'])}}"
+                class="object-contain w-full max-h-11"
+                alt="لوگوی فروشگاه">
+
+        </div>
+
+
+
+        <!-- جستجو و حساب کاربری موبایل -->
+        <div class="xl:hidden absolute left-4 sm:left-6 flex flex-row items-center gap-3 sm:gap-4">
+
+            <!-- جستجو -->
+            <button aria-label="جستجو" class="text-[#767676] hover:text-black transition-colors">
+
+                <svg class="size-6 sm:size-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                </svg>
+
+            </button>
+
+
+            <!-- حساب کاربری -->
+            <a href="" aria-label="حساب کاربری" class="text-[#767676] hover:text-black transition-colors">
+
+                <svg class="size-6 sm:size-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0m8-10a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/>
+                </svg>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- فاصله هدر ثابت -->
+    <div class="h-16"></div>
+
+
+
+    <!-- منوی موبایل -->
+    <div
+        class="w-full h-dvh fixed bg-black/50 top-0 right-0 invisible opacity-0 transition-all duration-300 z-[100]"
+        id="black_background">
+
+        <!-- محتوای منو -->
+        <div
+            class="w-2/3 max-sm:w-[85%] h-full overflow-y-auto bg-[#F8F7F6] p-5 translate-x-full transition-all duration-300"
+            id="menu_screen">
+
+
+            <!-- لوگو و دکمه بستن -->
+            <div class="flex justify-between items-center">
+
+                <div>
+                    <div class="w-25">
+                        <img
+                            src="{{asset('/storage/' . $setting['logo'])}}"
+                            alt="لوگوی فروشگاه"
+                            class="w-full object-contain">
                     </div>
-                </form>
+                </div>
+
+
+                <button
+                    class="w-8 h-8"
+                    onclick="hamberger_menu_items('close')"
+                    aria-label="بستن منو">
+
+                    <svg class="size-8 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                    </svg>
+
+                </button>
+
             </div>
+
+
+
+            <!-- لینک های منو -->
+            <div class="mt-8">
+
+                <ul class="flex flex-col gap-7">
+
+
+                    <!-- صفحه اصلی -->
+                    <li class="flex items-center gap-2">
+
+                        <svg class="size-8 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M11.293 3.293a1 1 0 0 1 1.414 0l6 6 2 2a1 1 0 0 1-1.414 1.414L19 12.414V19a2 2 0 0 1-2 2h-3a1 1 0 0 1-1-1v-3h-2v3a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2v-6.586l-.293.293a1 1 0 0 1-1.414-1.414l2-2 6-6Z" clip-rule="evenodd"/>
+                        </svg>
+
+                        <a href="" class="text-[18px] hover:text-[#E9B676] transition-colors">
+                            صفحه اصلی
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- خدمات -->
+                    <li class="flex items-center gap-2">
+
+                        <svg class="size-8 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7 3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1V9a5 5 0 1 1 10 0v7.083A2.919 2.919 0 0 1 14.083 19H14a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1a2 2 0 0 0 1.732-1h.351a4.917 4.917 0 0 0 4.83-4H19a3 3 0 0 0 3-3v-2a3 3 0 0 0-3-3 7 7 0 0 0-7-7Zm1.45 3.275a4 4 0 0 0-4.352.976 1 1 0 0 0 1.452 1.376 2.001 2.001 0 0 1 2.836-.067 1 1 0 1 0 1.386-1.442 4 4 0 0 0-1.321-.843Z" clip-rule="evenodd"/>
+                        </svg>
+
+                        <a href="" class="text-[18px] hover:text-[#E9B676] transition-colors">
+                            خدمات
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- فروشگاه -->
+                    <li class="flex items-center gap-2">
+
+                        <svg class="size-8 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v4m3-2 .917 11.923A1 1 0 0 1 17.92 21H6.08a1 1 0 0 1-.997-1.077L6 8h12Z"/>
+                        </svg>
+
+                        <a href="" class="text-[18px] hover:text-[#E9B676] transition-colors">
+                            فروشگاه
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- درباره ما -->
+                    <li class="flex items-center gap-2">
+
+                        <svg class="size-8 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z" clip-rule="evenodd"/>
+                        </svg>
+
+                        <a href="" class="text-[18px] hover:text-[#E9B676] transition-colors">
+                            درباره ما
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- تماس با ما -->
+                    <li class="flex items-center gap-2">
+
+                        <svg class="size-8 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M7.978 4a2.553 2.553 0 0 0-1.926.877C4.233 6.7 3.699 8.751 4.153 10.814c.44 1.995 1.778 3.893 3.456 5.572 1.68 1.679 3.577 3.018 5.57 3.459 2.062.456 4.115-.073 5.94-1.885a2.556 2.556 0 0 0 .001-3.861l-1.21-1.21a2.689 2.689 0 0 0-3.802 0l-.617.618a.806.806 0 0 1-1.14 0l-1.854-1.855a.807.807 0 0 1 0-1.14l.618-.62a2.692 2.692 0 0 0 0-3.803l-1.21-1.211A2.555 2.555 0 0 0 7.978 4Z"/>
+                        </svg>
+
+                        <a href="" class="text-[18px] hover:text-[#E9B676] transition-colors">
+                            تماس با ما
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <hr class="mt-7 w-8/12 mx-auto border-gray-300">
+
+
+
+            <!-- بخش ثبت نام و شبکه های اجتماعی -->
+            <div class="flex flex-col gap-3">
+
+
+                <!-- ثبت نام -->
+                <div class="flex items-center justify-center gap-4 mt-7 px-4 py-3 bg-[#E9B676] rounded-[20px] text-white hover:bg-[#dca765] transition-colors">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-4 fill-white">
+                        <path d="M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z"/>
+                    </svg>
+
+                    <a href="">
+                        ثبت نام
+                    </a>
+
+                </div>
+
+
+
+                <!-- متن -->
+                <div class="flex justify-center">
+
+                    <p class="flex text-center font-medium text-[14px] w-[85%] leading-7">
+                        با ما، ایده‌های دیجیتال خود را به واقعیت تبدیل کنید.
+                    </p>
+
+                </div>
+
+
+
+                <!-- شبکه های اجتماعی -->
+                <div class="w-full h-12 flex justify-center items-center gap-7 mt-2">
+
+
+                    <!-- یوتیوب -->
+                    <div class="w-6 h-6">
+
+                        <a href="">
+                            <svg class="size-7 fill-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd" d="M21.7 8.037a4.26 4.26 0 0 0-.789-1.964 2.84 2.84 0 0 0-1.984-.839c-2.767-.2-6.926-.2-6.926-.2s-4.157 0-6.928.2a2.836 2.836 0 0 0-1.983.839 4.225 4.225 0 0 0-.79 1.965 30.146 30.146 0 0 0-.2 3.206v1.5a30.12 30.12 0 0 0 .2 3.206c.094.712.364 1.39.784 1.972.604.536 1.38.837 2.187.848 1.583.151 6.731.2 6.731.2s4.161 0 6.928-.2a2.844 2.844 0 0 0 1.985-.84 4.27 4.27 0 0 0 .787-1.965 30.12 30.12 0 0 0 .2-3.206v-1.516a30.672 30.672 0 0 0-.202-3.206Zm-11.692 6.554v-5.62l5.4 2.819-5.4 2.801Z" clip-rule="evenodd"/>
+                            </svg>
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- تلگرام -->
+                    <div class="w-6 h-6">
+
+                        <a href="">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" class="size-7 fill-black">
+                                <path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5 3.652-3.793 67.107-61.51 68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845 10.194-26.894 9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7 18.45-13.7 108.446-47.248 144.628-62.3c68.872-28.647 83.183-33.623 92.511-33.789 2.052-.034 6.639.474 9.61 2.885a10.452 10.452 0 0 1 3.53 6.716A43.765 43.765 0 0 1 362.952 176.66Z"/>
+                            </svg>
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- اینستاگرام -->
+                    <div class="w-6 h-6">
+
+                        <a href="">
+                            <svg class="size-7 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
+                            </svg>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-        <div id="account_pupup_close" class="invisible fixed right-0 top-0 z-[55] h-dvh w-full opacity-0 transition-all duration-300" onclick="account_pupup('close')"></div>
-    </header>
 
- 
 
-@if(Route::is('home'))
-<script>
-    const header = document.getElementById('mainHeader');
-    const desktopMenu = document.getElementById('desktopMenu');
-    const herobutton = document.getElementById('herobutton');
-    const mobileLinks = desktopMenu ? desktopMenu.querySelectorAll('a') : [];
 
-    function updateHeaderOnScroll() {
-        if (window.scrollY > 50) {
-            header.classList.add('bg-white/90', 'backdrop-blur-xl', 'shadow-md');
-            header.classList.remove('bg-transparent');
+        <!-- فضای کلیک برای بستن منو -->
+        <div
+            class="h-dvh fixed bg-black/50 top-0 left-0 w-1/3"
+            onclick="hamberger_menu_items('close')">
+        </div>
 
-            mobileLinks.forEach(link => {
-                link.classList.remove('text-white');
-                link.classList.add('text-[#1b4035]');
-            });
+    </div>
 
-            herobutton.classList.remove('md:text-white');
-            herobutton.classList.add('text-gray-600');
-
-        } else {
-            header.classList.remove('bg-white/90', 'backdrop-blur-xl', 'shadow-md');
-            header.classList.add('bg-transparent');
-
-            mobileLinks.forEach((link, index) => {
-                if (index > 0) {
-                    link.classList.add('text-white');
-                    link.classList.remove('text-[#1b4035]');
-                }
-            });
-
-            herobutton.classList.remove('text-gray-600');
-            herobutton.classList.add('md:text-white');
-        }
-    }
-
-    window.addEventListener('scroll', updateHeaderOnScroll);
-    updateHeaderOnScroll();
-</script>
-@endif
+</header>

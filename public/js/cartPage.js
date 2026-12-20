@@ -99,7 +99,7 @@
         const discount = getDiscount(product);
         const featureHtml = getFeatureHtml(product);
         const image = product.mainImg || product.image || 'default.png';
-        const description = product.summary || product.description || '';
+        const description = product.summary || '';
 
         const wrapper = document.createElement('div');
         wrapper.className = 'lg:col-span-2 space-y-3 products cartPages parentItem';
@@ -112,8 +112,8 @@
                     ${image ? `<img src="${escapeHtml((typeof imgPath !== 'undefined' ? imgPath : '') + image)}" class="size-full object-cover" alt="">` : ''}
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-bold text-gray-800 text-sm sm:text-base">${escapeHtml(product.title || 'محصول')}</h3>
-                    ${description ? `<p class="text-xs text-gray-500 mt-0.5 mb-2">${escapeHtml(description)}</p>` : ''}
+                    <h3 class="font-bold text-gray-800 text-sm sm:text-base pb-4">${escapeHtml(product.title || 'محصول')}</h3>
+                    ${description ? `<p class="text-xs text-gray-500 mt-0.5 mb-2">${description}</p>` : ''}
                     ${featureHtml ? `<div class="flex flex-wrap items-center gap-2 text-xs text-indigo-700 mb-3">${featureHtml}</div>` : ''}
                     <div class="w-full lg:w-1/4 p-2 flex gap-2 justify-center items-center rounded-xl bg-[#07563D] hover:bg-[#0B3F2F] transition-all duration-300 addToCartBtns"
                         data-product-id="${escapeHtml(product.id)}"
