@@ -696,238 +696,247 @@
             </div>
         </section>
 
-      <section id="products" class="w-full py-12 lg:py-16">
+      
+<section id="products" class="w-full py-16 lg:py-24 bg-[#FAF9F6]">
 
-            <div class="w-11/12 mx-auto">
+    <div class="w-11/12 mx-auto">
 
-                {{-- Title --}}
-                <div class="text-center mb-9">
-                    <div class="flex items-center justify-center gap-5">
-                        <span class="w-14 md:w-24 h-px bg-[#B5A58C]"></span>
+        {{-- Title --}}
+        <div class="text-center mb-12">
+            <span class="text-xs tracking-[4px] text-[#A58B65] mb-4 block">
+                OUR COLLECTION
+            </span>
 
-                        <h2 class="text-2xl md:text-3xl font-black">
-                            محصولات محبوب
-                        </h2>
+            <div class="flex items-center justify-center gap-5">
+                <span class="w-12 md:w-24 h-px bg-[#C7B69A]"></span>
 
-                        <span class="w-14 md:w-24 h-px bg-[#B5A58C]"></span>
-                    </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-[#242424]">
+                    محصولات محبوب
+                </h2>
 
-                    <p class="text-sm mt-3 text-[#625747]">
-                        انتخابی برتر از میان محصولات
-                    </p>
-                </div>
+                <span class="w-12 md:w-24 h-px bg-[#C7B69A]"></span>
+            </div>
 
-                {{-- Products Grid --}}
-                <div
-                    class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory
-                    overflow-y-auto
-                    [&::-webkit-scrollbar]:h-1.5
-                    [&::-webkit-scrollbar-thumb]:bg-[#07563D]
-                    [&::-webkit-scrollbar-thumb]:rounded-full
-                    md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:pb-0
-                    lg:grid-cols-5 lg:gap-5">
+            <p class="text-xs md:text-sm mt-4 text-gray-500">
+                انتخابی برتر از میان محصولات خاص و زیبا
+            </p>
+        </div>
 
-                    @foreach ($products as $product)
-                        @php
-                            $defaultValueIds = $product->default_value_ids ?? [];
+        {{-- Products Grid --}}
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5 lg:gap-6">
 
-                            $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : null;
+            @foreach ($products as $product)
+                @php
+                    $defaultValueIds = $product->default_value_ids ?? [];
 
-                            // قیمت‌ها و موجودی (برای محصول ساده: خود محصول)
-                            $displayPrimaryPrice = $product->primary_price;
-                            $displaySpecialPrice = $product->secondary_price;
-                            $displayCount = $product->count;
+                    $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : null;
 
-                            // محصول متغیر: قیمت و موجودی از خود ترکیب پیش‌فرض خوانده می‌شود
-                            $featureTree = json_decode(json_encode($product->product_features ?? []), true) ?: [];
-                            $defaultLeaf = null;
-                            $defaultSelectedFeatures = [];
+                    $displayPrimaryPrice = $product->primary_price;
+                    $displaySpecialPrice = $product->secondary_price;
+                    $displayCount = $product->count;
 
-                            // مسیر کامل ویژگی‌های ترکیب پیش‌فرض را دقیقاً با ساختار سینگل می‌سازیم.
-                            // cart.js این آرایه را از data-selected-features می‌خواند.
-                            if (!empty($featureTree) && $defaultFeatureValueId) {
-                                $findLeafWithPath = function ($features, $selectedPath = []) use (&$findLeafWithPath, $defaultFeatureValueId) {
-                                    foreach ($features as $feature) {
-                                        foreach (($feature['values'] ?? []) as $value) {
-                                            $currentPath = $selectedPath;
-                                            $currentPath[] = [
-                                                'feature' => $feature['name'] ?? $feature['title'] ?? '',
-                                                'value' => $value['name'] ?? $value['title'] ?? '',
-                                                'id' => $value['id'] ?? null,
+                    $featureTree = json_decode(json_encode($product->product_features ?? []), true) ?: [];
+                    $defaultLeaf = null;
+                    $defaultSelectedFeatures = [];
+
+                    if (!empty($featureTree) && $defaultFeatureValueId) {
+                        $findLeafWithPath = function ($features, $selectedPath = []) use (&$findLeafWithPath, $defaultFeatureValueId) {
+                            foreach ($features as $feature) {
+                                foreach (($feature['values'] ?? []) as $value) {
+                                    $currentPath = $selectedPath;
+                                    $currentPath[] = [
+                                        'feature' => $feature['name'] ?? $feature['title'] ?? '',
+                                        'value' => $value['name'] ?? $value['title'] ?? '',
+                                        'id' => $value['id'] ?? null,
+                                    ];
+
+                                    $children = $value['children'] ?? [];
+
+                                    if (empty($children)) {
+                                        if ((string) ($value['id'] ?? '') === (string) $defaultFeatureValueId) {
+                                            return [
+                                                'leaf' => $value,
+                                                'path' => $currentPath,
                                             ];
-
-                                            $children = $value['children'] ?? [];
-
-                                            if (empty($children)) {
-                                                if ((string) ($value['id'] ?? '') === (string) $defaultFeatureValueId) {
-                                                    return [
-                                                        'leaf' => $value,
-                                                        'path' => $currentPath,
-                                                    ];
-                                                }
-                                            } else {
-                                                $found = $findLeafWithPath($children, $currentPath);
-                                                if ($found) return $found;
-                                            }
                                         }
+                                    } else {
+                                        $found = $findLeafWithPath($children, $currentPath);
+                                        if ($found) return $found;
                                     }
-
-                                    return null;
-                                };
-
-                                $defaultResult = $findLeafWithPath($featureTree);
-                                if ($defaultResult) {
-                                    $defaultLeaf = $defaultResult['leaf'];
-                                    $defaultSelectedFeatures = $defaultResult['path'];
                                 }
                             }
 
-                            if ($defaultLeaf) {
-                                $displayPrimaryPrice = $defaultLeaf['original_price'] ?? null;
-                                $displaySpecialPrice = $defaultLeaf['special_price'] ?? null;
-                                $displayCount = $defaultLeaf['count'] ?? 0;
-                            }
+                            return null;
+                        };
 
-                            // محصول متغیر بدون ترکیب پیش‌فرض: قیمتش مشخص نیست و مستقیم قابل خرید نیست
-                            $needsSelection = !empty($featureTree) && !$defaultLeaf;
+                        $defaultResult = $findLeafWithPath($featureTree);
+                        if ($defaultResult) {
+                            $defaultLeaf = $defaultResult['leaf'];
+                            $defaultSelectedFeatures = $defaultResult['path'];
+                        }
+                    }
 
-                            // قیمت نهایی قابل پرداخت
-                            $displayFinalPrice = ((float) $displaySpecialPrice > 0) ? $displaySpecialPrice : $displayPrimaryPrice;
+                    if ($defaultLeaf) {
+                        $displayPrimaryPrice = $defaultLeaf['original_price'] ?? null;
+                        $displaySpecialPrice = $defaultLeaf['special_price'] ?? null;
+                        $displayCount = $defaultLeaf['count'] ?? 0;
+                    }
+
+                    $needsSelection = !empty($featureTree) && !$defaultLeaf;
+
+                    $displayFinalPrice = ((float) $displaySpecialPrice > 0) ? $displaySpecialPrice : $displayPrimaryPrice;
+                @endphp
+
+                <div class="products group flex flex-col min-w-0 bg-white border border-[#EAE6DF] rounded-sm overflow-hidden hover:shadow-xl hover:border-[#C5A77D] transition-all duration-500"
+                    data-product-id="{{ $product->id }}">
+
+                    {{-- Product Image --}}
+                    <div class="relative overflow-hidden bg-[#F5F3EF]">
+
+                        <a href="{{ route('product.show', $product->id) }}">
+                            <div class="overflow-hidden">
+                                <img src="{{ asset('storage/' . ($product->image ?? 'default.png')) }}"
+                                    alt="{{ $product->title }}"
+                                    loading="lazy"
+                                    class="w-full aspect-[4/4.5] object-cover group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                        </a>
+
+                        @php
+                            $isFavorite = in_array(
+                                (int) $product->id,
+                                array_map('intval', $favoriteProductIds ?? []),
+                                true
+                            );
                         @endphp
 
-                        <div class="products group flex flex-col h-full min-w-0
-                            w-[65%] shrink-0 snap-start
-                            md:w-auto md:shrink
-                            bg-[#FFFCF6] rounded-[22px] border border-[#E9DFCF]
-                            p-3 shadow-sm hover:shadow-xl hover:-translate-y-1
-                            transition duration-300"
-                            data-product-id="{{ $product->id }}">
+                        {{-- Favorite --}}
+                        <button type="button"
+                            class="favorite-btn absolute top-2 left-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-500 shadow-sm hover:scale-110 transition-all duration-300 disabled:cursor-wait disabled:opacity-60"
+                            data-product-id="{{ $product->id }}"
+                            data-add-url="{{ route('favoriteProduct.add', $product->id) }}"
+                            data-remove-url="{{ route('favoriteProduct.remove', $product->id) }}"
+                            data-favorited="{{ $isFavorite ? '1' : '0' }}"
+                            aria-label="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}"
+                            aria-pressed="{{ $isFavorite ? 'true' : 'false' }}">
 
-                            {{-- Product Image + Favorite --}}
-                            <div class="relative">
-                                <a href="{{ route('product.show', $product->id) }}">
-                                    <div class="overflow-hidden rounded-[15px] bg-[#F1EDE5]">
-                                        <img src="{{ asset('storage/' . ($product->image ?? 'default.png')) }}" alt="{{ $product->title }}"
-                                            loading="lazy"
-                                            class="w-full aspect-square object-cover group-hover:scale-105 transition duration-500">
-                                    </div>
-                                </a>
+                            <svg class="favorite-icon w-5 h-5 transition-colors duration-200 {{ $isFavorite ? 'text-red-500' : 'text-gray-500' }}"
+                                viewBox="0 0 24 24"
+                                fill="{{ $isFavorite ? 'currentColor' : 'none' }}"
+                                stroke="currentColor"
+                                stroke-width="1.7">
 
-                                    @php
-                                        $isFavorite = in_array(
-                                            (int) $product->id,
-                                            array_map('intval', $favoriteProductIds ?? []),
-                                            true
-                                        );
-                                    @endphp
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                        </button>
 
-                                    <button type="button"
-                                        class="favorite-btn absolute top-2 left-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-gray-500 shadow-md transition-all duration-200 hover:scale-110 disabled:cursor-wait disabled:opacity-60"
-                                        data-product-id="{{ $product->id }}"
-                                        data-add-url="{{ route('favoriteProduct.add', $product->id) }}"
-                                        data-remove-url="{{ route('favoriteProduct.remove', $product->id) }}"
-                                        data-favorited="{{ $isFavorite ? '1' : '0' }}"
-                                        aria-label="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}"
-                                        aria-pressed="{{ $isFavorite ? 'true' : 'false' }}">
+                    </div>
 
-                                        <svg class="favorite-icon h-5 w-5 transition-colors duration-200 {{ $isFavorite ? 'text-red-500' : 'text-gray-500' }}"
-                                            viewBox="0 0 24 24" fill="{{ $isFavorite ? 'currentColor' : 'none' }}"
-                                            stroke="currentColor" stroke-width="1.8">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                                        </svg>
-                                    </button>
-                            </div>
+                    {{-- Product Info --}}
+                    <div class="flex flex-col flex-1 p-3 sm:p-4">
 
-                            {{-- Product Title --}}
-                            <a href="{{ route('product.show', $product->id) }}">
-                                <h3 class="font-bold text-sm mt-4 text-center line-clamp-1 text-[#1E3F34]">
-                                    {{ $product->title }}
-                                </h3>
-                                <h4 class="mt-2 text-center text-xs leading-6 text-[#777267] line-clamp-2 min-h-[48px]">
-                                    {{ $product->summary }}
-                                </h4>
-                            </a>
+                        <a href="{{ route('product.show', $product->id) }}">
 
-                            {{-- Price --}}
-                            {{-- Price --}}
-                            <div class="flex flex-wrap justify-center items-center gap-2 mt-4 min-h-8">
+                            <h3 class="font-bold text-xs sm:text-sm text-center text-[#292929] line-clamp-1">
+                                {{ $product->title }}
+                            </h3>
 
-                                @if ($displaySpecialPrice && $displaySpecialPrice > 0)
-                                    <span class="font-black text-[#14563C] text-sm">
-                                        {{ number_format($displaySpecialPrice) }}
-                                        <span class="text-xs">تومان</span>
-                                    </span>
+                            <h4 class="mt-2 text-center text-[10px] sm:text-xs leading-6 text-gray-500 line-clamp-2 min-h-[44px]">
+                                {{ $product->summary }}
+                            </h4>
 
-                                    <del class="text-xs text-gray-400">
-                                        {{ number_format($displayPrimaryPrice) }}
-                                    </del>
-                                @else
-                                    <span class="font-black text-[#14563C] text-sm">
-                                        {{ number_format($displayPrimaryPrice) }}
-                                        <span class="text-xs">تومان</span>
-                                    </span>
-                                @endif
+                        </a>
 
-                            </div>
+                        {{-- Price --}}
+                        <div class="flex flex-wrap justify-center items-center gap-2 mt-4 min-h-8">
 
-                            {{-- Add To Cart --}}
-                            <div class="addToCartBtns mt-auto h-11 shrink-0" data-product-id="{{ $product->id }}"
-                                data-count="{{ $displayCount }}" data-value-ids='@json($defaultValueIds)'
-                                data-feature-value-id="{{ $defaultFeatureValueId }}"
-                                data-selected-features='@json($defaultSelectedFeatures)'
-                                data-original-price="{{ $displayPrimaryPrice }}"
-                                data-special-price="{{ $displaySpecialPrice }}">
+                            @if ($displaySpecialPrice && $displaySpecialPrice > 0)
 
-                                @if (!$needsSelection && $displayCount > 0 && (float) $displayFinalPrice > 0)
-                                    <button type="button" onclick="addToCart(this)"
-                                        class="w-full h-full flex items-center justify-center gap-2 bg-[#07563D] hover:bg-[#0B3F2F] text-white text-xs rounded-xl transition cursor-pointer">
+                                <span class="font-bold text-[#245B43] text-xs sm:text-sm">
+                                    {{ number_format($displaySpecialPrice) }}
+                                    <span class="text-[10px]">تومان</span>
+                                </span>
 
-                                        <span class="font-bold">افزودن به سبد خرید</span>
+                                <del class="text-[10px] sm:text-xs text-gray-400">
+                                    {{ number_format($displayPrimaryPrice) }}
+                                </del>
 
-                                        {{-- <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7"
-                                            viewBox="0 0 24 24">
+                            @else
 
-                                            <path d="M3 3h2l2.5 12.5a2 2 0 002 1.5h8.8a2 2 0 002-1.6L22 8H6" />
+                                <span class="font-bold text-[#245B43] text-xs sm:text-sm">
+                                    {{ number_format($displayPrimaryPrice) }}
+                                    <span class="text-[10px]">تومان</span>
+                                </span>
 
-                                        </svg> --}}
-
-                                    </button>
-                                @elseif ($needsSelection && $displayCount > 0)
-                                    {{-- محصول متغیر بدون ترکیب پیش‌فرض: اول باید ویژگی انتخاب شود --}}
-                                    <a href="{{ route('product.show', $product->id) }}"
-                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-600">
-                                        انتخاب ویژگی
-                                    </a>
-                                @elseif ($displayCount > 0)
-                                    {{-- قیمت صفر یا ثبت‌نشده: افزودن به سبد ممنوع --}}
-                                    <button type="button"
-                                        class="flex w-full h-full items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-500 cursor-not-allowed"
-                                        disabled>
-
-                                        جهت استعلام قیمت
-
-                                    </button>
-                                @else
-                                    <button type="button"
-                                        class="flex w-full h-full items-center justify-center rounded-full bg-red-50 text-xs font-bold text-red-600 cursor-not-allowed"
-                                        disabled>
-
-                                        عدم موجودی
-
-                                    </button>
-                                @endif
-
-                            </div>
+                            @endif
 
                         </div>
-                    @endforeach
+
+                        {{-- Add To Cart --}}
+                        <div class="addToCartBtns mt-4 h-10 sm:h-11 shrink-0"
+                            data-product-id="{{ $product->id }}"
+                            data-count="{{ $displayCount }}"
+                            data-value-ids='@json($defaultValueIds)'
+                            data-feature-value-id="{{ $defaultFeatureValueId }}"
+                            data-selected-features='@json($defaultSelectedFeatures)'
+                            data-original-price="{{ $displayPrimaryPrice }}"
+                            data-special-price="{{ $displaySpecialPrice }}">
+
+                            @if (!$needsSelection && $displayCount > 0 && (float) $displayFinalPrice > 0)
+
+                                <button type="button" onclick="addToCart(this)"
+                                    class="w-full h-full flex items-center justify-center bg-[#245B43] hover:bg-[#173D2D] text-white text-[10px] sm:text-xs font-bold rounded-sm transition-all duration-300 cursor-pointer">
+
+                                    افزودن به سبد خرید
+
+                                </button>
+
+                            @elseif ($needsSelection && $displayCount > 0)
+
+                                <a href="{{ route('product.show', $product->id) }}"
+                                    class="flex w-full h-full items-center justify-center bg-[#F2EFE9] hover:bg-[#E9E3D8] text-xs font-bold text-[#555] rounded-sm transition-all">
+
+                                    انتخاب ویژگی
+
+                                </a>
+
+                            @elseif ($displayCount > 0)
+
+                                <button type="button"
+                                    class="flex w-full h-full items-center justify-center bg-gray-100 text-xs font-bold text-gray-500 rounded-sm cursor-not-allowed"
+                                    disabled>
+
+                                    جهت استعلام قیمت
+
+                                </button>
+
+                            @else
+
+                                <button type="button"
+                                    class="flex w-full h-full items-center justify-center bg-red-50 text-xs font-bold text-red-600 rounded-sm cursor-not-allowed"
+                                    disabled>
+
+                                    عدم موجودی
+
+                                </button>
+
+                            @endif
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-            </div>
+            @endforeach
 
-        </section>
+        </div>
+
+    </div>
+
+</section>
+
         <section id="news" class="bg-[#f5f5f5] py-24 px-6 text-center">
             <p class="text-xs tracking-[5px] text-gray-500 mb-5">اخرین اپدیت</p><h2 class="text-4xl font-semibold text-zinc-700 mb-10">{{$setting['titlenews']}}</h2>
             <a href="{{$setting['newsbuttonlink']}}" class="border-b border-black pb-2 text-xs tracking-widest">{{$setting['newsbutton']}} →</a>
