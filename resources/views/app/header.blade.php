@@ -161,7 +161,7 @@
                         <ol class="flex flex-col gap-1 text-[14px] text-gray-200 items-start py-5">
                             @foreach($setting['categorys'] as $cat)
                             <li class="w-full">
-                                <a href="{{url('https://rosasilverbnb.ir/' . $cat->title)}}" class="block text-gray-300 px-5 py-2 hover:text-white hover:bg-white/10 transition-all">
+                                <a href="{{route('category.relatedProducts' , ['category' => $cat->id])}}" class="block text-gray-300 px-5 py-2 hover:text-white hover:bg-white/10 transition-all">
                                     {{$cat->title}}
                                 </a>
                             </li>
