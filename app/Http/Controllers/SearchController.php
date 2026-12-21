@@ -153,6 +153,7 @@ class SearchController extends Controller
 
     public function page(Request $request)
     {
+        // dd();
         $title = $request->input('title');
         $categoryId = $request->input('categoryId');
 

@@ -4,241 +4,303 @@
 @section('content')
 
 <style>
-    :root {
-        --gold: #FBC830;
-        --navy: #0E2E48;
-        --white: #FFFFFF;
+   
+:root {
+    --primary: #4F46E5;
+    --primary-dark: #4338CA;
+    --primary-soft: #EEF2FF;
 
-        --gold-soft: #FDD968;
-        --gold-deep: #E0A800;
-        --gold-glow: rgba(251, 200, 48, 0.25);
+    --white: #FFFFFF;
+    --border: #E5E7EB;
 
-        --navy-line: rgba(14, 46, 72, 0.08);
+    --text-primary: #1F2937;
+    --text-muted: #6B7280;
+    --text-placeholder: #9CA3AF;
 
-        --text-primary: #0E2E48;
-        --text-muted: #5A6B7B;
-        --text-placeholder: #9AA5B1;
+    --bg-soft: #F9FAFB;
 
-        --bg-page: #FFFFFF;
-        --bg-soft: #F7F8FA;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
 
-        --shadow-sm: 0 2px 8px rgba(14, 46, 72, 0.06);
-        --shadow-md: 0 8px 24px rgba(14, 46, 72, 0.10);
-        --shadow-gold: 0 8px 24px rgba(251, 200, 48, 0.30);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
 
-        --radius-sm: 10px;
-        --radius-md: 14px;
-        --radius-lg: 20px;
-    }
+/* کارت اصلی */
+.vafadar-user-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 0;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.3s ease;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
 
-    /* ===== کارت اصلی ===== */
-    .vafadar-user-card {
-        background: var(--white);
-        border: 1px solid var(--navy-line);
-        border-radius: var(--radius-lg);
-        padding: 0;
-        box-shadow: var(--shadow-sm);
-        transition: box-shadow 0.3s ease;
-        max-width: 100%;
-        margin: 0 auto;
-        overflow: hidden;
-        position: relative;
-    }
+.vafadar-user-card:hover {
+    box-shadow: var(--shadow-md);
+}
 
-    .vafadar-user-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, var(--gold) 0%, var(--gold-deep) 100%);
-        z-index: 1;
-    }
+/* هدر فرم */
+.vafadar-form-header {
+    background: var(--white);
+    padding: 24px 32px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
 
-    .vafadar-user-card:hover {
-        box-shadow: var(--shadow-md);
-    }
+.vafadar-form-header::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(
+        circle,
+        rgba(79, 70, 229, 0.08) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
 
-    /* ===== هدر فرم ===== */
+.vafadar-form-header h2 {
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+}
+
+.vafadar-form-header .header-icon {
+    width: 46px;
+    height: 46px;
+    background: var(--primary-soft);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.vafadar-form-header .header-icon svg {
+    stroke: var(--primary);
+}
+
+.vafadar-form-header p {
+    color: var(--text-muted) !important;
+    font-size: 14px;
+    margin-top: 4px;
+    margin-right: 60px;
+}
+
+/* بدنه فرم */
+.vafadar-user-card > form {
+    padding: 28px 32px 0;
+}
+
+/* برچسب فیلدها */
+.vafadar-label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    padding-right: 4px;
+}
+
+.vafadar-label::after {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    opacity: 0.8;
+}
+
+/* ورودی‌ها */
+.vafadar-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.vafadar-input::placeholder {
+    color: var(--text-placeholder);
+    font-size: 13px;
+}
+
+.vafadar-input:hover {
+    border-color: #C7D2FE;
+}
+
+.vafadar-input:focus {
+    background: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.10);
+}
+
+/* ورودی فایل */
+input[type="file"].vafadar-input {
+    background: var(--bg-soft);
+    cursor: pointer;
+}
+
+input[type="file"].vafadar-input::file-selector-button {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+input[type="file"].vafadar-input::file-selector-button:hover {
+    background: #E0E7FF;
+}
+
+/* دکمه ثبت */
+.vafadar-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.vafadar-submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.25);
+}
+
+.vafadar-submit-btn:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.vafadar-submit-btn svg {
+    fill: var(--white) !important;
+}
+
+/* پیام‌ها */
+#messagee {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+}
+
+/* فوتر */
+.vafadar-footer {
+    text-align: center;
+    padding: 20px 32px 24px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    background: var(--white);
+}
+
+/* ریسپانسیو */
+@media (max-width: 640px) {
     .vafadar-form-header {
-        background: var(--navy);
-        padding: 24px 32px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .vafadar-form-header::after {
-        content: '';
-        position: absolute;
-        top: -40px; left: -40px;
-        width: 160px; height: 160px;
-        background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
-        pointer-events: none;
+        padding: 20px;
     }
 
     .vafadar-form-header h2 {
-        color: var(--white);
-        font-size: 20px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        position: relative;
-        z-index: 1;
-        margin: 0;
-    }
-
-    .vafadar-form-header .header-icon {
-        width: 46px; height: 46px;
-        background: var(--gold);
-        border-radius: var(--radius-md);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--navy);
-        box-shadow: 0 6px 20px rgba(251, 200, 48, 0.35);
-        flex-shrink: 0;
+        font-size: 18px;
     }
 
     .vafadar-form-header p {
-        color: rgba(255, 255, 255, 0.6) !important;
-        font-size: 14px;
-        margin-top: 4px;
-        margin-right: 60px;
+        margin-right: 0;
     }
 
-    /* ===== بدنه فرم ===== */
     .vafadar-user-card > form {
-        padding: 28px 32px 0;
+        padding: 22px 20px 0;
     }
 
-    /* ===== فیلدها ===== */
-    .vafadar-label {
-        color: var(--navy);
-        font-size: 13px;
-        font-weight: 600;
-        display: block;
-        margin-bottom: 6px;
-        padding-right: 4px;
-    }
-
-    .vafadar-label::after {
-        content: '';
-        display: inline-block;
-        width: 5px; height: 5px;
-        background: var(--gold);
-        border-radius: 50%;
-        margin-right: 6px;
-        vertical-align: middle;
-        opacity: 0.8;
+    .vafadar-footer {
+        padding: 16px 20px 20px;
     }
 
     .vafadar-input {
-        width: 100%;
-        padding: 12px 16px;
-        background: var(--bg-soft);
-        border: 1.5px solid transparent;
-        border-radius: var(--radius-sm);
-        color: var(--navy);
-        font-size: 14px;
-        transition: all 0.25s ease;
-        outline: none;
-    }
-
-    .vafadar-input::placeholder {
-        color: var(--text-placeholder);
+        padding: 10px 14px;
         font-size: 13px;
     }
 
-    .vafadar-input:hover {
-        background: var(--white);
-        border-color: var(--navy-line);
-    }
-
-    .vafadar-input:focus {
-        background: var(--white);
-        border-color: var(--gold);
-        box-shadow: 0 0 0 4px rgba(251, 200, 48, 0.15);
-    }
-
-    /* ===== دکمه ثبت ===== */
     .vafadar-submit-btn {
-        width: 100%;
-        padding: 15px;
-        background: var(--gold);
-        border: none;
-        border-radius: var(--radius-md);
-        color: var(--navy);
+        padding: 13px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vafadar-form-header {
+        padding: 16px;
+    }
+
+    .vafadar-form-header h2 {
         font-size: 16px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        box-shadow: 0 6px 20px rgba(251, 200, 48, 0.35);
-        position: relative;
-        overflow: hidden;
-        letter-spacing: -0.2px;
     }
 
-    .vafadar-submit-btn::before {
-        content: '';
-        position: absolute;
-        top: 0; left: -100%;
-        width: 100%; height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-        transition: left 0.6s ease;
+    .vafadar-form-header .header-icon {
+        width: 38px;
+        height: 38px;
     }
 
-    .vafadar-submit-btn:hover::before {
-        left: 100%;
+    .vafadar-user-card > form {
+        padding: 16px 14px 0;
     }
 
-    .vafadar-submit-btn:hover {
-        background: var(--gold-deep);
-        transform: translateY(-2px);
-        box-shadow: 0 10px 32px rgba(251, 200, 48, 0.45);
-    }
-
-    .vafadar-submit-btn:active {
-        transform: translateY(0) scale(0.98);
-    }
-
-    .vafadar-submit-btn svg {
-        fill: var(--navy) !important;
-    }
-
-    /* ===== فوتر ===== */
     .vafadar-footer {
-        text-align: center;
-        padding: 20px 32px 24px;
-        color: var(--text-muted);
+        padding: 14px 14px 16px;
+    }
+
+    .vafadar-input {
+        padding: 9px 12px;
         font-size: 12px;
-        border-top: 1px solid var(--navy-line);
-        margin-top: 24px;
     }
 
-    /* ===== ریسپانسیو ===== */
-    @media (max-width: 640px) {
-        .vafadar-form-header { padding: 20px; }
-        .vafadar-form-header h2 { font-size: 18px; }
-        .vafadar-form-header p { margin-right: 0; }
-        .vafadar-user-card > form { padding: 22px 20px 0; }
-        .vafadar-footer { padding: 16px 20px 20px; }
-        .vafadar-input { padding: 10px 14px; font-size: 13px; }
-        .vafadar-submit-btn { padding: 13px; font-size: 14px; }
+    .vafadar-submit-btn {
+        padding: 12px;
+        font-size: 14px;
     }
+}
 
-    @media (max-width: 480px) {
-        .vafadar-form-header { padding: 16px; }
-        .vafadar-form-header h2 { font-size: 16px; }
-        .vafadar-form-header .header-icon { width: 38px; height: 38px; }
-        .vafadar-user-card > form { padding: 16px 14px 0; }
-        .vafadar-footer { padding: 14px 14px 16px; }
-        .vafadar-input { padding: 9px 12px; font-size: 12px; }
-        .vafadar-submit-btn { padding: 12px; font-size: 14px; }
-    }
 </style>
 
 <div class="w-full flex justify-center py-6 px-4">

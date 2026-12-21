@@ -4,29 +4,28 @@
 
 <style>
     :root {
-        --gold: #FBC830;
-        --navy: #0E2E48;
+        --primary: #4F46E5;
+        --primary-dark: #4338CA;
+        --primary-soft: #EEF2FF;
         --white: #FFFFFF;
-        --gold-soft: #FDD968;
-        --gold-deep: #E0A800;
-        --gold-glow: rgba(251, 200, 48, 0.25);
-        --navy-line: rgba(14, 46, 72, 0.08);
-        --text-primary: #0E2E48;
-        --text-muted: #5A6B7B;
-        --text-placeholder: #9AA5B1;
-        --bg-page: #FFFFFF;
-        --bg-soft: #F7F8FA;
-        --shadow-sm: 0 2px 8px rgba(14, 46, 72, 0.06);
-        --shadow-md: 0 8px 24px rgba(14, 46, 72, 0.10);
-        --shadow-gold: 0 8px 24px rgba(251, 200, 48, 0.30);
-        --radius-sm: 10px;
-        --radius-md: 14px;
-        --radius-lg: 20px;
+        --border: #E5E7EB;
+        --text-primary: #1F2937;
+        --text-muted: #6B7280;
+        --text-placeholder: #9CA3AF;
+        --bg-soft: #F9FAFB;
+
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
     }
 
+    /* کارت اصلی */
     .vafadar-user-card {
         background: var(--white);
-        border: 1px solid var(--navy-line);
+        border: 1px solid var(--border);
         border-radius: var(--radius-lg);
         padding: 0;
         box-shadow: var(--shadow-sm);
@@ -40,9 +39,11 @@
     .vafadar-user-card::before {
         content: '';
         position: absolute;
-        top: 0; left: 0; right: 0;
+        top: 0;
+        left: 0;
+        right: 0;
         height: 4px;
-        background: linear-gradient(90deg, var(--gold) 0%, var(--gold-deep) 100%);
+        background: var(--primary);
         z-index: 1;
     }
 
@@ -50,24 +51,28 @@
         box-shadow: var(--shadow-md);
     }
 
+    /* هدر فرم */
     .vafadar-form-header {
-        background: var(--navy);
+        background: #FFFFFF;
         padding: 24px 32px;
         position: relative;
         overflow: hidden;
+        border-bottom: 1px solid var(--border);
     }
 
     .vafadar-form-header::after {
         content: '';
         position: absolute;
-        top: -40px; left: -40px;
-        width: 160px; height: 160px;
-        background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+        top: -40px;
+        left: -40px;
+        width: 160px;
+        height: 160px;
+        background: radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
         pointer-events: none;
     }
 
     .vafadar-form-header h2 {
-        color: var(--white);
+        color: var(--text-primary);
         font-size: 20px;
         font-weight: 700;
         display: flex;
@@ -79,55 +84,59 @@
     }
 
     .vafadar-form-header .header-icon {
-        width: 46px; height: 46px;
-        background: var(--gold);
+        width: 46px;
+        height: 46px;
+        background: var(--primary-soft);
         border-radius: var(--radius-md);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--navy);
-        box-shadow: 0 6px 20px rgba(251, 200, 48, 0.35);
+        color: var(--primary);
         flex-shrink: 0;
     }
 
     .vafadar-form-header p {
-        color: rgba(255, 255, 255, 0.6) !important;
-        font-size: 14px;
-        margin-top: 4px;
+        color: var(--text-muted) !important;
+        font-size: 13px;
+        margin-top: 5px;
         margin-right: 60px;
     }
 
+    /* فرم */
     .vafadar-user-card > form {
         padding: 28px 32px 0;
     }
 
+    /* عنوان فیلدها */
     .vafadar-label {
-        color: var(--navy);
+        color: #374151;
         font-size: 13px;
         font-weight: 600;
         display: block;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
         padding-right: 4px;
     }
 
     .vafadar-label::after {
         content: '';
         display: inline-block;
-        width: 5px; height: 5px;
-        background: var(--gold);
+        width: 5px;
+        height: 5px;
+        background: var(--primary);
         border-radius: 50%;
         margin-right: 6px;
         vertical-align: middle;
         opacity: 0.8;
     }
 
+    /* ورودی‌ها */
     .vafadar-input {
         width: 100%;
-        padding: 12px 16px;
-        background: var(--bg-soft);
-        border: 1.5px solid transparent;
+        padding: 11px 14px;
+        background: #FFFFFF;
+        border: 1px solid #D1D5DB;
         border-radius: var(--radius-sm);
-        color: var(--navy);
+        color: var(--text-primary);
         font-size: 14px;
         transition: all 0.25s ease;
         outline: none;
@@ -139,36 +148,35 @@
     }
 
     .vafadar-input:hover {
-        background: var(--white);
-        border-color: var(--navy-line);
+        border-color: #A5B4FC;
     }
 
     .vafadar-input:focus {
-        background: var(--white);
-        border-color: var(--gold);
-        box-shadow: 0 0 0 4px rgba(251, 200, 48, 0.15);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
     }
 
+    /* چک‌باکس‌ها */
     .vafadar-checkbox-wrap {
         background: var(--bg-soft);
-        border: 1.5px solid transparent;
+        border: 1px solid var(--border);
         border-radius: var(--radius-sm);
         padding: 6px 4px;
         max-height: 130px;
         overflow-y: auto;
         transition: all 0.3s ease;
         scrollbar-width: thin;
-        scrollbar-color: var(--gold) transparent;
+        scrollbar-color: var(--primary) transparent;
     }
 
     .vafadar-checkbox-wrap:hover {
-        border-color: var(--navy-line);
+        border-color: #C7D2FE;
     }
 
     .vafadar-checkbox-wrap:focus-within {
-        border-color: var(--gold);
+        border-color: var(--primary);
         background: var(--white);
-        box-shadow: 0 0 0 4px rgba(251, 200, 48, 0.12);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.10);
     }
 
     .vafadar-checkbox-wrap::-webkit-scrollbar {
@@ -180,12 +188,12 @@
     }
 
     .vafadar-checkbox-wrap::-webkit-scrollbar-thumb {
-        background: var(--gold);
+        background: #A5B4FC;
         border-radius: 10px;
     }
 
     .vafadar-checkbox-wrap::-webkit-scrollbar-thumb:hover {
-        background: var(--gold-deep);
+        background: var(--primary);
     }
 
     .vafadar-checkbox-item {
@@ -199,17 +207,18 @@
     }
 
     .vafadar-checkbox-item:hover {
-        background: rgba(251, 200, 48, 0.10);
+        background: var(--primary-soft);
     }
 
     .vafadar-checkbox-item span {
-        color: var(--navy);
+        color: var(--text-primary);
         font-size: 13px;
     }
 
     .vafadar-checkbox {
-        width: 18px; height: 18px;
-        accent-color: var(--gold-deep);
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
         cursor: pointer;
         border-radius: 5px;
         flex-shrink: 0;
@@ -220,33 +229,58 @@
         transform: scale(1.1);
     }
 
+    /* انتخاب استوری */
+    #main_story_id {
+        width: 100%;
+        background-color: #FFFFFF;
+        color: var(--text-primary);
+        border: 1px solid #D1D5DB;
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-size: 14px;
+        outline: none;
+        box-shadow: none;
+        transition: all 0.25s ease;
+    }
+
+    #main_story_id:hover {
+        border-color: #A5B4FC;
+    }
+
+    #main_story_id:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    /* دکمه ثبت */
     .vafadar-submit-btn {
         width: 100%;
-        padding: 15px;
-        background: var(--gold);
+        padding: 13px 16px;
+        background: var(--primary);
         border: none;
         border-radius: var(--radius-md);
-        color: var(--navy);
-        font-size: 16px;
-        font-weight: 800;
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 600;
         cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: all 0.3s ease;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        box-shadow: 0 6px 20px rgba(251, 200, 48, 0.35);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
         position: relative;
         overflow: hidden;
-        letter-spacing: -0.2px;
     }
 
     .vafadar-submit-btn::before {
         content: '';
         position: absolute;
-        top: 0; left: -100%;
-        width: 100%; height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
         transition: left 0.6s ease;
     }
 
@@ -255,9 +289,9 @@
     }
 
     .vafadar-submit-btn:hover {
-        background: var(--gold-deep);
+        background: var(--primary-dark);
         transform: translateY(-2px);
-        box-shadow: 0 10px 32px rgba(251, 200, 48, 0.45);
+        box-shadow: 0 7px 18px rgba(79, 70, 229, 0.25);
     }
 
     .vafadar-submit-btn:active {
@@ -265,9 +299,10 @@
     }
 
     .vafadar-submit-btn svg {
-        fill: var(--navy) !important;
+        fill: var(--white) !important;
     }
 
+    /* عنوان بخش */
     .vafadar-role-title {
         display: flex;
         align-items: center;
@@ -276,7 +311,7 @@
     }
 
     .vafadar-role-title span {
-        color: var(--navy);
+        color: var(--text-primary);
         font-size: 13px;
         font-weight: 600;
         padding-right: 4px;
@@ -285,8 +320,9 @@
     .vafadar-role-title span::after {
         content: '';
         display: inline-block;
-        width: 5px; height: 5px;
-        background: var(--gold);
+        width: 5px;
+        height: 5px;
+        background: var(--primary);
         border-radius: 50%;
         margin-right: 6px;
         vertical-align: middle;
@@ -296,45 +332,108 @@
     .vafadar-role-title .line {
         flex: 1;
         height: 1px;
-        background: var(--navy-line);
+        background: var(--border);
     }
 
+    /* فوتر */
     .vafadar-footer {
         text-align: center;
         padding: 20px 32px 24px;
         color: var(--text-muted);
         font-size: 12px;
-        border-top: 1px solid var(--navy-line);
+        border-top: 1px solid var(--border);
         margin-top: 24px;
     }
 
+    /* ریسپانسیو */
     @media (max-width: 640px) {
-        .vafadar-form-header { padding: 20px; }
-        .vafadar-form-header h2 { font-size: 18px; }
-        .vafadar-form-header p { margin-right: 0; }
-        .vafadar-user-card > form { padding: 22px 20px 0; }
-        .vafadar-footer { padding: 16px 20px 20px; }
-        .vafadar-input { padding: 10px 14px; font-size: 13px; }
-        .vafadar-checkbox-item { padding: 6px 10px; }
-        .vafadar-checkbox-item span { font-size: 12px; }
-        .vafadar-submit-btn { padding: 13px; font-size: 14px; }
+        .vafadar-form-header {
+            padding: 20px;
+        }
+
+        .vafadar-form-header h2 {
+            font-size: 18px;
+        }
+
+        .vafadar-form-header p {
+            margin-right: 0;
+        }
+
+        .vafadar-user-card > form {
+            padding: 22px 20px 0;
+        }
+
+        .vafadar-footer {
+            padding: 16px 20px 20px;
+        }
+
+        .vafadar-input {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .vafadar-checkbox-item {
+            padding: 6px 10px;
+        }
+
+        .vafadar-checkbox-item span {
+            font-size: 12px;
+        }
+
+        .vafadar-submit-btn {
+            padding: 12px;
+            font-size: 14px;
+        }
     }
 
     @media (max-width: 480px) {
-        .vafadar-form-header { padding: 16px; }
-        .vafadar-form-header h2 { font-size: 16px; }
-        .vafadar-form-header .header-icon { width: 38px; height: 38px; }
-        .vafadar-user-card > form { padding: 16px 14px 0; }
-        .vafadar-footer { padding: 14px 14px 16px; }
-        .vafadar-input { padding: 9px 12px; font-size: 12px; }
-        .vafadar-checkbox { width: 16px; height: 16px; }
-        .vafadar-checkbox-item { padding: 5px 8px; }
-        .vafadar-checkbox-item span { font-size: 11px; }
-        .vafadar-submit-btn { padding: 12px; font-size: 14px; }
+        .vafadar-form-header {
+            padding: 16px;
+        }
+
+        .vafadar-form-header h2 {
+            font-size: 16px;
+        }
+
+        .vafadar-form-header .header-icon {
+            width: 38px;
+            height: 38px;
+        }
+
+        .vafadar-user-card > form {
+            padding: 16px 14px 0;
+        }
+
+        .vafadar-footer {
+            padding: 14px 14px 16px;
+        }
+
+        .vafadar-input {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .vafadar-checkbox {
+            width: 16px;
+            height: 16px;
+        }
+
+        .vafadar-checkbox-item {
+            padding: 5px 8px;
+        }
+
+        .vafadar-checkbox-item span {
+            font-size: 11px;
+        }
+
+        .vafadar-submit-btn {
+            padding: 12px;
+            font-size: 14px;
+        }
     }
 </style>
 
-<div class="w-full flex justify-center py-6 px-4">
+<div class="max-w-4xl mx-auto">
     <div class="vafadar-user-card w-full">
 
         @if(session('message'))

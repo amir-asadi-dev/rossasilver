@@ -30,6 +30,9 @@ use App\Models\permision;
 use App\Models\role;
 use App\Models\User;
 use App\Models\role_permision;
+
+
+
 Route::get('/permisions',function(){
     $permisions=permision::all();
     $role=role::where('en_title','owner')->first();
@@ -183,7 +186,7 @@ Route::group([
     'as'=>'search.'
 ], function(){
     // Route::post('/', 'search')->name('search');
-    Route::get('/', 'page')->name('page');
+    Route::post('/', 'page')->name('page');
 });
 
 Route::group([

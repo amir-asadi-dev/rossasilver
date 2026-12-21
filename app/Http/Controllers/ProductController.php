@@ -1463,7 +1463,7 @@ class ProductController extends Controller
             ->get();
 
         $products = product::with('media')->get();
-
+        $setting = homeSetting::document();
         foreach ($products as $product) {
             // تصویر اصلی محصول
             $mainMedia = $product->media->firstWhere('is_main', true);
