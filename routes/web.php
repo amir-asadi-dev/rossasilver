@@ -31,9 +31,7 @@ use App\Models\role;
 use App\Models\User;
 use App\Models\role_permision;
 
-Route::get("/gold" , function(){
-    return view("gold");
-});
+
 
 Route::get('/permisions',function(){
     $permisions=permision::all();
@@ -188,7 +186,7 @@ Route::group([
     'as'=>'search.'
 ], function(){
     // Route::post('/', 'search')->name('search');
-    Route::get('/', 'page')->name('page');
+    Route::post('/', 'page')->name('page');
 });
 
 Route::group([

@@ -1,38 +1,38 @@
  <footer class="font-['IRANSansXFaNum'] mt-30">
-        <div class="service-items bg-zinc-700 font-['IRANSansXFaNum'] flex flex-wrap gap-6 justify-evenly max-md:flex-col py-3 px-4">
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
+        <div class="service-items bg-zinc-700 font-['IRANSansXFaNum'] flex  gap-6 justify-evenly py-3 px-4 max-md:py-6 overflow-x-auto max-sm:gap-3">
+            <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] justify-center flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2 ">
                 <div><img src="{{asset('/storage/' . $setting['serviceImage1'])}}"  alt=""></div>
                 <div class="text-white">
                     <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle1']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle1']}}</span>
+                    <span class="text-white/70 text-[14px] ">{{$setting['serviceSubTitle1']}}</span>
                 </div>
             </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
+            <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] justify-center flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
                 <div><img src="{{asset('/storage/' . $setting['serviceImage2'])}}" alt=""></div>
                 <div class="text-white">
                     <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle2']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle2']}}</span>
+                    <span class="text-white/70 text-[14px] ">{{$setting['serviceSubTitle2']}}</span>
                 </div>
             </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
+            <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] justify-center flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
                 <div><img src="{{asset('/storage/' . $setting['serviceImage3'])}}"  alt=""></div>
                 <div class="text-white">
                     <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle3']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle3']}}</span>
+                    <span class="text-white/70 text-[14px] ">{{$setting['serviceSubTitle3']}}</span>
                 </div>
             </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
+            <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] justify-center flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
                 <div><img src="{{asset('/storage/' . $setting['serviceImage4'])}}"  alt=""></div>
                 <div class="text-white">
                     <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle4']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle4']}}</span>
+                    <span class="text-white/70 text-[14px] ">{{$setting['serviceSubTitle4']}}</span>
                 </div>
             </div>
-            <div class="flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
+            <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] justify-center flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2">
                 <div><img src="{{asset('/storage/' . $setting['serviceImage5'])}}" alt=""></div>
                 <div class="text-white">
                     <h4 class="text-[16px] font-bold max-lg:text-[14px]">{{$setting['serviceTitle5']}}</h4>
-                    <span class="text-white/70 text-[14px] max-lg:hidden">{{$setting['serviceSubTitle5']}}</span>
+                    <span class="text-white/70 text-[14px] ">{{$setting['serviceSubTitle5']}}</span>
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
                 <div>
                     <p class="text-[14.5px] text-gray-500">{{$setting['footerBrandDescription']}}</p>
                 </div>
-                <div class="flex items-center justify-center">
+                <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] flex items-center justify-center">
                     <div class="w-26">
                         <img src="{{asset('/img/enamad-logo.webp')}}" alt="">
                     </div>

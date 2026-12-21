@@ -38,11 +38,29 @@
 
                 <!-- لینک مشاهده همه - متن -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subtitle_product_grid" class="text-sm font-medium text-gray-700">متن لینک «مشاهده
-                        همه»</label>
+                    <label for="subtitle_product_grid" class="text-sm font-medium text-gray-700">  زیر عنوان
+                        </label>
                     <div class="md:col-span-2">
                         <input type="text" id="subtitle_product_grid" name="setting[subtitle_product_grid]"
                             value="{{ $setting['subtitle_product_grid'] ?? '' }}" placeholder="مثلا: مشاهده همه"
+                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <label for="text" class="text-sm font-medium text-gray-700"> متن
+                        </label>
+                    <div class="md:col-span-2">
+                        <input type="text" id="text" name="setting[text]"
+                            value="{{ $setting['text'] ?? '' }}" placeholder="مثلا: مشاهده همه"
+                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <label for="textLink" class="text-sm font-medium text-gray-700"> متن لینک
+                        </label>
+                    <div class="md:col-span-2">
+                        <input type="text" id="textLink" name="setting[textLink]"
+                            value="{{ $setting['textLink'] ?? '' }}" placeholder="https://example.com"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
                     </div>
                 </div>

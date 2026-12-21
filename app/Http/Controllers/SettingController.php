@@ -495,6 +495,7 @@ class SettingController extends Controller
     public function home()
     {
         $setting = homeSetting::all();
+        // return $setting['textLink'];
         // $main_stories = main_story::all();
         $staticUsers = homeSetting::staticUsers();
         $categories = category::where('show_in_home', 1)->get();

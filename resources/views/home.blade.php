@@ -141,7 +141,7 @@
             <p class="max-w-3xl mx-auto text-gray-500 leading-8 text-sm md:text-base">
              {{$setting['subtitle_product_grid']}}
             </p>
-            <a href="#" class="inline-block mt-9 border-b border-black pb-2 text-xs tracking-widest">ABOUT CITIZEN</a>
+            <a href="{{$setting['textLink']}}" class="inline-block mt-9 border-b border-black pb-2 text-xs tracking-widest">{{$setting['text']}}</a>
         </section>
 
         <section id="collections" class="px-5 md:px-16 pb-24">
@@ -161,7 +161,7 @@
             <div class="absolute inset-0 bg-black/40"></div>
             <div class="relative z-10 text-white text-center px-5">
                 <p class="text-xs tracking-[5px] mb-6">تکنولوژی نوری</p>
-                <h2 class="text-4xl md:text-6xl font-semibold text-zinc-700 mb-7">{{$setting['title_banner']}}</h2>
+                <h2 class="text-4xl md:text-6xl font-semibold text-white-700 mb-7">{{$setting['title_banner']}}</h2>
                 <p class="max-w-xl mx-auto text-sm leading-7 mb-9">{{$setting['sub_title_banner']}}</p>
                 <a href="{{$setting['link_button_banner']}}" class="border border-white px-10 py-4 text-xs tracking-widest hover:bg-white hover:text-black transition">{{$setting['button_banner']}}</a>
             </div>

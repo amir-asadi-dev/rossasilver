@@ -32,6 +32,8 @@ class homeSetting{
         
         $title_product_grid = setting::where('meta_key', 'title_product_grid')->first();
         $subtitle_product_grid = setting::where('meta_key', 'subtitle_product_grid')->first();
+        $text = setting::where('meta_key', 'text')->first();
+        $textLink = setting::where('meta_key', 'textLink')->first();
         $product_grid_title2 = setting::where('meta_key', 'product_grid_title2')->first();
 
         $product1_img = setting::where('meta_key', 'product1_img')->first();
@@ -153,6 +155,8 @@ class homeSetting{
 
         $setting['categoryTitle']=$categoryTitle ? $categoryTitle->meta_value : null;
         $setting['subtitle_product_grid']=$subtitle_product_grid ? $subtitle_product_grid->meta_value : null;
+        $setting['text']=$text ? $text->meta_value : null;
+        $setting['textLink']=$textLink ? $textLink->meta_value : null;
         $setting['product_grid_title2']=$product_grid_title2 ? $product_grid_title2->meta_value : null;
         $setting['title_product_grid']=$title_product_grid ? $title_product_grid->meta_value : null;
         
@@ -275,7 +279,7 @@ class homeSetting{
     public static function document(){
         $setting = [];
         $logo = setting::where('meta_key', 'logo')->first();
-
+        $categorys = category::where('show_in_home' , 1)->get();
         $footerBrandName = setting::where('meta_key', 'footerBrandName')->first();
         $footerBrandDescription = setting::where('meta_key', 'footerBrandDescription')->first();
         $footerServicesTitle = setting::where('meta_key', 'footerServicesTitle')->first();
@@ -318,6 +322,7 @@ class homeSetting{
         $serviceSubTitle5 = setting::where('meta_key', 'serviceSubTitle5')->first();
         $serviceImage5 = setting::where('meta_key', 'serviceImage5')->first();
 
+        $setting['categorys'] = $categorys;
         $setting['logo'] = $logo ? $logo->meta_value : null;
         $setting['topBanner']=$topBanner ? $topBanner->meta_value : null;
         $setting['topBannerLink']=$topBannerLink ? $topBannerLink->meta_value : null;
