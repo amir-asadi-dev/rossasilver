@@ -345,10 +345,10 @@
                                             کارت</p>
                                         <div
                                             class="card-number text-base sm:text-lg md:text-xl font-medium text-white/95 drop-shadow-sm">
-                                            6037 9982 6954 0653
+                                            5894 6311 1794 2631
                                         </div>
                                     </div>
-                                    <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('6037998269540653')"
+                                    <svg class="w-6 h-6 cursor-pointer text-white" onclick="copyText('5894631117942631')"
                                         aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                                         height="24" fill="none" viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
@@ -365,11 +365,11 @@
                                         <div
                                             class="sheba-number flex items-center gap-1 text-[11px] sm:text-sm md:text-base font-medium text-white/95">
                                             <span class="text-white/70 font-sans">IR</span>
-                                            <span class="text-sm">80 0170 0000 0011 1567 7000 04</span>
+                                            <span class="text-sm">2501 3010 0000 0002 7366 6952</span>
                                         </div>
                                     </div>
                                     <svg class="w-6 h-6 cursor-pointer text-white"
-                                        onclick="copyText('800170000000111567700004')" aria-hidden="true"
+                                        onclick="copyText('250130100000000273666952')" aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                                         viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
@@ -383,7 +383,7 @@
                                         <p class="text-[9px] sm:text-[10px] text-white/50 uppercase tracking-wider">به نام
                                         </p>
                                         <p class="text-sm sm:text-base font-medium text-white/90 tracking-wide">
-                                            فریده میرغفاری مرزآباد
+                                            پارسا صادق حق بنابی
                                         </p>
                                     </div>
 
