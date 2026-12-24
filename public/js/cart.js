@@ -101,7 +101,7 @@ function renderProductQuantityControl(container, product) {
     const isPopup = container.closest('.parentItem') !== null
 
     container.innerHTML = `
-        <div class="${isPopup ? 'w-full' : 'w-full h-full p-2'} transition-all py-2 duration-300 hover:brightness-110 group cursor-pointer bg-[#07563D] hover:bg-[#0B3F2F] text-white flex gap-2 justify-center items-center rounded-xl">
+        <div class="${isPopup ? 'w-full' : 'w-full h-full p-2'} transition-all py-2 duration-300 hover:brightness-110 group cursor-pointer bg-[#07563D] hover:bg-[#1E3F34] text-white flex gap-2 justify-center items-center rounded-xl">
 
             <button
                 onclick="event.stopPropagation(); setCount(this)"
@@ -154,7 +154,7 @@ function restoreProductAddButton(container) {
             ${unavailable ? 'disabled' : 'onclick="addToCart(this)"'}
             aria-label="${unavailable ? unavailableText : 'افزودن به سبد خرید'}"
             title="${unavailable ? unavailableText : 'افزودن به سبد خرید'}"
-            class="w-full h-full flex items-center justify-center gap-2 bg-[#07563D] hover:bg-[#0B3F2F] text-white text-xs rounded-xl transition cursor-pointer ${unavailable ? 'opacity-50 !cursor-not-allowed' : ''}">
+            class="w-full h-full flex items-center justify-center gap-2 bg-[#07563D] hover:bg-[#1E3F34] text-white text-xs rounded-xl transition cursor-pointer ${unavailable ? 'opacity-50 !cursor-not-allowed' : ''}">
 
            <span class="font-bold">${unavailable ? unavailableText : 'افزودن به سبد خرید'}</span>
 
@@ -853,7 +853,7 @@ if (orderBasket) {
                         ).join('')}
                                         </div>
                                     ` : ''}
-                                <div class="w-full  bg-[#07563D] hover:bg-[#0B3F2F] text-whtie transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
+                                <div class="w-full  bg-[#07563D] hover:bg-[#1E3F34] text-whtie transition-all duration-300 group flex gap-2 justify-center items-center rounded-xl addToCartBtns" data-product-id="${prod.id}" data-cart-key="${getProductCartKey(prod)}" data-feature-value-id="${prod.feature_value_id || ''}" data-count="${prod.count || 0}">
                                     <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-white transition-all duration-300 group-hover:text-white flex justify-center items-center ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'cursor-no-drop opacity-50' : 'cursor-pointer'}" ${Number(prod.count || 0) < 1 || Number(prod.quantity || 0) >= Number(prod.count || 0) ? 'disabled' : ''} data-state="+">+</button>
                                     <input type="number" class="w-1/3 text-sm text-center outline-none text-white transition-all duration-300 group-hover:text-white in-fa" readonly value="${prod.quantity}">
                                     <button onclick="event.stopPropagation(); setCount(this)" class="w-1/3 text-lg font-bold text-white transition-all duration-300 group-hover:text-white flex justify-center items-center cursor-pointer" data-state="-">-</button>

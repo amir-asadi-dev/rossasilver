@@ -124,7 +124,7 @@
                 ];
                 @endphp -->
 
-                <div>
+                <div id = "services-items">
                     <label class="block text-sm font-medium text-gray-700 mb-2">آیتم‌های لیست</label>
                     <!-- <div id="services-items" class="space-y-2">
                         @if($setting['footerServices'])
@@ -558,8 +558,9 @@
     //     container.appendChild(row);
     // }
     function addItem(type) {
-        console.log(type)
+        console.log(type + '-items')
         const container = document.getElementById(type + '-items');
+        console.log(container)
         const color = type === 'services' ? 'emerald' : 'amber';
 
         const row = document.createElement('div');
@@ -627,7 +628,7 @@
         //     // تنظیم خودکار لینک دسته‌بندی اولیه
         //     updateCategoryUrl();
         // }
-
+        console.log(row)
         container.appendChild(row);
     }
     /* ---------- حذف آیتم ---------- */

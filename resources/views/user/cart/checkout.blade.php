@@ -945,7 +945,7 @@
                 if (discountCodeInput) discountCodeInput.value = '';
                 if (discountButton) {
                     discountButton.textContent = 'اعمال کد تخفیف';
-                    discountButton.classList.remove('bg-yellow-300');
+                    discountButton.classList.remove('bg-[#07563D]');
                     discountButton.classList.add('bg-green-500');
                 }
                 updateTotals();
@@ -1033,7 +1033,7 @@
 
                         discountButton.textContent = 'کد تخفیف اعمال شد';
                         discountButton.classList.remove('bg-green-500');
-                        discountButton.classList.add('bg-yellow-300');
+                        discountButton.classList.add('bg-[#07563D]');
                         showMessage('کد تخفیف با موفقیت اعمال شد.');
                     },
                     error(xhr) {
@@ -1045,7 +1045,7 @@
                         if (discountApplied && discountButton) {
                             discountButton.textContent = 'کد تخفیف اعمال شد';
                             discountButton.classList.remove('bg-green-500');
-                            discountButton.classList.add('bg-yellow-300');
+                            discountButton.classList.add('bg-[#07563D]');
                         }
                     }
                 });

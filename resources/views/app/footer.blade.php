@@ -1,4 +1,4 @@
- <footer class="font-['IRANSansXFaNum'] mt-30">
+ <footer class="font-['IRANSansXFaNum'] mt-10">
         <div class="service-items bg-zinc-700 font-['IRANSansXFaNum'] flex  gap-6 justify-evenly py-3 px-4 max-md:py-6 overflow-x-auto max-sm:gap-3">
             <div class="min-w-[320px]  max-lg:min-w-[220px] max-sm:min-w-[190px] justify-center flex items-center gap-5 py-6 max-md:py-0 max-md:gap-2 ">
                 <div><img src="{{asset('/storage/' . $setting['serviceImage1'])}}"  alt=""></div>

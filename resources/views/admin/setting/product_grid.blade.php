@@ -5,8 +5,7 @@
 
     <!-- عنوان صفحه -->
     <div class="mb-8">
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-800">تنظیمات بخش دو کارت</h1>
-        <p class="text-gray-500 mt-2 text-sm md:text-base">مدیریت کارت‌های «برای خودم» و «برای هدیه».</p>
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-800">تنظیمات بخش محصولات محبوب</h1>
     </div>
 
     <form class="space-y-6" action="{{ route('setting.store_product_grid') }}" method="POST" enctype="multipart/form-data">

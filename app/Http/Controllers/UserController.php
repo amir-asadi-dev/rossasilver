@@ -338,7 +338,7 @@ class UserController extends Controller
         //     $fullName = time()."_".$name;
         //     $path = $request->file('main_image')->storeAs('images', $fullName, 'public');
         // }
-        $user_id = User::insertGetId([
+        $user = User::create([
             'name' => $request->name,
             'family' => $request->family,
             'phoneNumber' => $request->phoneNumber,
@@ -346,10 +346,11 @@ class UserController extends Controller
             'password' => $password,
         ]);
         role_user::create([
-            'user_id' => $user_id,
+            'user_id' => $user->id,
             'role_id' => $request->role
         ]);
-        return to_route('user.list');
+        Auth::login($user);      
+        return to_route('user.profile');
     }
 
     public function dashboard()
@@ -389,7 +390,7 @@ class UserController extends Controller
             ];
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
             $response = curl_exec($ch);
-        return response()->json($response);
+        return response()->json("ok");
     }
 
     public function checkCode(Request $request){
