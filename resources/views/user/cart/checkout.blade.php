@@ -317,7 +317,7 @@
                                         <div
                                             class="size-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
                                             <span class="text-sm font-bold text-white/90">
-                                                <img src="{{ asset('img/bank.png') }}" class="size-10 rounded-full"
+                                                <img src="{{ asset('img/bank-meli.jpg') }}" class="size-10 rounded-full"
                                                     alt="">
                                             </span>
                                         </div>
