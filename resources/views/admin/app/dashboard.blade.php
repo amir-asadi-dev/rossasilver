@@ -175,12 +175,12 @@ text-[#FF0000]
                                     class="py-1 @if (Route::is('setting.categoryTitle')) text-[#FF0000] @endif">عنوان دسته بندی
                                      </a>
                             </li>
-                            <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
+                            <!-- <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                 <span class="size-1 bg-white rounded-sm"></span>
                                 <a href="{{ route('setting.news') }}"
                                     class="py-1 @if (Route::is('setting.news')) text-[#FF0000] @endif"> اخبار
                                      </a>
-                            </li>
+                            </li> -->
                             {{-- <li class="flex flex-row items-center gap-2.5 mt-2.5 mb-2.5 mr-5 text-white">
                                 <span class="size-1 bg-white rounded-sm"></span>
                                 <a href="{{ route('setting.cardSettings') }}"

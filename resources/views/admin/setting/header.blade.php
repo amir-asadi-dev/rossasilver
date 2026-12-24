@@ -138,97 +138,11 @@
 
                 
 
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="border-b border-gray-100 bg-gradient-to-l from-emerald-50/60 to-transparent px-6 py-4 flex items-center justify-between">
-                <h2 class="text-base md:text-lg font-semibold text-gray-800 flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </span>
-                    ستون دوم — خدمات ما
-                </h2>
-                <button type="button" onclick="addItem('services')"
-                    class="text-xs px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition font-medium flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    افزودن
-                </button>
-            </div>
-
-            <div class="p-6 space-y-5">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="footerServicesTitle" class="text-sm font-medium text-gray-700">عنوان ستون</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="footerServicesTitle" name="footerServicesTitle"
-                            value="{{ old('footerServicesTitle', $footerServicesTitle->meta_value ?? 'خدمات ما') }}"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition">
-                    </div>
-                </div>
-
-                <!-- @php
-                $servicesItems = json_decode($footerServices->meta_value ?? '[]', true) ?: [
-                ['title' => 'فوتوکپی و پرینت', 'url' => '#'],
-                ['title' => 'اجاره بیلبورد', 'url' => '#'],
-                ['title' => 'اعلامیه ترحیم', 'url' => '#'],
-                ['title' => 'بنر زیارتی و تبریک', 'url' => '#'],
-                ['title' => 'سفارش تابلو خطاطی', 'url' => '#'],
-                ['title' => 'چاپ طرح روی ماگ', 'url' => '#'],
-                ];
-                @endphp -->
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">آیتم‌های لیست</label>
-                    <!-- <div id="services-items" class="space-y-2">
-                        @if($setting['footerServices'])
-                        @foreach($setting['footerServices'] as $servies)
-                            <div class="flex gap-2 items-center item-row">
-                                <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
-                                    </svg>
-                                </span>
-                                @endforeach
-                                @endif
-                        </div> -->
-
-                        
-                        @foreach ($servicesItems as $index => $item)
-                        <div class="flex gap-2 items-center item-row">
-                            <span class="w-6 h-6 rounded-md bg-gray-100 text-gray-500 text-xs flex items-center justify-center shrink-0 drag-handle cursor-grab">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
-                                </svg>
-                            </span>
-                            <input type="text" placeholder="عنوان" value="{{ $item['title'] ?? '' }}"
-                                data-field="title"
-                                class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition text-sm">
-                            <input type="text" placeholder="لینک" value="{{ $item['url'] ?? '#' }}" dir="ltr"
-                                data-field="url"
-                                class="flex-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition text-sm">
-                            <button type="button" onclick="removeItem(this)"
-                                class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition flex items-center justify-center shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                            </button>
-                        </div>
-                        @endforeach
-                    </div>
-                    <input type="hidden" name="footerServices" id="footerServicesInput">
-                </div>
-            </div>
-        </div>
-
-
+               
                 
 
 
-            </div>
-        </div>
-
+            
         <!-- ==================== دکمه‌های عملیات ==================== -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 bg-white rounded-xl shadow-sm border border-gray-200 p-4">
             <button type="reset"

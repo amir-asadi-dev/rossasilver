@@ -98,15 +98,15 @@
 
 
         <!-- سبد خرید دسکتاپ -->
-        <div class="relative hidden lg:block @if(Route::is('checkout')) hidden @endif left-0">
+        <div class="relative hidden lg:block @if(!Route::is('checkout')) max-lg:!block max-lg:absolute max-lg:left-[80px] max-lg:top-[18px] @endif lg:left-0">
             <button type="button" class="relative block cursor-pointer" id="orderBasket" aria-label="سبد خرید">
                 <svg class="h-6 w-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
                 </svg>
                 <span class="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-rose-400 text-[9px] text-white"></span>
             </button>
-            <div class="invisible absolute lg:right-0 max-lg:left-0 top-full z-[60] w-80 opacity-0 transition-all duration-300 hover:visible hover:opacity-100">
-                <div class="-left-10  rounded-xl border border-gray-200 bg-white pb-1.5 pl-0.5 pr-3 pt-3 shadow-lg ">
+            <div class="invisible absolute lg:right-0 max-lg:-left-18 max-lg:top-11 top-full z-[60] w-80 opacity-0 transition-all duration-300 hover:visible hover:opacity-100">
+                <div class=" rounded-xl border border-gray-200 bg-white pb-1.5 pl-0.5 pr-3 pt-3 shadow-lg ">
                     <div class="parentHeaderCarts flex max-h-[300px] w-full flex-col gap-2 overflow-y-auto pl-3" style="scrollbar-width: thin;"></div>
                     <div class="mt-1.5 hidden w-full text-end" id="cartLink">
                         <a href="{{ route('cart.list') }}" class="pl-2.5 text-sm font-bold text-blue-500">مشاهده سبد خرید</a>
@@ -292,10 +292,33 @@
 
 
         <!-- جستجو و حساب کاربری موبایل -->
-        <div class="lg:hidden absolute left-5 flex flex-row items-center gap-3 sm:gap-4 max-sm:gap-1  justify-center">
+        <div class="lg:hidden absolute left-5 flex flex-row items-center gap-3 max-lg:gap-2   justify-center">
 
             <!-- سبد خرید موبایل -->
-@if(!Route::is('checkout'))
+             <!-- سبد خرید موبایل -->
+<!-- @if(!Route::is('checkout'))
+    <div class="lg:hidden relative">
+        <button type="button"
+            class="relative block cursor-pointer"
+            id="orderBasket"
+            aria-label="سبد خرید">
+
+            <svg class="size-6" aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none" viewBox="0 0 24 24">
+
+                <path stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+            </svg>
+
+            <span class="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-rose-400 text-[9px] text-white"></span>
+        </button>
+    </div>
+@endif -->
+<!-- @if(!Route::is('checkout'))
 <a href="{{ route('cart.list') }}"
    aria-label="سبد خرید"
    class="relative flex items-center justify-center text-[#767676] hover:text-black transition-colors">
@@ -315,7 +338,7 @@
     <span class="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-rose-400 text-[9px] text-white"></span>
 
 </a>
-@endif
+@endif -->
             <!-- <div class="relative  xl:block @if(Route::is('checkout')) hidden @endif">
             <button type="button" class="relative block cursor-pointer" id="orderBasket" aria-label="سبد خرید">
                 <svg class="size-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -333,6 +356,13 @@
             </div>
             </div> -->
             <!-- حساب کاربری -->
+            <button aria-label="جستجو" class="text-[#767676] hover:text-black transition-colors  cursor-pointer">
+      
+                <svg onclick = "search_product()" class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                </svg>
+      
+            </button>
             @if(Auth::check())
             <a href="{{route('user.profile')}}" aria-label="حساب کاربری" class="hover:text-black transition-colors">
                 
@@ -345,13 +375,6 @@
             @endif
             
             <!-- جستجو -->
-            <button aria-label="جستجو" class="text-[#767676] hover:text-black transition-colors  cursor-pointer">
-      
-                <svg onclick = "search_product()" class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
-                </svg>
-      
-            </button>
             
         </div>
 

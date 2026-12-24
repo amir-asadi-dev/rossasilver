@@ -166,7 +166,7 @@
                                 @enderror
                             </div>
                             <button type="button" id="countDown"
-                                    class="w-1/4 text-sm rounded-xl bg-[#1E3F34] text-white cursor-pointer"
+                                    class="w-1/4 text-sm rounded-xl bg-[#07563D] hover:bg-[#053a29] text-white cursor-pointer"
                                     onclick="sendCode(this)">ارسال کد
                             </button>
                         </div>
@@ -192,7 +192,7 @@
                             <span class="text-sm text-gray-600">مرا به خاطر بسپار</span>
                         </label>
                         <button type="button"
-                                class="text-sm text-[#1E3F34]/90 hover:text-[#1E3F34] transition-colors font-medium cursor-pointer"
+                                class="text-sm text-[#1E3F34]/90 hover:text-[#053a29] transition-colors font-medium cursor-pointer"
                                 onclick="loginWithPassKey(this)">ورود با رمز عبور
                         </button>
                     </div>
@@ -200,7 +200,7 @@
                     <!-- دکمه ورود -->
                     <button type="submit"
                             id="submitBtn"
-                            class="bg-[#1E3F34] w-full text-center text-white p-3.5 rounded-xl font-medium text-lg mt-4 cursor-pointer shadow-lg shadow-purple-200"
+                            class="bg-[#07563D] hover:bg-[#1E3F34] w-full text-center text-white p-3.5 rounded-xl font-medium text-lg mt-4 cursor-pointer shadow-lg shadow-purple-200"
                             onclick="loginToAccount(event, 'code')">
                         ورود به حساب
                     </button>
@@ -397,7 +397,7 @@
                     id="code"
                     placeholder="کد ارسال شده">
             </div>
-            <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-purple-500 text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
+            <button type="button" id="countDown" class="w-1/4 text-sm rounded-xl bg-[#07563D] hover:bg-[#1E3F34] text-white cursor-pointer" onclick="sendCode(this)">ارسال کد</button>
             `
         loginWay.appendChild(element)
     }
@@ -465,10 +465,10 @@
         let phoneNumber = document.getElementById('phoneNumber')
         countDown.classList.add('cursor-no-drop')
         countDown.classList.remove('cursor-pointer')
-        countDown.classList.remove('hover:bg-purple-500')
-        countDown.classList.add('hover:bg-purple-500/50')
-        countDown.classList.remove('bg-purple-500')
-        countDown.classList.add('bg-purple-500/50')
+        countDown.classList.remove('hover:bg-[#07563D]')
+        countDown.classList.add('hover:bg-[#07563D]/50')
+        countDown.classList.remove('bg-[#07563D]')
+        countDown.classList.add('bg-[#07563D]/50')
         countDown.setAttribute('disabled', true)
         countDown.setAttribute('dir', 'ltr')
         let count = 120
@@ -493,11 +493,11 @@
                     success: function (data) {
                         console.log(data)
                         countDown.classList.remove('cursor-no-drop')
-                        countDown.classList.add('bg-purple-500')
-                        countDown.classList.remove('bg-purple-500/50')
+                        countDown.classList.add('bg-[#07563D]')
+                        countDown.classList.remove('bg-[#07563D]/50')
                         countDown.classList.add('cursor-pointer')
-                        countDown.classList.add('hover:bg-purple-500')
-                        countDown.classList.remove('hover:bg-purple-500/50')
+                        countDown.classList.add('hover:bg-[#07563D]')
+                        countDown.classList.remove('hover:bg-[#07563D]/50')
                         countDown.removeAttribute('disabled')
                         countDown.removeAttribute('dir')
                         countDown.innerText = "ارسال مجدد"
