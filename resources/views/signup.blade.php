@@ -78,7 +78,7 @@
         }
         
         .footer-purple {
-            background: linear-gradient(to right, #8b5cf6, #a78bfa, #8b5cf6);
+            background: #07563D;
         }
         
         .closeButtonXmark:hover svg path {
@@ -118,7 +118,7 @@
                                 </svg>
                             </span>
                             <input type="number" min="0"
-                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('phoneNumber') border-red-500 @enderror border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#07563D]/30 bg-gray-50/50"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('phoneNumber') border-red-500 @enderror border-gray-200 focus:border- focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#07563D]/30 bg-gray-50/50"
                                 name="phoneNumber" 
                                 id="phoneNumber"
                                 placeholder="شماره تلفن" value="{{ old('phoneNumber') }}" required>
@@ -128,13 +128,13 @@
                         </div>
                         <!-- فیلد کلمه عبور -->
                         <div class="relative w-full group @error('password') mb-5 @enderror">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[##07563D] transition-colors">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                                 </svg>
                             </span>
                             <input type="password"
-                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('password') border-red-500 @enderror border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#07563D]/30 bg-gray-50/50"
+                                class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('password') border-red-500 @enderror border-gray-200 focus:border-[##07563D] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#07563D]/30 bg-gray-50/50"
                                 name="password" id="password" placeholder="کلمه عبور" required value="{{ old('password') }}">
                             @error('password')
                               <span class="text-red-500 text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>  
@@ -142,13 +142,13 @@
                         </div>
                         <div class="relative w-full group @error('password') mb-5 @enderror flex gap-3">
                             <div class="w-3/4">
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-purple-500 transition-colors">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[##07563D] transition-colors">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                                     </svg>
                                 </span>
                                 <input type="number"
-                                    class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('code') border-red-500 @enderror border-gray-200 focus:border-purple-500 focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#07563D]/30 bg-gray-50/50"
+                                    class="w-full pr-10 pl-4 py-3 rounded-xl border-2 @error('code') border-red-500 @enderror border-gray-200 focus:border-[##07563D] focus:ring-0 focus:outline-none transition-all duration-300 hover:border-[#07563D]/30 bg-gray-50/50"
                                     name="code" id="code" placeholder="کد ارسال شده" required value="{{ old('code') }}">
                                 @error('code')
                                   <span class="text-red-500 text-sm absolute bg-white right-3 -bottom-6">{{ $message }}</span>
@@ -158,7 +158,7 @@
                         </div>
                         
                         <!-- چک‌باکس قوانین -->
-                        <div class="w-full flex gap-3 items-center mt-2 p-3 bg-[#07563D]/10 rounded-xl border border-purple-200">
+                        <div class="w-full flex gap-3 items-center mt-2 p-3 bg-[#07563D]/10 rounded-xl border border-[##07563D]">
                             <input type="checkbox" name="rules" value="1" class="w-5 h-5 rounded border-gray-300 text-[#07563D] focus:ring-[#07563D]/50"
                                 onchange="checkRule()" id="rule">
                             <label for="rules" class="text-sm text-gray-600 cursor-pointer">
@@ -185,11 +185,11 @@
                                 </div>
                                 <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2">
                                     <span
-                                        class="px-6 py-2 bg-[#07563D]/80 hover:bg-[#07563D] text-white rounded-xl cursor-pointer transition-all duration-300 shadow-lg shadow-purple-200 text-sm font-medium"
+                                        class="px-6 py-2 bg-[#07563D]/80 hover:bg-[#07563D] text-white rounded-xl cursor-pointer transition-all duration-300 shadow-lg shadow-[#07563D] text-sm font-medium"
                                         onclick="rules('close')">متوجه شدم</span>
                                 </div>
                                 <span
-                                    class="absolute p-2 border border-gray-200 rounded-full bg-white text-gray-400 hover:text-purple-500 cursor-pointer top-3 left-3 transition-all duration-300 hover:border-purple-300 shadow-md closeButtonXmark"
+                                    class="absolute p-2 border border-gray-200 rounded-full bg-white text-gray-400 hover:text-[#07563D] cursor-pointer top-3 left-3 transition-all duration-300 hover:border-[#07563D] shadow-md closeButtonXmark"
                                     onclick="rules('close')">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
                                         <path fill="currentColor"
@@ -436,10 +436,10 @@ function notify(content) {
              let phoneNumber = document.getElementById('phoneNumber')
              countDown.classList.add('cursor-no-drop')
              countDown.classList.remove('cursor-pointer')
-             countDown.classList.remove('hover:bg-purple-500')
-             countDown.classList.add('hover:bg-purple-500/50')
-             countDown.classList.remove('bg-purple-500')
-             countDown.classList.add('bg-purple-500/50')
+             countDown.classList.remove('hover:bg-[#07563D]')
+             countDown.classList.add('hover:bg-[#07563D]/50')
+             countDown.classList.remove('bg-[#07563D]')
+             countDown.classList.add('bg-[#07563D]/50')
              countDown.setAttribute('disabled', true)
              countDown.setAttribute('dir', 'ltr')
              let count = 120
@@ -458,11 +458,11 @@ function notify(content) {
                          success: function(data) {
                              console.log(data)
                              countDown.classList.remove('cursor-no-drop')
-                             countDown.classList.add('bg-purple-500')
-                             countDown.classList.remove('bg-purple-500/50')
+                             countDown.classList.add('bg-[#07563D]')
+                             countDown.classList.remove('bg-[#07563D]/50')
                              countDown.classList.add('cursor-pointer')
-                             countDown.classList.add('hover:bg-purple-500')
-                             countDown.classList.remove('hover:bg-purple-500/50')
+                             countDown.classList.add('hover:bg-[#07563D]')
+                             countDown.classList.remove('hover:bg-[#07563D]/50')
                              countDown.removeAttribute('disabled')
                              countDown.removeAttribute('dir')
                              countDown.innerText = "ارسال مجدد"

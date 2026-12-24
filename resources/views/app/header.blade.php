@@ -98,7 +98,7 @@
 
 
         <!-- سبد خرید دسکتاپ -->
-        <div class="relative hidden lg:block @if(!Route::is('checkout')) max-lg:!block max-lg:absolute max-lg:left-[80px] max-lg:top-[18px] @endif lg:left-0">
+        <div class="relative hidden lg:block @if(!Route::is('checkout')) max-lg:!block max-lg:absolute @if(Auth::check()) max-lg:left-[80px] @else max-lg:left-[125px] @endif  max-lg:top-[18px] @endif lg:left-0">
             <button type="button" class="relative block cursor-pointer" id="orderBasket" aria-label="سبد خرید">
                 <svg class="h-6 w-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>

@@ -59,6 +59,7 @@ class UserController extends Controller
             ], ['phoneNumber'], ['password']);
             $user_id = User::where('phoneNumber', $request->phoneNumber)->first();
             role_user::create(['role_id' => 2, 'user_id' => $user_id->id]);
+            dd('yesss');
             Auth::loginUsingId($user_id);
             return to_route('home');
         }
@@ -349,6 +350,7 @@ class UserController extends Controller
             'user_id' => $user->id,
             'role_id' => $request->role
         ]);
+        dd($user);
         Auth::login($user);      
         return to_route('user.profile');
     }
@@ -368,29 +370,41 @@ class UserController extends Controller
         if($user){
             return response()->json(false);
         }
+        Log::info($phoneNumber);
         $code = rand(1000, 10000);
-        $phoneCode = phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
-        
-        $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+            phone_code::upsert(['phoneNumber' => $phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
+            // $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
+            // $client = new \IPPanel\Client($apiKey);
+            // $patternValues = [
+            //     'activation_code' => $code,
+            // ];
+            // $bulkID = $client->sendPattern(
+            //     '7fvdx77gveizxqn',  // pattern code
+            //     '+983000505',  // originator
+            //     $request->phoneNumber,  // recipient
+            //     $patternValues,  // pattern values
+            // );
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
             curl_setopt($ch, CURLOPT_HTTPHEADER, [
                 'Accept: application/json',
-                'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
+                'Api-Key: M1MIQPQ9s85i6dxdzTeRGx9t87AtRQJlXNiu01e7awuQz94TkI',
                 'Content-Type: application/json'
             ]);
             $payload = [
-                'code' => 'r7wOuTW7lk',
+                'code' => '7fvdx77gveizxqn',
                 'attributes' => [
                     'activation_code' => $code,
                 ],
-                'recipient' => $phoneNumber,
+                'recipient' =>  $phoneNumber,
                 'line_number' => '50002178584000',
                 'number_format' => 'english'
             ];
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
             $response = curl_exec($ch);
-        return response()->json("ok");
+        return response()->json($response);
     }
 
     public function checkCode(Request $request){
@@ -443,28 +457,40 @@ class UserController extends Controller
         if(!$user){
             return response()->json(false);
         }
-        $code = rand(1000, 10000);
-        $phoneCode = phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
-        $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
+       $code = rand(1000, 10000);
+            phone_code::upsert(['phoneNumber' => $phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
+            // $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
+            // $client = new \IPPanel\Client($apiKey);
+            // $patternValues = [
+            //     'activation_code' => $code,
+            // ];
+            // $bulkID = $client->sendPattern(
+            //     '7fvdx77gveizxqn',  // pattern code
+            //     '+983000505',  // originator
+            //     $request->phoneNumber,  // recipient
+            //     $patternValues,  // pattern values
+            // );
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
             curl_setopt($ch, CURLOPT_HTTPHEADER, [
                 'Accept: application/json',
-                'Api-Key: osgFftrhVdgwBgUCTgKpESk2mNzHBoIVfCm7cFIj6CMZZPcYSf',
+                'Api-Key: M1MIQPQ9s85i6dxdzTeRGx9t87AtRQJlXNiu01e7awuQz94TkI',
                 'Content-Type: application/json'
             ]);
             $payload = [
-                'code' => 'r7wOuTW7lk',
+                'code' => '7fvdx77gveizxqn',
                 'attributes' => [
                     'activation_code' => $code,
                 ],
-                'recipient' => $phoneNumber,
+                'recipient' =>  $phoneNumber,
                 'line_number' => '50002178584000',
                 'number_format' => 'english'
             ];
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
             $response = curl_exec($ch);
-        return response()->json($phoneCode);
+        return response()->json($response);
     }
     public function about(){
         $setting = homeSetting::document();
